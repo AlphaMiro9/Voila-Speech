@@ -1,0 +1,71 @@
+# Volla Speech – Notizen für Claude
+
+Offline-Spracherkennung für Android (Volla Phone). Kotlin/Jetpack Compose (Material 3 Expressive) als App,
+Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkaraush/tinyasr) auf), verbunden über JNI.
+Überblick über Funktionen und Architektur: `README.md`.
+
+## Arbeitsweise
+
+- Mit dem Nutzer auf **Deutsch** sprechen. Code, Kommentare, Commit-Messages und Gradle-/Rust-Bezeichner auf **Englisch**.
+- Commit-Messages kurz, im Stil `Bereich: was sich ändert` (z. B. `Keyboard: more space below the keys`).
+- Gearbeitet wird bisher direkt auf `main`; GitHub Actions baut jeden Push (`.github/workflows/build.yml`).
+- Getestet wird auf einem echten Volla Phone (Android 16). Dinge, die nur am Gerät prüfbar sind (Mikrofon, IME,
+  Assistent-Geste), klar als „ungetestet“ benennen, statt Erfolg zu behaupten.
+- Neue UI-Texte in allen 31 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 30 `values-*/strings.xml`,
+  sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
+- Version steht in `app/build.gradle.kts` (`versionCode`/`versionName`); bei einem Release beide erhöhen.
+
+## Bauen & Testen
+
+```bash
+# Rust-Kern (schnell, braucht kein Android SDK)
+cd rust/volla-core && cargo test --locked --lib
+
+# App (braucht JDK 21, Android SDK Platform 37.2, NDK 30.0.16248370, Rust-Targets)
+rustup target add aarch64-linux-android x86_64-linux-android
+./gradlew :app:assembleDebug :app:lintDebug
+./gradlew :app:installDebug          # auf angeschlossenes Gerät (adb)
+```
+
+- `-Pvolla.skipRust=true` baut die App ohne Rust-Kern (nur für UI-Arbeit, Erkennung geht dann nicht).
+- `volla.abis` in `gradle.properties` steuert die ABIs (`arm64-v8a` fürs Telefon, `x86_64` für den Emulator).
+- Der Rust-Kern wird über `buildSrc/src/main/kotlin/CargoNdkBuild.kt` direkt mit dem NDK-clang gebaut
+  (kein cargo-ndk), immer optimiert, mit 16-KB-Seitenausrichtung. Funktioniert auf Linux, macOS und Windows.
+- In Claude-Cloud-Sitzungen gibt es kein Android SDK (dl.google.com gesperrt): dort nur `cargo test` lokal,
+  den App-Build prüft die CI nach dem Push.
+
+## Signierung (wichtig beim Rechnerwechsel)
+
+- `keystore/debug.keystore` ist **absichtlich im Repo** (Alias `androiddebugkey`, Passwort `android`). Alle Rechner und
+  die CI signieren Debug-Builds damit gleich, also lässt sich jeder Build über den vorherigen installieren, ohne
+  Deinstallation und ohne dass die heruntergeladenen Sprachpakete verloren gehen.
+  SHA-256: `12:53:02:A3:DE:72:43:89:DB:E9:C2:71:B9:95:CF:9C:25:65:2A:19:4D:A1:9D:21:6D:C6:57:57:EE:37:7C:F2`
+- Release-Builds nehmen einen eigenen Schlüssel aus `keystore.properties` im Projektordner
+  (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) oder aus den Umgebungsvariablen `VOLLA_KEYSTORE_FILE`,
+  `VOLLA_KEYSTORE_PASSWORD`, `VOLLA_KEY_ALIAS`, `VOLLA_KEY_PASSWORD`. Fehlt beides, wird mit dem Debug-Schlüssel signiert.
+  Echte Release-Schlüssel und `keystore.properties` **nie committen** (stehen in `.gitignore`).
+
+## Neuer Rechner einrichten
+
+1. Git installieren (unter Windows „Git for Windows“, enthält den Credential Manager), dann
+   `git clone https://github.com/AlphaMiro9/volla-speech`. Beim ersten Push meldet sich der Browser bei GitHub an.
+2. Android Studio installieren; im SDK Manager „Android SDK Platform 37.2“ und „NDK (Side by side) 30.0.16248370“.
+   Android Studio legt `local.properties` mit `sdk.dir` an (nicht committen).
+3. JDK 21 (das von Android Studio reicht) und Rust über https://rustup.rs, dann die beiden `rustup target add` von oben.
+4. `./gradlew :app:assembleDebug` (Windows: `gradlew.bat`). Zeilenenden regelt `.gitattributes`.
+5. Nur einmalig: War die App noch mit dem alten, rechnereigenen Debug-Schlüssel installiert, einmal deinstallieren
+   und neu installieren. Danach passen alle Builds zusammen.
+
+## Wo was liegt
+
+- `app/src/main/kotlin/app/vollaspeech/`
+  - `ime/` Sprach-Tastatur (`VoiceImeService`, `VoiceKeyboard`)
+  - `recognizer/` `ACTION_RECOGNIZE_SPEECH`-Overlay, System-`RecognitionService`, Hinweis bei fehlender Sprache
+  - `assist/` Assistent-Eintrag (Diktieren in die Zwischenablage), `tile/` Schnelleinstellungen-Kachel
+  - `engine/` Mikrofon-Thread und JNI-Brücke zum Rust-Kern
+  - `models/` Sprachpaket-Katalog, Downloads/Installation, automatische Updates
+  - `settings/` DataStore-Einstellungen, `ui/` Compose-Oberfläche (`voice/VoiceOrb`, `main/`, `theme/`)
+- `rust/volla-core/src/` `engine.rs` (Sessions, Modell-Cache), `lid.rs` (Spracherkennung via wasmi),
+  `install.rs` (Hash-Prüfung, entpacken), `jni_api.rs` (JNI, JSON rein/raus), `audio.rs`, `text.rs`
+- tinyasr ist in `rust/volla-core/Cargo.toml` auf einen Commit festgelegt; Modelldateien werden per git-Blob-SHA-1
+  gegen das tinyasr-Repo geprüft.

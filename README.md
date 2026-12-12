@@ -59,6 +59,11 @@ rustup target add aarch64-linux-android x86_64-linux-android
 ./gradlew :app:assembleDebug
 ```
 
+Debug-Builds werden auf jedem Rechner und in der CI mit demselben Schlüssel (`keystore/debug.keystore`) signiert,
+damit ein neuer Build ohne Deinstallation über den alten passt. Für Release-Builds mit eigenem Schlüssel eine
+`keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) im Projektordner anlegen; sie wird nie
+committet.
+
 Gradle baut den Rust-Kern automatisch (`cargoBuild`, ohne cargo-ndk, 16-KB-Seiten-Alignment).
 ABIs über `volla.abis` in `gradle.properties`. Nur Kotlin bauen: `-Pvolla.skipRust=true`.
 

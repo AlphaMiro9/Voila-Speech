@@ -4,6 +4,21 @@ plugins {
 }
 
 val ndkVersionPinned = "30.0.16248370"
+
+// Release signing: keystore.properties in the project root (never committed) or VOLLA_* environment variables
+// (CI secrets). Without either, release builds fall back to the shared debug key in keystore/.
+val releaseSigning: Map<String, String>? = run {
+    val file = rootProject.file("keystore.properties")
+    val props = java.util.Properties().apply { if (file.exists()) file.inputStream().use(::load) }
+    fun value(key: String, env: String) = props.getProperty(key) ?: System.getenv(env)
+    val storeFile = value("storeFile", "VOLLA_KEYSTORE_FILE") ?: return@run null
+    mapOf(
+        "storeFile" to storeFile,
+        "storePassword" to (value("storePassword", "VOLLA_KEYSTORE_PASSWORD") ?: error("storePassword missing")),
+        "keyAlias" to (value("keyAlias", "VOLLA_KEY_ALIAS") ?: error("keyAlias missing")),
+        "keyPassword" to (value("keyPassword", "VOLLA_KEY_PASSWORD") ?: error("keyPassword missing")),
+    )
+}
 val appMinSdk = 29
 
 android {
@@ -24,13 +39,31 @@ android {
         }
     }
 
+    signingConfigs {
+        // One debug key for every machine and CI (keystore/debug.keystore, password "android"): a build from any
+        // laptop installs over one from another without uninstalling, so downloaded language packs survive.
+        getByName("debug") {
+            storeFile = rootProject.file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+        if (releaseSigning != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseSigning.getValue("storeFile"))
+                storePassword = releaseSigning.getValue("storePassword")
+                keyAlias = releaseSigning.getValue("keyAlias")
+                keyPassword = releaseSigning.getValue("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Sign with your own key for distribution; the debug key keeps `assembleRelease` installable locally.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseSigning != null) "release" else "debug")
         }
     }
 

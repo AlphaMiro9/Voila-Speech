@@ -24,3 +24,8 @@ Thumbs.db
 
 # local build logs
 *.log
+
+# Release signing (keystore/debug.keystore is shared on purpose; real keys never go into git)
+keystore.properties
+*.jks
+keystore/release*

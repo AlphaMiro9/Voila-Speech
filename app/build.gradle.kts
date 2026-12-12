@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -9,7 +11,7 @@ val ndkVersionPinned = "30.0.16248370"
 // (CI secrets). Without either, release builds fall back to the shared debug key in keystore/.
 val releaseSigning: Map<String, String>? = run {
     val file = rootProject.file("keystore.properties")
-    val props = java.util.Properties().apply { if (file.exists()) file.inputStream().use(::load) }
+    val props = Properties().apply { if (file.exists()) file.inputStream().use { load(it) } }
     fun value(key: String, env: String) = props.getProperty(key) ?: System.getenv(env)
     val storeFile = value("storeFile", "VOLLA_KEYSTORE_FILE") ?: return@run null
     mapOf(

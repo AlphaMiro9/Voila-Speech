@@ -17,6 +17,30 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 - Neue UI-Texte in allen 31 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 30 `values-*/strings.xml`,
   sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
 
+<!-- keep-names -->
+## Zwei Apps, zwei Repositories
+
+- **Volla Speech:** `AlphaMiro9/Volla-Speech`, Paket `app.vollaspeech`. **Voilà Speech:** `AlphaMiro9/Voila-Speech`,
+  Paket `app.voilaspeech`. Beide sind parallel installierbar und suchen App-Updates in ihrem eigenen Repository.
+- Jeder Push auf `main` von Volla Speech wird sofort nach `main` von Voilà Speech übernommen, jeder Versions-Tag
+  (`v*`) ebenso; das löst dort CI und Release aus. Es läuft nur in diese Richtung.
+- Zuständig sind im Volla-Repository `.github/workflows/voila.yml`, `scripts/voila/rename.sh` („Volla Speech“ →
+  „Voilà Speech“, Bezeichner → „Voila“) und `scripts/voila/sync.sh` (Merge). PRs bauen den Fork dort zur Probe mit.
+- **Das „Volla Phone“ behält immer seinen Namen:** „Volla“ allein ist die Marke des Telefons, nicht die App.
+- **Volla Speech ist der gemeinsame Kern**, er soll in beiden Apps gleich bleiben. Was beide Apps betrifft, nur dort
+  ändern. Voilà Speech bekommt darüber hinaus eigene Zusätze; die kommen per PR nur in dessen Repository, bleiben beim
+  Übernehmen erhalten und fließen nie zurück.
+- **Zusätze von Voilà Speech möglichst in eigene Dateien legen** und im Kern nur mit wenigen Zeilen einhängen. Claude
+  ist als Entwickler dafür verantwortlich, dass die Übernahme konfliktfrei bleibt, und löst Konflikte selbst.
+- Ändern beide Seiten dieselben Zeilen, schlägt der Workflow „Voila“ fehl und Voilà Speech bleibt stehen. Dann die
+  Zeilen dort per PR an die neue Fassung angleichen und den Workflow neu starten.
+- Der Workflow pusht mit einem Deploy-Key (Secret `VOILA_DEPLOY_KEY` im Volla-Repository). Er darf direkt auf `main`
+  von Voilà Speech pushen; ein Branch-Schutz dort muss ihn ausnehmen.
+- Voilà Speech braucht für Releases eigene Secrets: `VOILA_KEYSTORE_BASE64`, `VOILA_KEYSTORE_PASSWORD`,
+  `VOILA_KEY_ALIAS`, `VOILA_KEY_PASSWORD`.
+- Text, der in beiden Apps gleich bleiben soll, zwischen `keep-names`-Kommentare setzen (wie dieser Abschnitt).
+<!-- /keep-names -->
+
 ## Release
 
 1. PR „Version X.Y.Z“: `versionCode` +1 und `versionName` in `app/build.gradle.kts`; in `CHANGELOG.md` „Unreleased“

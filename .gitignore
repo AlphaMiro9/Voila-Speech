@@ -10,7 +10,7 @@ captures/
 
 # Rust
 rust/target/
-rust/volla-core/target/
+rust/voila-core/target/
 
 # IDEs
 .idea/

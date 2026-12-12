@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">الإدخال الصوتي Volla Speech</string>
+    <string name="ime_name">الإدخال الصوتي Voilà Speech</string>
     <string name="ime_subtype">صوت</string>
     <string name="tagline">تحويل الكلام إلى نص دون اتصال. فوري. خاص.</string>
     <string name="speak_now">تحدّث الآن…</string>
@@ -16,12 +16,12 @@
     <string name="copy">نسخ</string>
     <string name="copied">تم النسخ</string>
     <string name="done">تم</string>
-    <string name="ime_setup_needed">أكمل إعداد Volla Speech: اسمح بالميكروفون ونزّل لغة.</string>
-    <string name="open_app">فتح Volla Speech</string>
+    <string name="ime_setup_needed">أكمل إعداد Voilà Speech: اسمح بالميكروفون ونزّل لغة.</string>
+    <string name="open_app">فتح Voilà Speech</string>
     <string name="setup_keyboard">لوحة مفاتيح صوتية</string>
-    <string name="setup_keyboard_body">استخدم Volla Speech كلوحة مفاتيح وأملِ في أي حقل نصي.</string>
+    <string name="setup_keyboard_body">استخدم Voilà Speech كلوحة مفاتيح وأملِ في أي حقل نصي.</string>
     <string name="setup_recognizer">الإدخال الصوتي للنظام</string>
-    <string name="setup_recognizer_body">اختر Volla Speech كتطبيق المساعد: تبدأ إيماءة المساعد الإملاء عندئذ.</string>
+    <string name="setup_recognizer_body">اختر Voilà Speech كتطبيق المساعد: تبدأ إيماءة المساعد الإملاء عندئذ.</string>
     <string name="setup_tile">مربع الإعدادات السريعة</string>
     <string name="setup_tile_body">أملِ من أي مكان، ويُنسخ النص إلى الحافظة.</string>
     <string name="tile_label">إملاء</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">يزيل حزمة اللغة التي تتضمن %1$s (%2$s ميغابايت). يمكنك تنزيلها مجددًا في أي وقت.</string>
     <string name="lang_missing_title">%1$s غير منزّلة</string>
     <string name="lang_missing_body">طلب التطبيق %1$s. نزّل حزمة اللغة للإملاء بها، أو اختر لغة أخرى.</string>
-    <string name="lang_unsupported_body">طلب التطبيق %1$s، ولا يستطيع Volla Speech التعرف عليها بعد. اختر لغة أخرى.</string>
+    <string name="lang_unsupported_body">طلب التطبيق %1$s، ولا يستطيع Voilà Speech التعرف عليها بعد. اختر لغة أخرى.</string>
     <string name="onb_step">الخطوة %1$d من %2$d</string>
     <string name="onb_mic_title">اسمح بالميكروفون</string>
-    <string name="onb_mic_body">لا يستمع Volla Speech إلا أثناء الإملاء. كل شيء يبقى على جهازك.</string>
+    <string name="onb_mic_body">لا يستمع Voilà Speech إلا أثناء الإملاء. كل شيء يبقى على جهازك.</string>
     <string name="onb_mic_settings">السماح في الإعدادات</string>
     <string name="onb_lang_title">نزّل لغة</string>
     <string name="onb_lang_body">مرة واحدة، %1$s ميغابايت. بعدها يعمل كل شيء دون اتصال.</string>
     <string name="onb_lang_with">تتضمن أيضًا: %1$s</string>
     <string name="onb_lang_button">تنزيل %1$s</string>
     <string name="onb_lang_other">لغة أخرى</string>
-    <string name="onb_kb_title">اجعل Volla Speech لوحة مفاتيحك</string>
-    <string name="onb_kb_body">فعّل أولًا «الإدخال الصوتي Volla Speech» في القائمة، ثم عُد.</string>
+    <string name="onb_kb_title">اجعل Voilà Speech لوحة مفاتيحك</string>
+    <string name="onb_kb_body">فعّل أولًا «الإدخال الصوتي Voilà Speech» في القائمة، ثم عُد.</string>
     <string name="onb_kb_button">فتح إعدادات لوحة المفاتيح</string>
-    <string name="onb_kb_choose_body">اختر الآن «الإدخال الصوتي Volla Speech» كلوحة مفاتيح.</string>
+    <string name="onb_kb_choose_body">اختر الآن «الإدخال الصوتي Voilà Speech» كلوحة مفاتيح.</string>
     <string name="onb_kb_choose">اختيار لوحة المفاتيح</string>
-    <string name="more_title">استفد أكثر من Volla Speech</string>
+    <string name="more_title">استفد أكثر من Voilà Speech</string>
     <string name="dismiss">إخفاء</string>
     <string name="settings">الإعدادات</string>
     <string name="settings_setup">الإعداد</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">تعذّر البحث: %1$s</string>
     <string name="update_never">لم يتم البحث بعد</string>
     <string name="update_last">آخر بحث %1$s</string>
-    <string name="app_update_available">يتوفر Volla Speech %1$s</string>
+    <string name="app_update_available">يتوفر Voilà Speech %1$s</string>
     <string name="about">دون اتصال بالكامل · مفتوح المصدر (GPL-3.0) · النماذج: tinyasr</string>
 </resources>

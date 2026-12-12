@@ -41,20 +41,20 @@ jobs:
           cache-read-only: true
       - name: Decode release keystore
         env:
-          KEYSTORE_BASE64: ${{ secrets.VOLLA_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.VOILA_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Secret VOLLA_KEYSTORE_BASE64 is not set"; exit 1; fi
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Secret VOILA_KEYSTORE_BASE64 is not set"; exit 1; fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "VOLLA_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "VOILA_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
       - name: Build release APK
         env:
-          VOLLA_KEYSTORE_PASSWORD: ${{ secrets.VOLLA_KEYSTORE_PASSWORD }}
-          VOLLA_KEY_ALIAS: ${{ secrets.VOLLA_KEY_ALIAS }}
-          VOLLA_KEY_PASSWORD: ${{ secrets.VOLLA_KEY_PASSWORD }}
+          VOILA_KEYSTORE_PASSWORD: ${{ secrets.VOILA_KEYSTORE_PASSWORD }}
+          VOILA_KEY_ALIAS: ${{ secrets.VOILA_KEY_ALIAS }}
+          VOILA_KEY_PASSWORD: ${{ secrets.VOILA_KEY_PASSWORD }}
         run: ./gradlew :app:assembleRelease --console=plain
       - name: Verify signature
         run: |
-          apk="VollaSpeech-${{ steps.version.outputs.version }}.apk"
+          apk="VoilaSpeech-${{ steps.version.outputs.version }}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" | tee signer.txt
           if grep -qi "CN=Android Debug" signer.txt; then echo "::error::Signed with the debug key"; exit 1; fi
@@ -68,9 +68,9 @@ jobs:
           awk -v v="${version%%-*}" '/^## \[/ { on = index($0, "[" v "]") > 0; next } /^\[[^]]*\]: / { on = 0 } on' \
             CHANGELOG.md > notes.md
           if [ -s notes.md ]; then notes=(--notes-file notes.md); else notes=(--generate-notes); fi
-          gh release create "$GITHUB_REF_NAME" --title "Volla Speech $version" \
+          gh release create "$GITHUB_REF_NAME" --title "Voilà Speech $version" \
             "${notes[@]}" ${{ steps.version.outputs.prerelease }} \
-            VollaSpeech-${{ steps.version.outputs.version }}.apk VollaSpeech-${{ steps.version.outputs.version }}.apk.sha256
+            VoilaSpeech-${{ steps.version.outputs.version }}.apk VoilaSpeech-${{ steps.version.outputs.version }}.apk.sha256
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"

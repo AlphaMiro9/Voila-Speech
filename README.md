@@ -1,19 +1,19 @@
-# Volla Speech
+# Voilà Speech
 
 Offline-Spracherkennung für Android: nativ in Kotlin mit **Material 3 Expressive**, Erkennung in **Rust**.
 Keine Cloud, kein Konto, kein Tracking. Nach dem einmaligen Download eines Sprachpakets braucht die
 Erkennung kein Netz mehr.
 
-- **Sprach-Tastatur (IME):** Volla Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,
+- **Sprach-Tastatur (IME):** Voilà Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,
   nach links wischen markiert wortweise) und Enter, ohne dass das Zuhören endet. Die Sprache
   lässt sich direkt in der Tastatur wählen; die Tastatur-Taste bringt dich zurück zur vorherigen Tastatur.
 - **„Spracheingabe anfordern“** (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`): Ein Sheet gleitet über die App,
   hört zu, beendet sich selbst, wenn du fertig bist, und gibt den Text zurück.
 - **System-Spracherkennung** (`SpeechRecognizer` / `RecognitionService`) für Apps, die die Plattform-API nutzen.
-  Auf Systemen ohne eigene „Spracheingabe“-Auswahl (z. B. Android 16 auf dem Volla Phone) ist Volla Speech als
+  Auf Systemen ohne eigene „Spracheingabe“-Auswahl (z. B. Android 16 auf dem Volla Phone) ist Voilà Speech als
   **Assistent-App** wählbar; die Assistent-Geste startet dann das Diktieren in die Zwischenablage.
   Übernimmt das System den Erkenner dabei nicht, lässt er sich per ADB setzen:
-  `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
+  `adb shell settings put secure voice_recognition_service app.voilaspeech/.recognizer.VoilaRecognitionService`
 - **Schnelleinstellungen-Kachel** „Diktieren“: überall sprechen, der Text landet in der Zwischenablage.
 - **Sprachen** wie in einer Sprachauswahl: jede Sprache einzeln, „Herunterladen“ / „Auswählen“, oder
   „Automatisch erkennen“ unter allen heruntergeladenen Sprachen. Mit Suche.
@@ -29,11 +29,11 @@ Erkennung kein Netz mehr.
 app/ (Kotlin, Jetpack Compose, Material 3 Expressive)
 ├─ ime/VoiceImeService        Sprach-Tastatur, Live-Text als Composing-Text, Zurück zur Tastatur
 ├─ recognizer/RecognizeActivity   ACTION_RECOGNIZE_SPEECH-Overlay
-├─ recognizer/VollaRecognitionService  System-SpeechRecognizer
+├─ recognizer/VoilaRecognitionService  System-SpeechRecognizer
 ├─ engine/Recognizer, MicRecorder     AudioRecord-Thread (URGENT_AUDIO) → JNI → Rust
 ├─ models/ModelRepository     fortsetzbare Downloads, Prüfung, Installation
 └─ ui/voice/VoiceOrb          morphende MaterialShapes, reagiert auf die Stimme
-rust/volla-core (Rust)
+rust/voila-core (Rust)
 ├─ engine.rs   Sessions auf Worker-Thread, warmer Modell-Cache, Sprachwechsel mit Re-Dekodierung
 ├─ lid.rs      tinylid (60 Sprachen) über wasmi, eigener Thread
 ├─ install.rs  git-blob-SHA-1-Prüfung und gunzip, atomar
@@ -71,12 +71,12 @@ Build, Lint, Unit-Tests) grün ist. Ein Tag `vX.Y.Z` baut, signiert und veröffe
 (`.github/workflows/release.yml`), die Release-Notes kommen aus [`CHANGELOG.md`](CHANGELOG.md).
 
 Gradle baut den Rust-Kern automatisch (`cargoBuild`, ohne cargo-ndk, 16-KB-Seiten-Alignment).
-ABIs über `volla.abis` in `gradle.properties`. Nur Kotlin bauen: `-Pvolla.skipRust=true`.
+ABIs über `voila.abis` in `gradle.properties`. Nur Kotlin bauen: `-Pvoila.skipRust=true`.
 
 Rust-Tests und Ende-zu-Ende-Test am Desktop:
 
 ```
-cd rust/volla-core
+cd rust/voila-core
 cargo test --lib
 cargo run --release --example stream_wav -- config.json audio.wav --realtime
 ```

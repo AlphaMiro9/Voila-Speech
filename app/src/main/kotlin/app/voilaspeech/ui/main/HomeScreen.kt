@@ -1,0 +1,250 @@
+package app.voilaspeech.ui.main
+
+import android.Manifest
+import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.core.app.ActivityCompat
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.voilaspeech.R
+import app.voilaspeech.ui.voice.VoicePanel
+import app.voilaspeech.ui.voice.languageName
+import app.voilaspeech.ui.voice.rememberLanguageChoice
+import androidx.compose.material3.IconButton
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun HomeScreen(
+    vm: MainViewModel,
+    onOpenLanguages: () -> Unit,
+    onOpenKeyboardSettings: () -> Unit,
+    onOpenVoiceSettings: () -> Unit,
+    onAddTile: (() -> Unit)?,
+    onOpenAppSettings: () -> Unit,
+    onChooseKeyboard: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenUrl: (String) -> Unit,
+) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    val release by vm.appRelease.collectAsStateWithLifecycle()
+    val voice by vm.recognizer.state.collectAsStateWithLifecycle()
+    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val activity = LocalActivity.current
+    var micAsked by rememberSaveable { mutableStateOf(false) }
+    val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        micAsked = true
+        vm.refreshSetup()
+    }
+    // denied for good: only the app settings can grant it now
+    val micBlocked = micAsked && !state.setup.micGranted &&
+        activity?.let { !ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO) } == true
+    val setupActions = SetupActions(
+        requestMic = { if (micBlocked) onOpenAppSettings() else micPermission.launch(Manifest.permission.RECORD_AUDIO) },
+        download = vm::download,
+        cancelDownload = vm::cancelDownload,
+        openLanguages = onOpenLanguages,
+        openKeyboardSettings = onOpenKeyboardSettings,
+        chooseKeyboard = onChooseKeyboard,
+        skipKeyboard = { vm.dismiss(HomeState.SKIPPED_KEYBOARD) },
+    )
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+        topBar = {
+            LargeFlexibleTopAppBar(
+                title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
+                subtitle = { Text(stringResource(R.string.tagline)) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+                    }
+                },
+                scrollBehavior = scroll,
+            )
+        },
+    ) { padding ->
+        LazyColumn(
+            contentPadding = PaddingValues(
+                start = 16.dp, end = 16.dp,
+                top = padding.calculateTopPadding() + 8.dp,
+                bottom = padding.calculateBottomPadding() + 32.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            if (!state.loaded) return@LazyColumn
+            val step = state.guidedStep
+
+            release?.let { r ->
+                item(key = "appUpdate") {
+                    Section {
+                        ListItem(
+                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                            leadingContent = { Icon(painterResource(R.drawable.ic_download), null) },
+                            supportingContent = {
+                                Row(Modifier.padding(top = 8.dp)) {
+                                    FilledTonalButton(onClick = { onOpenUrl(r.url) }) { Text(stringResource(R.string.download)) }
+                                }
+                            },
+                        ) { Text(stringResource(R.string.app_update_available, r.version)) }
+                    }
+                }
+            }
+
+            if (step != null) {
+                // first run: one step at a time
+                item(key = "guide") {
+                    GuidedSetup(state, step, micBlocked, setupActions)
+                }
+            } else {
+                // try it out
+                item(key = "try") {
+                    Section {
+                        VoicePanel(
+                            state = voice,
+                            onOrbClick = vm::toggleTest,
+                            prompt = stringResource(R.string.try_it),
+                            languageChoice = rememberLanguageChoice(onChanged = { vm.restartTest() }),
+                            modifier = Modifier.padding(vertical = 16.dp),
+                        )
+                    }
+                }
+                // optional extras: only what is still open
+                item(key = "extras") {
+                    ExtrasCard(
+                        extras = state.extras,
+                        onAction = { extra ->
+                            when (extra) {
+                                Extra.Keyboard -> if (state.setup.keyboardEnabled) onChooseKeyboard() else onOpenKeyboardSettings()
+                                Extra.Recognizer -> onOpenVoiceSettings()
+                                Extra.Tile -> onAddTile?.invoke()
+                            }
+                        },
+                        onDismiss = { vm.dismiss(it.name) },
+                    )
+                }
+            }
+
+            // languages: one entry, the list is its own page
+            if (state.installed.isNotEmpty()) {
+                item(key = "languages") {
+                    Section {
+                        LanguagesEntry(state, onOpenLanguages)
+                    }
+                }
+            }
+
+            item(key = "about") {
+                Row(
+                    Modifier.fillMaxWidth().padding(16.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        stringResource(R.string.about),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Section(title: String? = null, content: @Composable () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)),
+    ) {
+        Column(Modifier.padding(vertical = 8.dp)) {
+            if (title != null) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                )
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
+    val locale = LocalLocale.current.platformLocale
+    val bases = state.installedLanguages.map { it.substringBefore('-').substringBefore('_') }.distinct()
+    val names = bases.take(3).joinToString(", ") { languageName(it, locale) } +
+        if (bases.size > 3) " +${bases.size - 3}" else ""
+    val fixed = state.fixedLanguage
+    val summary = when {
+        state.installedLanguages.isEmpty() -> stringResource(R.string.languages_none)
+        fixed != null -> languageName(fixed, locale)
+        else -> stringResource(R.string.languages_summary_auto, names)
+    }
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        leadingContent = { Icon(painterResource(R.drawable.ic_translate), null) },
+        supportingContent = { Text(summary) },
+        trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
+    ) {
+        Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
+    }
+}

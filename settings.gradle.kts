@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VollaSpeech"
+rootProject.name = "VoilaSpeech"
 include(":app")

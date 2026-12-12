@@ -16,8 +16,8 @@ import java.io.File
 import javax.inject.Inject
 
 /**
- * Builds the Rust core (`rust/volla-core`) for Android with the NDK's clang as linker and writes
- * `<abi>/libvolla_core.so` into [outputDir], which the app adds as a generated jniLibs source.
+ * Builds the Rust core (`rust/voila-core`) for Android with the NDK's clang as linker and writes
+ * `<abi>/libvoila_core.so` into [outputDir], which the app adds as a generated jniLibs source.
  *
  * No cargo-ndk needed: the NDK's clang is called directly with `--target=<triple><minSdk>`.
  * Libraries are linked with 16 KB page alignment (required on Android 15+ devices with 16 KB pages).
@@ -105,8 +105,8 @@ abstract class CargoNdkBuild : DefaultTask() {
                     "cargo build failed for $abi. Is the Rust target installed? Run: rustup target add $triple"
                 )
             }
-            val so = File(cargoTargetDir.get().asFile, "$triple/$profile/libvolla_core.so")
-            so.copyTo(File(out, "$abi/libvolla_core.so"), overwrite = true)
+            val so = File(cargoTargetDir.get().asFile, "$triple/$profile/libvoila_core.so")
+            so.copyTo(File(out, "$abi/libvoila_core.so"), overwrite = true)
         }
     }
 }

@@ -1,0 +1,47 @@
+package app.voilaspeech
+
+import android.app.Application
+import android.content.ComponentCallbacks2
+import android.content.Context
+import app.voilaspeech.engine.NativeEngine
+import app.voilaspeech.models.ModelRepository
+import app.voilaspeech.models.Updater
+import app.voilaspeech.settings.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
+/** Process-wide singletons (no DI framework needed at this size). */
+class VoilaApp : Application() {
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val settings by lazy { SettingsRepository(this) }
+    val models by lazy { ModelRepository(this, appScope) }
+    val updater by lazy { Updater(this, models, settings) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // keep the periodic update check in step with its settings
+        appScope.launch { settings.settings.collect { Updater.schedule(this@VoilaApp, it) } }
+    }
+
+    /**
+     * Loads the model the next session will start with, off the main thread, so pressing the microphone is instant.
+     * Called when the app, the voice keyboard or the recognizer comes up.
+     */
+    fun prewarm() {
+        appScope.launch(Dispatchers.IO) {
+            val cfg = models.engineConfig(settings.current()) ?: return@launch
+            NativeEngine.nativePreload(cfg)
+        }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // in the background and memory is tight: give the ~50 MB per loaded model back
+        @Suppress("DEPRECATION")
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) NativeEngine.nativeTrim()
+    }
+}
+
+val Context.voilaApp: VoilaApp get() = applicationContext as VoilaApp

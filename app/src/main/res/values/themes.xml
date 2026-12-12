@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Window-level theme only; everything visible is drawn by Compose (Material 3 Expressive). -->
-    <style name="Theme.VollaSpeech" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.VoilaSpeech" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- Speech overlay over the calling app: transparent, dimmed, animates in from the bottom. -->
-    <style name="Theme.VollaSpeech.Overlay" parent="Theme.VollaSpeech">
+    <style name="Theme.VoilaSpeech.Overlay" parent="Theme.VoilaSpeech">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>

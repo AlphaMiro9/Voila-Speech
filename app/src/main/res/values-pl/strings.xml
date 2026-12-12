@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Wprowadzanie głosowe Volla Speech</string>
+    <string name="ime_name">Wprowadzanie głosowe Voilà Speech</string>
     <string name="ime_subtype">Głos</string>
     <string name="tagline">Mowa na tekst offline. Natychmiast. Prywatnie.</string>
     <string name="speak_now">Mów teraz…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Kopiuj</string>
     <string name="copied">Skopiowano</string>
     <string name="done">Gotowe</string>
-    <string name="ime_setup_needed">Dokończ konfigurację Volla Speech: zezwól na mikrofon i pobierz język.</string>
-    <string name="open_app">Otwórz Volla Speech</string>
+    <string name="ime_setup_needed">Dokończ konfigurację Voilà Speech: zezwól na mikrofon i pobierz język.</string>
+    <string name="open_app">Otwórz Voilà Speech</string>
     <string name="setup_keyboard">Klawiatura głosowa</string>
-    <string name="setup_keyboard_body">Używaj Volla Speech jako klawiatury i dyktuj w dowolnym polu tekstowym.</string>
+    <string name="setup_keyboard_body">Używaj Voilà Speech jako klawiatury i dyktuj w dowolnym polu tekstowym.</string>
     <string name="setup_recognizer">Systemowe wprowadzanie głosowe</string>
-    <string name="setup_recognizer_body">Wybierz Volla Speech jako aplikację asystenta: gest asystenta uruchomi wtedy dyktowanie.</string>
+    <string name="setup_recognizer_body">Wybierz Voilà Speech jako aplikację asystenta: gest asystenta uruchomi wtedy dyktowanie.</string>
     <string name="setup_tile">Kafelek szybkich ustawień</string>
     <string name="setup_tile_body">Dyktuj z dowolnego miejsca, tekst trafia do schowka.</string>
     <string name="tile_label">Dyktuj</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Usuwa pakiet językowy z %1$s (%2$s MB). Możesz go pobrać ponownie w każdej chwili.</string>
     <string name="lang_missing_title">%1$s nie jest pobrany</string>
     <string name="lang_missing_body">Aplikacja poprosiła o %1$s. Pobierz pakiet językowy, aby w nim dyktować, lub wybierz inny język.</string>
-    <string name="lang_unsupported_body">Aplikacja poprosiła o %1$s, którego Volla Speech jeszcze nie rozpoznaje. Wybierz inny język.</string>
+    <string name="lang_unsupported_body">Aplikacja poprosiła o %1$s, którego Voilà Speech jeszcze nie rozpoznaje. Wybierz inny język.</string>
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Zezwól na mikrofon</string>
-    <string name="onb_mic_body">Volla Speech słucha tylko podczas dyktowania. Wszystko zostaje na Twoim urządzeniu.</string>
+    <string name="onb_mic_body">Voilà Speech słucha tylko podczas dyktowania. Wszystko zostaje na Twoim urządzeniu.</string>
     <string name="onb_mic_settings">Zezwól w ustawieniach</string>
     <string name="onb_lang_title">Pobierz język</string>
     <string name="onb_lang_body">Jednorazowo %1$s MB. Potem wszystko działa offline.</string>
     <string name="onb_lang_with">Zawiera też: %1$s</string>
     <string name="onb_lang_button">Pobierz: %1$s</string>
     <string name="onb_lang_other">Inny język</string>
-    <string name="onb_kb_title">Ustaw Volla Speech jako klawiaturę</string>
-    <string name="onb_kb_body">Najpierw włącz „Wprowadzanie głosowe Volla Speech” na liście, a potem wróć.</string>
+    <string name="onb_kb_title">Ustaw Voilà Speech jako klawiaturę</string>
+    <string name="onb_kb_body">Najpierw włącz „Wprowadzanie głosowe Voilà Speech” na liście, a potem wróć.</string>
     <string name="onb_kb_button">Otwórz ustawienia klawiatury</string>
-    <string name="onb_kb_choose_body">Teraz wybierz „Wprowadzanie głosowe Volla Speech” jako klawiaturę.</string>
+    <string name="onb_kb_choose_body">Teraz wybierz „Wprowadzanie głosowe Voilà Speech” jako klawiaturę.</string>
     <string name="onb_kb_choose">Wybierz klawiaturę</string>
-    <string name="more_title">Więcej z Volla Speech</string>
+    <string name="more_title">Więcej z Voilà Speech</string>
     <string name="dismiss">Ukryj</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_setup">Konfiguracja</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Wyszukiwanie nie powiodło się: %1$s</string>
     <string name="update_never">Jeszcze nie sprawdzano</string>
     <string name="update_last">Ostatnio sprawdzono %1$s</string>
-    <string name="app_update_available">Dostępna jest wersja Volla Speech %1$s</string>
+    <string name="app_update_available">Dostępna jest wersja Voilà Speech %1$s</string>
     <string name="about">Całkowicie offline · Open source (GPL-3.0) · Modele: tinyasr</string>
 </resources>

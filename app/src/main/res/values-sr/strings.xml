@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Гласовни унос Volla Speech</string>
+    <string name="ime_name">Гласовни унос Voilà Speech</string>
     <string name="ime_subtype">Глас</string>
     <string name="tagline">Говор у текст офлајн. Тренутно. Приватно.</string>
     <string name="speak_now">Говорите…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Копирај</string>
     <string name="copied">Копирано</string>
     <string name="done">Готово</string>
-    <string name="ime_setup_needed">Довршите подешавање апликације Volla Speech: дозволите микрофон и преузмите језик.</string>
-    <string name="open_app">Отвори Volla Speech</string>
+    <string name="ime_setup_needed">Довршите подешавање апликације Voilà Speech: дозволите микрофон и преузмите језик.</string>
+    <string name="open_app">Отвори Voilà Speech</string>
     <string name="setup_keyboard">Гласовна тастатура</string>
-    <string name="setup_keyboard_body">Користите Volla Speech као тастатуру и диктирајте у било које поље за текст.</string>
+    <string name="setup_keyboard_body">Користите Voilà Speech као тастатуру и диктирајте у било које поље за текст.</string>
     <string name="setup_recognizer">Системски гласовни унос</string>
-    <string name="setup_recognizer_body">Изаберите Volla Speech као апликацију помоћника: покрет помоћника онда покреће диктирање.</string>
+    <string name="setup_recognizer_body">Изаберите Voilà Speech као апликацију помоћника: покрет помоћника онда покреће диктирање.</string>
     <string name="setup_tile">Плочица брзих подешавања</string>
     <string name="setup_tile_body">Диктирајте одасвуд, текст иде у привремену меморију.</string>
     <string name="tile_label">Диктирај</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Уклања језички пакет са %1$s (%2$s MB). Можете га поново преузети било када.</string>
     <string name="lang_missing_title">%1$s није преузет</string>
     <string name="lang_missing_body">Апликација је тражила %1$s. Преузмите језички пакет да бисте диктирали на њему или изаберите други језик.</string>
-    <string name="lang_unsupported_body">Апликација је тражила %1$s, који Volla Speech још не може да препозна. Изаберите други језик.</string>
+    <string name="lang_unsupported_body">Апликација је тражила %1$s, који Voilà Speech још не може да препозна. Изаберите други језик.</string>
     <string name="onb_step">Корак %1$d од %2$d</string>
     <string name="onb_mic_title">Дозволите микрофон</string>
-    <string name="onb_mic_body">Volla Speech слуша само док диктирате. Све остаје на вашем уређају.</string>
+    <string name="onb_mic_body">Voilà Speech слуша само док диктирате. Све остаје на вашем уређају.</string>
     <string name="onb_mic_settings">Дозволи у подешавањима</string>
     <string name="onb_lang_title">Преузмите језик</string>
     <string name="onb_lang_body">Једном, %1$s MB. Након тога све ради офлајн.</string>
     <string name="onb_lang_with">Садржи и: %1$s</string>
     <string name="onb_lang_button">Преузми: %1$s</string>
     <string name="onb_lang_other">Други језик</string>
-    <string name="onb_kb_title">Нека Volla Speech буде ваша тастатура</string>
-    <string name="onb_kb_body">Прво укључите „Гласовни унос Volla Speech“ на листи, па се вратите.</string>
+    <string name="onb_kb_title">Нека Voilà Speech буде ваша тастатура</string>
+    <string name="onb_kb_body">Прво укључите „Гласовни унос Voilà Speech“ на листи, па се вратите.</string>
     <string name="onb_kb_button">Отвори подешавања тастатуре</string>
-    <string name="onb_kb_choose_body">Сада изаберите „Гласовни унос Volla Speech“ као тастатуру.</string>
+    <string name="onb_kb_choose_body">Сада изаберите „Гласовни унос Voilà Speech“ као тастатуру.</string>
     <string name="onb_kb_choose">Изабери тастатуру</string>
-    <string name="more_title">Искористите Volla Speech више</string>
+    <string name="more_title">Искористите Voilà Speech више</string>
     <string name="dismiss">Сакриј</string>
     <string name="settings">Подешавања</string>
     <string name="settings_setup">Подешавање</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Провера није успела: %1$s</string>
     <string name="update_never">Још није проверено</string>
     <string name="update_last">Последња провера %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s је доступан</string>
+    <string name="app_update_available">Voilà Speech %1$s је доступан</string>
     <string name="about">Потпуно офлајн · Отворени код (GPL-3.0) · Модели: tinyasr</string>
 </resources>

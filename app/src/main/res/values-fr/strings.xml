@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Saisie vocale Volla Speech</string>
+    <string name="ime_name">Saisie vocale Voilà Speech</string>
     <string name="ime_subtype">Voix</string>
     <string name="tagline">Reconnaissance vocale hors ligne. Instantanée. Privée.</string>
     <string name="speak_now">Parlez maintenant…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Copier</string>
     <string name="copied">Copié</string>
     <string name="done">Terminé</string>
-    <string name="ime_setup_needed">Terminez la configuration de Volla Speech : autorisez le micro et téléchargez une langue.</string>
-    <string name="open_app">Ouvrir Volla Speech</string>
+    <string name="ime_setup_needed">Terminez la configuration de Voilà Speech : autorisez le micro et téléchargez une langue.</string>
+    <string name="open_app">Ouvrir Voilà Speech</string>
     <string name="setup_keyboard">Clavier vocal</string>
-    <string name="setup_keyboard_body">Utilisez Volla Speech comme clavier et dictez dans n\'importe quel champ de texte.</string>
+    <string name="setup_keyboard_body">Utilisez Voilà Speech comme clavier et dictez dans n\'importe quel champ de texte.</string>
     <string name="setup_recognizer">Saisie vocale du système</string>
-    <string name="setup_recognizer_body">Choisissez Volla Speech comme application d\'assistance : le geste d\'assistance lance alors la dictée.</string>
+    <string name="setup_recognizer_body">Choisissez Voilà Speech comme application d\'assistance : le geste d\'assistance lance alors la dictée.</string>
     <string name="setup_tile">Vignette des réglages rapides</string>
     <string name="setup_tile_body">Dictez où que vous soyez, le texte est copié dans le presse-papiers.</string>
     <string name="tile_label">Dicter</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Supprime le pack de langue avec %1$s (%2$s Mo). Vous pouvez le retélécharger à tout moment.</string>
     <string name="lang_missing_title">%1$s n\'est pas téléchargé</string>
     <string name="lang_missing_body">L\'application demande %1$s. Téléchargez le pack de langue pour dicter dans cette langue, ou choisissez-en une autre.</string>
-    <string name="lang_unsupported_body">L\'application demande %1$s, que Volla Speech ne sait pas encore reconnaître. Choisissez une autre langue.</string>
+    <string name="lang_unsupported_body">L\'application demande %1$s, que Voilà Speech ne sait pas encore reconnaître. Choisissez une autre langue.</string>
     <string name="onb_step">Étape %1$d sur %2$d</string>
     <string name="onb_mic_title">Autoriser le micro</string>
-    <string name="onb_mic_body">Volla Speech n\'écoute que pendant la dictée. Tout reste sur votre appareil.</string>
+    <string name="onb_mic_body">Voilà Speech n\'écoute que pendant la dictée. Tout reste sur votre appareil.</string>
     <string name="onb_mic_settings">Autoriser dans les paramètres</string>
     <string name="onb_lang_title">Télécharger une langue</string>
     <string name="onb_lang_body">Une seule fois, %1$s Mo. Ensuite tout fonctionne hors ligne.</string>
     <string name="onb_lang_with">Comprend aussi : %1$s</string>
     <string name="onb_lang_button">Télécharger %1$s</string>
     <string name="onb_lang_other">Autre langue</string>
-    <string name="onb_kb_title">Faire de Volla Speech votre clavier</string>
-    <string name="onb_kb_body">Activez d\'abord « Saisie vocale Volla Speech » dans la liste, puis revenez.</string>
+    <string name="onb_kb_title">Faire de Voilà Speech votre clavier</string>
+    <string name="onb_kb_body">Activez d\'abord « Saisie vocale Voilà Speech » dans la liste, puis revenez.</string>
     <string name="onb_kb_button">Ouvrir les paramètres du clavier</string>
-    <string name="onb_kb_choose_body">Choisissez maintenant « Saisie vocale Volla Speech » comme clavier.</string>
+    <string name="onb_kb_choose_body">Choisissez maintenant « Saisie vocale Voilà Speech » comme clavier.</string>
     <string name="onb_kb_choose">Choisir le clavier</string>
-    <string name="more_title">Tirez plus de Volla Speech</string>
+    <string name="more_title">Tirez plus de Voilà Speech</string>
     <string name="dismiss">Masquer</string>
     <string name="settings">Paramètres</string>
     <string name="settings_setup">Configuration</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Échec de la recherche : %1$s</string>
     <string name="update_never">Pas encore recherché</string>
     <string name="update_last">Dernière recherche %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s est disponible</string>
+    <string name="app_update_available">Voilà Speech %1$s est disponible</string>
     <string name="about">Entièrement hors ligne · Open source (GPL-3.0) · Modèles : tinyasr</string>
 </resources>

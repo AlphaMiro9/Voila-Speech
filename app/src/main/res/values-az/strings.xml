@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Volla Speech səsli daxiletmə</string>
+    <string name="ime_name">Voilà Speech səsli daxiletmə</string>
     <string name="ime_subtype">Səs</string>
     <string name="tagline">Oflayn nitqdən mətnə. Dərhal. Məxfi.</string>
     <string name="speak_now">İndi danışın…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Kopyala</string>
     <string name="copied">Kopyalandı</string>
     <string name="done">Hazırdır</string>
-    <string name="ime_setup_needed">Volla Speech quraşdırmasını tamamlayın: mikrofona icazə verin və bir dil endirin.</string>
-    <string name="open_app">Volla Speech-i aç</string>
+    <string name="ime_setup_needed">Voilà Speech quraşdırmasını tamamlayın: mikrofona icazə verin və bir dil endirin.</string>
+    <string name="open_app">Voilà Speech-i aç</string>
     <string name="setup_keyboard">Səsli klaviatura</string>
-    <string name="setup_keyboard_body">Volla Speech-i klaviatura kimi istifadə edin və istənilən mətn sahəsinə diktə edin.</string>
+    <string name="setup_keyboard_body">Voilà Speech-i klaviatura kimi istifadə edin və istənilən mətn sahəsinə diktə edin.</string>
     <string name="setup_recognizer">Sistem səsli daxiletməsi</string>
-    <string name="setup_recognizer_body">Volla Speech-i assistent tətbiqi kimi seçin: assistent jesti diktəni başladır.</string>
+    <string name="setup_recognizer_body">Voilà Speech-i assistent tətbiqi kimi seçin: assistent jesti diktəni başladır.</string>
     <string name="setup_tile">Sürətli ayarlar paneli</string>
     <string name="setup_tile_body">Hər yerdən diktə edin, mətn mübadilə buferinə düşür.</string>
     <string name="tile_label">Diktə et</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">%1$s olan dil paketini (%2$s MB) silir. İstədiyiniz vaxt yenidən endirə bilərsiniz.</string>
     <string name="lang_missing_title">%1$s endirilməyib</string>
     <string name="lang_missing_body">Tətbiq %1$s istədi. Bu dildə diktə etmək üçün dil paketini endirin və ya başqa dil seçin.</string>
-    <string name="lang_unsupported_body">Tətbiq %1$s istədi, lakin Volla Speech onu hələ tanıya bilmir. Başqa dil seçin.</string>
+    <string name="lang_unsupported_body">Tətbiq %1$s istədi, lakin Voilà Speech onu hələ tanıya bilmir. Başqa dil seçin.</string>
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>
-    <string name="onb_mic_body">Volla Speech yalnız siz diktə edərkən dinləyir. Hər şey cihazınızda qalır.</string>
+    <string name="onb_mic_body">Voilà Speech yalnız siz diktə edərkən dinləyir. Hər şey cihazınızda qalır.</string>
     <string name="onb_mic_settings">Ayarlarda icazə ver</string>
     <string name="onb_lang_title">Bir dil endirin</string>
     <string name="onb_lang_body">Bir dəfə, %1$s MB. Sonra hər şey oflayn işləyir.</string>
     <string name="onb_lang_with">Həmçinin daxildir: %1$s</string>
     <string name="onb_lang_button">%1$s endir</string>
     <string name="onb_lang_other">Başqa dil</string>
-    <string name="onb_kb_title">Volla Speech-i klaviaturanız edin</string>
-    <string name="onb_kb_body">Əvvəlcə siyahıda “Volla Speech səsli daxiletmə”ni aktiv edin, sonra geri qayıdın.</string>
+    <string name="onb_kb_title">Voilà Speech-i klaviaturanız edin</string>
+    <string name="onb_kb_body">Əvvəlcə siyahıda “Voilà Speech səsli daxiletmə”ni aktiv edin, sonra geri qayıdın.</string>
     <string name="onb_kb_button">Klaviatura ayarlarını aç</string>
-    <string name="onb_kb_choose_body">İndi “Volla Speech səsli daxiletmə”ni klaviatura kimi seçin.</string>
+    <string name="onb_kb_choose_body">İndi “Voilà Speech səsli daxiletmə”ni klaviatura kimi seçin.</string>
     <string name="onb_kb_choose">Klaviatura seç</string>
-    <string name="more_title">Volla Speech-dən daha çox</string>
+    <string name="more_title">Voilà Speech-dən daha çox</string>
     <string name="dismiss">Gizlət</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_setup">Quraşdırma</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Yoxlama alınmadı: %1$s</string>
     <string name="update_never">Hələ yoxlanılmayıb</string>
     <string name="update_last">Son yoxlama %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s mövcuddur</string>
+    <string name="app_update_available">Voilà Speech %1$s mövcuddur</string>
     <string name="about">Tam oflayn · Açıq mənbə (GPL-3.0) · Modellər: tinyasr</string>
 </resources>

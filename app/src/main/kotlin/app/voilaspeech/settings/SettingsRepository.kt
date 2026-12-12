@@ -1,0 +1,80 @@
+package app.voilaspeech.settings
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+data class Settings(
+    /** Identify the language automatically among [autoLanguages]; otherwise always [fixedLanguage]. */
+    val autoDetect: Boolean = true,
+    /** Languages (model codes) automatic detection chooses from; empty: every installed one. */
+    val autoLanguages: Set<String> = emptySet(),
+    val fixedLanguage: String = "",
+    /** The language last recognized: where the next session starts. */
+    val lastLanguage: String = "",
+    /** Days between automatic update checks; 0: never. */
+    val updateIntervalDays: Int = 30,
+    /** Automatic updates may download over mobile data, not only Wi-Fi. */
+    val updateOnMobile: Boolean = false,
+    val haptics: Boolean = true,
+)
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+class SettingsRepository(context: Context) {
+    private val store = context.applicationContext.dataStore
+
+    private object Keys {
+        val autoDetect = booleanPreferencesKey("auto_detect")
+        val autoLanguages = stringSetPreferencesKey("auto_languages")
+        val fixedLanguage = stringPreferencesKey("fixed_language")
+        val lastLanguage = stringPreferencesKey("last_language")
+        val updateIntervalDays = intPreferencesKey("update_interval_days")
+        val updateOnMobile = booleanPreferencesKey("update_on_mobile")
+        val haptics = booleanPreferencesKey("haptics")
+    }
+
+    val settings: Flow<Settings> = store.data.map { p ->
+        Settings(
+            autoDetect = p[Keys.autoDetect] ?: true,
+            autoLanguages = p[Keys.autoLanguages] ?: emptySet(),
+            fixedLanguage = p[Keys.fixedLanguage] ?: "",
+            lastLanguage = p[Keys.lastLanguage] ?: "",
+            updateIntervalDays = p[Keys.updateIntervalDays] ?: 30,
+            updateOnMobile = p[Keys.updateOnMobile] ?: false,
+            haptics = p[Keys.haptics] ?: true,
+        )
+    }.distinctUntilChanged()
+
+    suspend fun current(): Settings = settings.first()
+
+    /** Always recognize [code]: no language detection. */
+    suspend fun selectLanguage(code: String) = store.edit {
+        it[Keys.fixedLanguage] = code
+        it[Keys.autoDetect] = false
+    }
+
+    /** Detect among all downloaded languages. */
+    suspend fun useAutoDetect() = store.edit {
+        it[Keys.autoDetect] = true
+        it.remove(Keys.autoLanguages)
+    }
+
+    suspend fun setUpdateInterval(days: Int) = store.edit { it[Keys.updateIntervalDays] = days }
+    suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
+    suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
+
+    suspend fun rememberLanguage(code: String) {
+        if (code.isNotEmpty()) store.edit { if (it[Keys.lastLanguage] != code) it[Keys.lastLanguage] = code }
+    }
+}

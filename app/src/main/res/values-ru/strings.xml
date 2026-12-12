@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Голосовой ввод Volla Speech</string>
+    <string name="ime_name">Голосовой ввод Voilà Speech</string>
     <string name="ime_subtype">Голос</string>
     <string name="tagline">Распознавание речи офлайн. Мгновенно. Приватно.</string>
     <string name="speak_now">Говорите…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Копировать</string>
     <string name="copied">Скопировано</string>
     <string name="done">Готово</string>
-    <string name="ime_setup_needed">Завершите настройку Volla Speech: разрешите микрофон и скачайте язык.</string>
-    <string name="open_app">Открыть Volla Speech</string>
+    <string name="ime_setup_needed">Завершите настройку Voilà Speech: разрешите микрофон и скачайте язык.</string>
+    <string name="open_app">Открыть Voilà Speech</string>
     <string name="setup_keyboard">Голосовая клавиатура</string>
-    <string name="setup_keyboard_body">Используйте Volla Speech как клавиатуру и диктуйте в любое текстовое поле.</string>
+    <string name="setup_keyboard_body">Используйте Voilà Speech как клавиатуру и диктуйте в любое текстовое поле.</string>
     <string name="setup_recognizer">Системный голосовой ввод</string>
-    <string name="setup_recognizer_body">Выберите Volla Speech как приложение-ассистент: жест ассистента будет запускать диктовку.</string>
+    <string name="setup_recognizer_body">Выберите Voilà Speech как приложение-ассистент: жест ассистента будет запускать диктовку.</string>
     <string name="setup_tile">Плитка быстрых настроек</string>
     <string name="setup_tile_body">Диктуйте где угодно, текст попадает в буфер обмена.</string>
     <string name="tile_label">Диктовать</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Удаляет языковой пакет с %1$s (%2$s МБ). Его можно скачать снова в любое время.</string>
     <string name="lang_missing_title">%1$s не скачан</string>
     <string name="lang_missing_body">Приложение запросило %1$s. Скачайте языковой пакет, чтобы диктовать на нём, или выберите другой язык.</string>
-    <string name="lang_unsupported_body">Приложение запросило %1$s, но Volla Speech пока не умеет его распознавать. Выберите другой язык.</string>
+    <string name="lang_unsupported_body">Приложение запросило %1$s, но Voilà Speech пока не умеет его распознавать. Выберите другой язык.</string>
     <string name="onb_step">Шаг %1$d из %2$d</string>
     <string name="onb_mic_title">Разрешите микрофон</string>
-    <string name="onb_mic_body">Volla Speech слушает только во время диктовки. Всё остаётся на вашем устройстве.</string>
+    <string name="onb_mic_body">Voilà Speech слушает только во время диктовки. Всё остаётся на вашем устройстве.</string>
     <string name="onb_mic_settings">Разрешить в настройках</string>
     <string name="onb_lang_title">Скачайте язык</string>
     <string name="onb_lang_body">Один раз, %1$s МБ. Дальше всё работает офлайн.</string>
     <string name="onb_lang_with">Также включает: %1$s</string>
     <string name="onb_lang_button">Скачать: %1$s</string>
     <string name="onb_lang_other">Другой язык</string>
-    <string name="onb_kb_title">Сделайте Volla Speech клавиатурой</string>
-    <string name="onb_kb_body">Сначала включите «Голосовой ввод Volla Speech» в списке и вернитесь.</string>
+    <string name="onb_kb_title">Сделайте Voilà Speech клавиатурой</string>
+    <string name="onb_kb_body">Сначала включите «Голосовой ввод Voilà Speech» в списке и вернитесь.</string>
     <string name="onb_kb_button">Открыть настройки клавиатуры</string>
-    <string name="onb_kb_choose_body">Теперь выберите «Голосовой ввод Volla Speech» в качестве клавиатуры.</string>
+    <string name="onb_kb_choose_body">Теперь выберите «Голосовой ввод Voilà Speech» в качестве клавиатуры.</string>
     <string name="onb_kb_choose">Выбрать клавиатуру</string>
-    <string name="more_title">Больше возможностей Volla Speech</string>
+    <string name="more_title">Больше возможностей Voilà Speech</string>
     <string name="dismiss">Скрыть</string>
     <string name="settings">Настройки</string>
     <string name="settings_setup">Настройка</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Ошибка проверки: %1$s</string>
     <string name="update_never">Ещё не проверялось</string>
     <string name="update_last">Последняя проверка %1$s</string>
-    <string name="app_update_available">Доступна версия Volla Speech %1$s</string>
+    <string name="app_update_available">Доступна версия Voilà Speech %1$s</string>
     <string name="about">Полностью офлайн · Открытый код (GPL-3.0) · Модели: tinyasr</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Volla Speech ovozli kiritish</string>
+    <string name="ime_name">Voilà Speech ovozli kiritish</string>
     <string name="ime_subtype">Ovoz</string>
     <string name="tagline">Oflayn nutqni matnga. Darhol. Maxfiy.</string>
     <string name="speak_now">Gapiring…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Nusxalash</string>
     <string name="copied">Nusxalandi</string>
     <string name="done">Tayyor</string>
-    <string name="ime_setup_needed">Volla Speech sozlashni yakunlang: mikrofonga ruxsat bering va til yuklab oling.</string>
-    <string name="open_app">Volla Speech-ni ochish</string>
+    <string name="ime_setup_needed">Voilà Speech sozlashni yakunlang: mikrofonga ruxsat bering va til yuklab oling.</string>
+    <string name="open_app">Voilà Speech-ni ochish</string>
     <string name="setup_keyboard">Ovozli klaviatura</string>
-    <string name="setup_keyboard_body">Volla Speech-dan klaviatura sifatida foydalaning va istalgan matn maydoniga aytib yozing.</string>
+    <string name="setup_keyboard_body">Voilà Speech-dan klaviatura sifatida foydalaning va istalgan matn maydoniga aytib yozing.</string>
     <string name="setup_recognizer">Tizim ovozli kiritishi</string>
-    <string name="setup_recognizer_body">Volla Speech-ni assistent ilovasi sifatida tanlang: assistent imo-ishorasi aytib yozishni boshlaydi.</string>
+    <string name="setup_recognizer_body">Voilà Speech-ni assistent ilovasi sifatida tanlang: assistent imo-ishorasi aytib yozishni boshlaydi.</string>
     <string name="setup_tile">Tezkor sozlamalar tugmasi</string>
     <string name="setup_tile_body">Istalgan joydan aytib yozing, matn almashuv buferiga tushadi.</string>
     <string name="tile_label">Aytib yozish</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">%1$s bilan til paketini (%2$s MB) o‘chiradi. Uni istalgan vaqtda qayta yuklab olishingiz mumkin.</string>
     <string name="lang_missing_title">%1$s yuklab olinmagan</string>
     <string name="lang_missing_body">Ilova %1$s tilini so‘radi. Unda aytib yozish uchun til paketini yuklab oling yoki boshqa til tanlang.</string>
-    <string name="lang_unsupported_body">Ilova %1$s tilini so‘radi, lekin Volla Speech uni hali taniy olmaydi. Boshqa til tanlang.</string>
+    <string name="lang_unsupported_body">Ilova %1$s tilini so‘radi, lekin Voilà Speech uni hali taniy olmaydi. Boshqa til tanlang.</string>
     <string name="onb_step">%1$d-qadam, jami %2$d</string>
     <string name="onb_mic_title">Mikrofonga ruxsat bering</string>
-    <string name="onb_mic_body">Volla Speech faqat siz aytib yozayotganda tinglaydi. Hammasi qurilmangizda qoladi.</string>
+    <string name="onb_mic_body">Voilà Speech faqat siz aytib yozayotganda tinglaydi. Hammasi qurilmangizda qoladi.</string>
     <string name="onb_mic_settings">Sozlamalarda ruxsat berish</string>
     <string name="onb_lang_title">Til yuklab oling</string>
     <string name="onb_lang_body">Bir marta, %1$s MB. Keyin hammasi oflayn ishlaydi.</string>
     <string name="onb_lang_with">Shuningdek: %1$s</string>
     <string name="onb_lang_button">%1$s yuklab olish</string>
     <string name="onb_lang_other">Boshqa til</string>
-    <string name="onb_kb_title">Volla Speech-ni klaviaturangiz qiling</string>
-    <string name="onb_kb_body">Avval ro‘yxatda “Volla Speech ovozli kiritish”ni yoqing, keyin qayting.</string>
+    <string name="onb_kb_title">Voilà Speech-ni klaviaturangiz qiling</string>
+    <string name="onb_kb_body">Avval ro‘yxatda “Voilà Speech ovozli kiritish”ni yoqing, keyin qayting.</string>
     <string name="onb_kb_button">Klaviatura sozlamalarini ochish</string>
-    <string name="onb_kb_choose_body">Endi “Volla Speech ovozli kiritish”ni klaviatura sifatida tanlang.</string>
+    <string name="onb_kb_choose_body">Endi “Voilà Speech ovozli kiritish”ni klaviatura sifatida tanlang.</string>
     <string name="onb_kb_choose">Klaviaturani tanlash</string>
-    <string name="more_title">Volla Speech-dan ko‘proq foydalaning</string>
+    <string name="more_title">Voilà Speech-dan ko‘proq foydalaning</string>
     <string name="dismiss">Yashirish</string>
     <string name="settings">Sozlamalar</string>
     <string name="settings_setup">Sozlash</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Tekshirib bo‘lmadi: %1$s</string>
     <string name="update_never">Hali tekshirilmagan</string>
     <string name="update_last">Oxirgi tekshiruv %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s mavjud</string>
+    <string name="app_update_available">Voilà Speech %1$s mavjud</string>
     <string name="about">To‘liq oflayn · Ochiq manba (GPL-3.0) · Modellar: tinyasr</string>
 </resources>

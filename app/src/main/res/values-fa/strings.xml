@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">ورودی صوتی Volla Speech</string>
+    <string name="ime_name">ورودی صوتی Voilà Speech</string>
     <string name="ime_subtype">صدا</string>
     <string name="tagline">گفتار به نوشتار آفلاین. فوری. خصوصی.</string>
     <string name="speak_now">اکنون صحبت کنید…</string>
@@ -16,12 +16,12 @@
     <string name="copy">کپی</string>
     <string name="copied">کپی شد</string>
     <string name="done">تمام</string>
-    <string name="ime_setup_needed">راه‌اندازی Volla Speech را تمام کنید: اجازهٔ میکروفون بدهید و یک زبان بارگیری کنید.</string>
-    <string name="open_app">باز کردن Volla Speech</string>
+    <string name="ime_setup_needed">راه‌اندازی Voilà Speech را تمام کنید: اجازهٔ میکروفون بدهید و یک زبان بارگیری کنید.</string>
+    <string name="open_app">باز کردن Voilà Speech</string>
     <string name="setup_keyboard">صفحه‌کلید صوتی</string>
-    <string name="setup_keyboard_body">از Volla Speech به‌عنوان صفحه‌کلید استفاده کنید و در هر فیلد متنی دیکته کنید.</string>
+    <string name="setup_keyboard_body">از Voilà Speech به‌عنوان صفحه‌کلید استفاده کنید و در هر فیلد متنی دیکته کنید.</string>
     <string name="setup_recognizer">ورودی صوتی سیستم</string>
-    <string name="setup_recognizer_body">Volla Speech را به‌عنوان برنامهٔ دستیار انتخاب کنید: سپس اشارهٔ دستیار دیکته را شروع می‌کند.</string>
+    <string name="setup_recognizer_body">Voilà Speech را به‌عنوان برنامهٔ دستیار انتخاب کنید: سپس اشارهٔ دستیار دیکته را شروع می‌کند.</string>
     <string name="setup_tile">کاشی تنظیمات سریع</string>
     <string name="setup_tile_body">از هر جا دیکته کنید، متن به بریده‌دان می‌رود.</string>
     <string name="tile_label">دیکته</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">بستهٔ زبانی شامل %1$s (%2$s مگابایت) را حذف می‌کند. هر وقت بخواهید می‌توانید دوباره آن را بارگیری کنید.</string>
     <string name="lang_missing_title">%1$s بارگیری نشده است</string>
     <string name="lang_missing_body">برنامه %1$s را درخواست کرد. بستهٔ زبانی را برای دیکته به این زبان بارگیری کنید یا زبان دیگری انتخاب کنید.</string>
-    <string name="lang_unsupported_body">برنامه %1$s را درخواست کرد که Volla Speech هنوز نمی‌تواند تشخیص دهد. زبان دیگری انتخاب کنید.</string>
+    <string name="lang_unsupported_body">برنامه %1$s را درخواست کرد که Voilà Speech هنوز نمی‌تواند تشخیص دهد. زبان دیگری انتخاب کنید.</string>
     <string name="onb_step">مرحلهٔ %1$d از %2$d</string>
     <string name="onb_mic_title">اجازهٔ میکروفون بدهید</string>
-    <string name="onb_mic_body">Volla Speech فقط هنگام دیکته گوش می‌دهد. همه‌چیز روی دستگاه شما می‌ماند.</string>
+    <string name="onb_mic_body">Voilà Speech فقط هنگام دیکته گوش می‌دهد. همه‌چیز روی دستگاه شما می‌ماند.</string>
     <string name="onb_mic_settings">اجازه در تنظیمات</string>
     <string name="onb_lang_title">یک زبان بارگیری کنید</string>
     <string name="onb_lang_body">فقط یک بار، %1$s مگابایت. پس از آن همه‌چیز آفلاین کار می‌کند.</string>
     <string name="onb_lang_with">همچنین شامل: %1$s</string>
     <string name="onb_lang_button">بارگیری %1$s</string>
     <string name="onb_lang_other">زبان دیگر</string>
-    <string name="onb_kb_title">Volla Speech را صفحه‌کلید خود کنید</string>
-    <string name="onb_kb_body">ابتدا «ورودی صوتی Volla Speech» را در فهرست روشن کنید و سپس برگردید.</string>
+    <string name="onb_kb_title">Voilà Speech را صفحه‌کلید خود کنید</string>
+    <string name="onb_kb_body">ابتدا «ورودی صوتی Voilà Speech» را در فهرست روشن کنید و سپس برگردید.</string>
     <string name="onb_kb_button">باز کردن تنظیمات صفحه‌کلید</string>
-    <string name="onb_kb_choose_body">اکنون «ورودی صوتی Volla Speech» را به‌عنوان صفحه‌کلید انتخاب کنید.</string>
+    <string name="onb_kb_choose_body">اکنون «ورودی صوتی Voilà Speech» را به‌عنوان صفحه‌کلید انتخاب کنید.</string>
     <string name="onb_kb_choose">انتخاب صفحه‌کلید</string>
-    <string name="more_title">بهرهٔ بیشتر از Volla Speech</string>
+    <string name="more_title">بهرهٔ بیشتر از Voilà Speech</string>
     <string name="dismiss">پنهان کردن</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_setup">راه‌اندازی</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">بررسی ناموفق بود: %1$s</string>
     <string name="update_never">هنوز بررسی نشده</string>
     <string name="update_last">آخرین بررسی %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s در دسترس است</string>
+    <string name="app_update_available">Voilà Speech %1$s در دسترس است</string>
     <string name="about">کاملاً آفلاین · متن‌باز (GPL-3.0) · مدل‌ها: tinyasr</string>
 </resources>

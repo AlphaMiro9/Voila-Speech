@@ -7,37 +7,37 @@ plugins {
 
 val ndkVersionPinned = "30.0.16248370"
 
-// Release signing: keystore.properties in the project root (never committed) or VOLLA_* environment variables
+// Release signing: keystore.properties in the project root (never committed) or VOILA_* environment variables
 // (CI secrets). Without either, release builds fall back to the shared debug key in keystore/.
 val releaseSigning: Map<String, String>? = run {
     val file = rootProject.file("keystore.properties")
     val props = Properties().apply { if (file.exists()) file.inputStream().use { load(it) } }
     fun value(key: String, env: String) = props.getProperty(key) ?: System.getenv(env)
-    val storeFile = value("storeFile", "VOLLA_KEYSTORE_FILE") ?: return@run null
+    val storeFile = value("storeFile", "VOILA_KEYSTORE_FILE") ?: return@run null
     mapOf(
         "storeFile" to storeFile,
-        "storePassword" to (value("storePassword", "VOLLA_KEYSTORE_PASSWORD") ?: error("storePassword missing")),
-        "keyAlias" to (value("keyAlias", "VOLLA_KEY_ALIAS") ?: error("keyAlias missing")),
-        "keyPassword" to (value("keyPassword", "VOLLA_KEY_PASSWORD") ?: error("keyPassword missing")),
+        "storePassword" to (value("storePassword", "VOILA_KEYSTORE_PASSWORD") ?: error("storePassword missing")),
+        "keyAlias" to (value("keyAlias", "VOILA_KEY_ALIAS") ?: error("keyAlias missing")),
+        "keyPassword" to (value("keyPassword", "VOILA_KEY_PASSWORD") ?: error("keyPassword missing")),
     )
 }
 val appMinSdk = 29
 
 android {
-    namespace = "app.vollaspeech"
+    namespace = "app.voilaspeech"
     compileSdk = 37
     compileSdkMinor = 2
     ndkVersion = ndkVersionPinned
 
     defaultConfig {
-        applicationId = "app.vollaspeech"
+        applicationId = "app.voilaspeech"
         minSdk = appMinSdk
         targetSdk = 37
         versionCode = 3
         versionName = "0.3.0"
 
         ndk {
-            abiFilters += providers.gradleProperty("volla.abis").get().split(',').map(String::trim)
+            abiFilters += providers.gradleProperty("voila.abis").get().split(',').map(String::trim)
         }
     }
 
@@ -89,11 +89,11 @@ android {
 
 val cargoBuild = tasks.register<CargoNdkBuild>("cargoBuild") {
     group = "build"
-    description = "Builds rust/volla-core for the configured Android ABIs."
-    crateDir.set(rootProject.layout.projectDirectory.dir("rust/volla-core"))
+    description = "Builds rust/voila-core for the configured Android ABIs."
+    crateDir.set(rootProject.layout.projectDirectory.dir("rust/voila-core"))
     ndkDir.set(androidComponents.sdkComponents.ndkDirectory)
     ndkVersion.set(ndkVersionPinned)
-    abis.set(providers.gradleProperty("volla.abis").map { it.split(',').map(String::trim) })
+    abis.set(providers.gradleProperty("voila.abis").map { it.split(',').map(String::trim) })
     minSdk.set(appMinSdk)
     // recognition is math-heavy: the Rust core is always optimized, also in debug builds of the app
     release.set(true)
@@ -101,7 +101,7 @@ val cargoBuild = tasks.register<CargoNdkBuild>("cargoBuild") {
     outputDir.set(layout.buildDirectory.dir("generated/rustJniLibs"))
 }
 
-val skipRust = providers.gradleProperty("volla.skipRust").map(String::toBoolean).getOrElse(false)
+val skipRust = providers.gradleProperty("voila.skipRust").map(String::toBoolean).getOrElse(false)
 
 androidComponents {
     onVariants { variant ->

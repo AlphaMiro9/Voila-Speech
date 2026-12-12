@@ -1,6 +1,6 @@
 # Changelog
 
-Alle nennenswerten Änderungen an Volla Speech. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
+Alle nennenswerten Änderungen an Voilà Speech. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt einer Version wird beim Release
 automatisch zu den Release-Notes auf GitHub.
 
@@ -25,7 +25,7 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
   - Nach links wischen auf Löschen markiert Wort für Wort, beim Loslassen wird die Markierung gelöscht.
   - Enter beendet das Zuhören nicht mehr.
   - Hinweise sind entfallen.
-  - Volla Speech erscheint jetzt in der Tastaturauswahl des Systems.
+  - Voilà Speech erscheint jetzt in der Tastaturauswahl des Systems.
   - Die Einrichtung als Tastatur ist Teil des Onboardings.
 - **Absturz behoben** beim Tastaturwechsel über die Weltkugel.
 - **Sprachauswahl** auch in der Demo der App und im Diktierfenster für andere Apps.
@@ -61,7 +61,7 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
 Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Expressive, Erkennung in Rust (tinyasr).
 
 **Neu**
-- Sprach-Tastatur: Mikrofon-Taste der Tastatur → Volla Speech hört sofort zu, Live-Text im Textfeld, Tastatur-Taste wechselt zurück
+- Sprach-Tastatur: Mikrofon-Taste der Tastatur → Voilà Speech hört sofort zu, Live-Text im Textfeld, Tastatur-Taste wechselt zurück
 - Overlay für `ACTION_RECOGNIZE_SPEECH` und System-`RecognitionService`
 - Als Assistent-App wählbar (Android 16 auf dem Volla Phone hat keine eigene Spracheingabe-Auswahl)
 - Schnelleinstellungen-Kachel „Diktieren“ (Text in die Zwischenablage)
@@ -72,7 +72,7 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 
 **Hinweise**
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
-- Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
+- Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.voilaspeech/.recognizer.VoilaRecognitionService`
 
 [Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.3.0...HEAD
 [0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Volla Speech 语音输入</string>
+    <string name="ime_name">Voilà Speech 语音输入</string>
     <string name="ime_subtype">语音</string>
     <string name="tagline">离线语音转文字。即时。私密。</string>
     <string name="speak_now">请说话…</string>
@@ -16,12 +16,12 @@
     <string name="copy">复制</string>
     <string name="copied">已复制</string>
     <string name="done">完成</string>
-    <string name="ime_setup_needed">完成 Volla Speech 的设置：允许使用麦克风并下载一种语言。</string>
-    <string name="open_app">打开 Volla Speech</string>
+    <string name="ime_setup_needed">完成 Voilà Speech 的设置：允许使用麦克风并下载一种语言。</string>
+    <string name="open_app">打开 Voilà Speech</string>
     <string name="setup_keyboard">语音键盘</string>
-    <string name="setup_keyboard_body">将 Volla Speech 用作键盘，在任何文本框中听写。</string>
+    <string name="setup_keyboard_body">将 Voilà Speech 用作键盘，在任何文本框中听写。</string>
     <string name="setup_recognizer">系统语音输入</string>
-    <string name="setup_recognizer_body">将 Volla Speech 选为助理应用：之后助理手势即可开始听写。</string>
+    <string name="setup_recognizer_body">将 Voilà Speech 选为助理应用：之后助理手势即可开始听写。</string>
     <string name="setup_tile">快捷设置图块</string>
     <string name="setup_tile_body">随处听写，文字会复制到剪贴板。</string>
     <string name="tile_label">听写</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">将移除包含%1$s的语言包（%2$s MB）。你可以随时重新下载。</string>
     <string name="lang_missing_title">%1$s尚未下载</string>
     <string name="lang_missing_body">应用请求使用%1$s。下载该语言包即可用它听写，或选择其他语言。</string>
-    <string name="lang_unsupported_body">应用请求使用%1$s，但 Volla Speech 暂时无法识别该语言。请选择其他语言。</string>
+    <string name="lang_unsupported_body">应用请求使用%1$s，但 Voilà Speech 暂时无法识别该语言。请选择其他语言。</string>
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允许使用麦克风</string>
-    <string name="onb_mic_body">Volla Speech 只在你听写时聆听。所有内容都保留在你的设备上。</string>
+    <string name="onb_mic_body">Voilà Speech 只在你听写时聆听。所有内容都保留在你的设备上。</string>
     <string name="onb_mic_settings">在设置中允许</string>
     <string name="onb_lang_title">下载一种语言</string>
     <string name="onb_lang_body">仅需一次，%1$s MB。之后一切均可离线使用。</string>
     <string name="onb_lang_with">同时包含：%1$s</string>
     <string name="onb_lang_button">下载%1$s</string>
     <string name="onb_lang_other">其他语言</string>
-    <string name="onb_kb_title">将 Volla Speech 设为键盘</string>
-    <string name="onb_kb_body">请先在列表中开启“Volla Speech 语音输入”，然后返回。</string>
+    <string name="onb_kb_title">将 Voilà Speech 设为键盘</string>
+    <string name="onb_kb_body">请先在列表中开启“Voilà Speech 语音输入”，然后返回。</string>
     <string name="onb_kb_button">打开键盘设置</string>
-    <string name="onb_kb_choose_body">现在请选择“Volla Speech 语音输入”作为键盘。</string>
+    <string name="onb_kb_choose_body">现在请选择“Voilà Speech 语音输入”作为键盘。</string>
     <string name="onb_kb_choose">选择键盘</string>
-    <string name="more_title">充分利用 Volla Speech</string>
+    <string name="more_title">充分利用 Voilà Speech</string>
     <string name="dismiss">隐藏</string>
     <string name="settings">设置</string>
     <string name="settings_setup">设置向导</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">检查失败：%1$s</string>
     <string name="update_never">尚未检查</string>
     <string name="update_last">上次检查：%1$s</string>
-    <string name="app_update_available">Volla Speech %1$s 已推出</string>
+    <string name="app_update_available">Voilà Speech %1$s 已推出</string>
     <string name="about">完全离线 · 开源（GPL-3.0）· 模型：tinyasr</string>
 </resources>

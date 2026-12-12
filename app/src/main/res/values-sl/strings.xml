@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Glasovni vnos Volla Speech</string>
+    <string name="ime_name">Glasovni vnos Voilà Speech</string>
     <string name="ime_subtype">Glas</string>
     <string name="tagline">Govor v besedilo brez povezave. Takoj. Zasebno.</string>
     <string name="speak_now">Govorite…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Kopiraj</string>
     <string name="copied">Kopirano</string>
     <string name="done">Končano</string>
-    <string name="ime_setup_needed">Dokončajte nastavitev aplikacije Volla Speech: dovolite mikrofon in prenesite jezik.</string>
-    <string name="open_app">Odpri Volla Speech</string>
+    <string name="ime_setup_needed">Dokončajte nastavitev aplikacije Voilà Speech: dovolite mikrofon in prenesite jezik.</string>
+    <string name="open_app">Odpri Voilà Speech</string>
     <string name="setup_keyboard">Glasovna tipkovnica</string>
-    <string name="setup_keyboard_body">Uporabljajte Volla Speech kot tipkovnico in narekujte v katero koli besedilno polje.</string>
+    <string name="setup_keyboard_body">Uporabljajte Voilà Speech kot tipkovnico in narekujte v katero koli besedilno polje.</string>
     <string name="setup_recognizer">Sistemski glasovni vnos</string>
-    <string name="setup_recognizer_body">Izberite Volla Speech kot aplikacijo pomočnika: poteza pomočnika nato zažene narekovanje.</string>
+    <string name="setup_recognizer_body">Izberite Voilà Speech kot aplikacijo pomočnika: poteza pomočnika nato zažene narekovanje.</string>
     <string name="setup_tile">Ploščica hitrih nastavitev</string>
     <string name="setup_tile_body">Narekujte od koder koli, besedilo gre v odložišče.</string>
     <string name="tile_label">Narekuj</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Odstrani jezikovni paket z %1$s (%2$s MB). Kadar koli ga lahko znova prenesete.</string>
     <string name="lang_missing_title">%1$s ni prenesena</string>
     <string name="lang_missing_body">Aplikacija je zahtevala %1$s. Prenesite jezikovni paket, da boste lahko narekovali v njem, ali izberite drug jezik.</string>
-    <string name="lang_unsupported_body">Aplikacija je zahtevala %1$s, ki je Volla Speech še ne zna prepoznati. Izberite drug jezik.</string>
+    <string name="lang_unsupported_body">Aplikacija je zahtevala %1$s, ki je Voilà Speech še ne zna prepoznati. Izberite drug jezik.</string>
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dovolite mikrofon</string>
-    <string name="onb_mic_body">Volla Speech posluša samo med narekovanjem. Vse ostane v vaši napravi.</string>
+    <string name="onb_mic_body">Voilà Speech posluša samo med narekovanjem. Vse ostane v vaši napravi.</string>
     <string name="onb_mic_settings">Dovoli v nastavitvah</string>
     <string name="onb_lang_title">Prenesite jezik</string>
     <string name="onb_lang_body">Enkrat, %1$s MB. Nato vse deluje brez povezave.</string>
     <string name="onb_lang_with">Vključuje tudi: %1$s</string>
     <string name="onb_lang_button">Prenesi: %1$s</string>
     <string name="onb_lang_other">Drug jezik</string>
-    <string name="onb_kb_title">Nastavite Volla Speech kot tipkovnico</string>
-    <string name="onb_kb_body">Najprej na seznamu vklopite »Glasovni vnos Volla Speech«, nato se vrnite.</string>
+    <string name="onb_kb_title">Nastavite Voilà Speech kot tipkovnico</string>
+    <string name="onb_kb_body">Najprej na seznamu vklopite »Glasovni vnos Voilà Speech«, nato se vrnite.</string>
     <string name="onb_kb_button">Odpri nastavitve tipkovnice</string>
-    <string name="onb_kb_choose_body">Zdaj izberite »Glasovni vnos Volla Speech« kot tipkovnico.</string>
+    <string name="onb_kb_choose_body">Zdaj izberite »Glasovni vnos Voilà Speech« kot tipkovnico.</string>
     <string name="onb_kb_choose">Izberi tipkovnico</string>
-    <string name="more_title">Več iz Volla Speech</string>
+    <string name="more_title">Več iz Voilà Speech</string>
     <string name="dismiss">Skrij</string>
     <string name="settings">Nastavitve</string>
     <string name="settings_setup">Nastavitev</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Iskanje ni uspelo: %1$s</string>
     <string name="update_never">Še ni preverjeno</string>
     <string name="update_last">Zadnje preverjanje %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s je na voljo</string>
+    <string name="app_update_available">Voilà Speech %1$s je na voljo</string>
     <string name="about">Popolnoma brez povezave · Odprta koda (GPL-3.0) · Modeli: tinyasr</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Hlasové zadávání Volla Speech</string>
+    <string name="ime_name">Hlasové zadávání Voilà Speech</string>
     <string name="ime_subtype">Hlas</string>
     <string name="tagline">Převod řeči na text offline. Okamžitě. Soukromě.</string>
     <string name="speak_now">Mluvte…</string>
@@ -16,12 +16,12 @@
     <string name="copy">Kopírovat</string>
     <string name="copied">Zkopírováno</string>
     <string name="done">Hotovo</string>
-    <string name="ime_setup_needed">Dokončete nastavení Volla Speech: povolte mikrofon a stáhněte jazyk.</string>
-    <string name="open_app">Otevřít Volla Speech</string>
+    <string name="ime_setup_needed">Dokončete nastavení Voilà Speech: povolte mikrofon a stáhněte jazyk.</string>
+    <string name="open_app">Otevřít Voilà Speech</string>
     <string name="setup_keyboard">Hlasová klávesnice</string>
-    <string name="setup_keyboard_body">Používejte Volla Speech jako klávesnici a diktujte do libovolného textového pole.</string>
+    <string name="setup_keyboard_body">Používejte Voilà Speech jako klávesnici a diktujte do libovolného textového pole.</string>
     <string name="setup_recognizer">Systémové hlasové zadávání</string>
-    <string name="setup_recognizer_body">Zvolte Volla Speech jako aplikaci asistenta: gesto asistenta pak spustí diktování.</string>
+    <string name="setup_recognizer_body">Zvolte Voilà Speech jako aplikaci asistenta: gesto asistenta pak spustí diktování.</string>
     <string name="setup_tile">Dlaždice rychlého nastavení</string>
     <string name="setup_tile_body">Diktujte odkudkoli, text se uloží do schránky.</string>
     <string name="tile_label">Diktovat</string>
@@ -55,22 +55,22 @@
     <string name="delete_language_body">Odstraní jazykový balíček s %1$s (%2$s MB). Kdykoli ho můžete stáhnout znovu.</string>
     <string name="lang_missing_title">%1$s není stažena</string>
     <string name="lang_missing_body">Aplikace požaduje %1$s. Stáhněte jazykový balíček, abyste v něm mohli diktovat, nebo zvolte jiný jazyk.</string>
-    <string name="lang_unsupported_body">Aplikace požaduje %1$s, kterou Volla Speech zatím neumí rozpoznat. Zvolte jiný jazyk.</string>
+    <string name="lang_unsupported_body">Aplikace požaduje %1$s, kterou Voilà Speech zatím neumí rozpoznat. Zvolte jiný jazyk.</string>
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Povolte mikrofon</string>
-    <string name="onb_mic_body">Volla Speech poslouchá jen během diktování. Vše zůstává ve vašem zařízení.</string>
+    <string name="onb_mic_body">Voilà Speech poslouchá jen během diktování. Vše zůstává ve vašem zařízení.</string>
     <string name="onb_mic_settings">Povolit v nastavení</string>
     <string name="onb_lang_title">Stáhněte jazyk</string>
     <string name="onb_lang_body">Jednorázově %1$s MB. Pak vše funguje offline.</string>
     <string name="onb_lang_with">Obsahuje také: %1$s</string>
     <string name="onb_lang_button">Stáhnout: %1$s</string>
     <string name="onb_lang_other">Jiný jazyk</string>
-    <string name="onb_kb_title">Nastavte Volla Speech jako klávesnici</string>
-    <string name="onb_kb_body">Nejdřív v seznamu zapněte „Hlasové zadávání Volla Speech“ a pak se vraťte.</string>
+    <string name="onb_kb_title">Nastavte Voilà Speech jako klávesnici</string>
+    <string name="onb_kb_body">Nejdřív v seznamu zapněte „Hlasové zadávání Voilà Speech“ a pak se vraťte.</string>
     <string name="onb_kb_button">Otevřít nastavení klávesnice</string>
-    <string name="onb_kb_choose_body">Nyní zvolte „Hlasové zadávání Volla Speech“ jako klávesnici.</string>
+    <string name="onb_kb_choose_body">Nyní zvolte „Hlasové zadávání Voilà Speech“ jako klávesnici.</string>
     <string name="onb_kb_choose">Vybrat klávesnici</string>
-    <string name="more_title">Využijte Volla Speech naplno</string>
+    <string name="more_title">Využijte Voilà Speech naplno</string>
     <string name="dismiss">Skrýt</string>
     <string name="settings">Nastavení</string>
     <string name="settings_setup">Nastavení</string>
@@ -93,6 +93,6 @@
     <string name="update_failed">Hledání selhalo: %1$s</string>
     <string name="update_never">Zatím nekontrolováno</string>
     <string name="update_last">Naposledy zkontrolováno %1$s</string>
-    <string name="app_update_available">Je dostupná verze Volla Speech %1$s</string>
+    <string name="app_update_available">Je dostupná verze Voilà Speech %1$s</string>
     <string name="about">Zcela offline · Open source (GPL-3.0) · Modely: tinyasr</string>
 </resources>

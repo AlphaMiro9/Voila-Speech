@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name">Volla Speech Spracheingabe</string>
+    <string name="ime_name">Voilà Speech Spracheingabe</string>
     <string name="ime_subtype">Sprache</string>
     <string name="tagline">Offline-Spracherkennung. Sofort. Privat.</string>
 
@@ -18,13 +18,13 @@
     <string name="copy">Kopieren</string>
     <string name="copied">Kopiert</string>
     <string name="done">Fertig</string>
-    <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
-    <string name="open_app">Volla Speech öffnen</string>
+    <string name="ime_setup_needed">Richte Voilà Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
+    <string name="open_app">Voilà Speech öffnen</string>
 
     <string name="setup_keyboard">Sprach-Tastatur</string>
-    <string name="setup_keyboard_body">Nutze Volla Speech als Tastatur und diktiere in jedes Textfeld.</string>
+    <string name="setup_keyboard_body">Nutze Voilà Speech als Tastatur und diktiere in jedes Textfeld.</string>
     <string name="setup_recognizer">System-Spracheingabe</string>
-    <string name="setup_recognizer_body">Wähle Volla Speech als Assistent-App: Die Assistent-Geste startet dann das Diktieren.</string>
+    <string name="setup_recognizer_body">Wähle Voilà Speech als Assistent-App: Die Assistent-Geste startet dann das Diktieren.</string>
     <string name="setup_tile">Schnelleinstellungen-Kachel</string>
     <string name="setup_tile_body">Überall diktieren, der Text landet in der Zwischenablage.</string>
     <string name="tile_label">Diktieren</string>
@@ -61,23 +61,23 @@
     <string name="delete_language_body">Entfernt das Sprachpaket mit %1$s (%2$s MB). Du kannst es jederzeit wieder herunterladen.</string>
     <string name="lang_missing_title">%1$s ist nicht heruntergeladen</string>
     <string name="lang_missing_body">Die App möchte %1$s. Lade das Sprachpaket herunter, um darin zu diktieren, oder wähle eine andere Sprache.</string>
-    <string name="lang_unsupported_body">Die App möchte %1$s, das Volla Speech noch nicht erkennen kann. Wähle eine andere Sprache.</string>
+    <string name="lang_unsupported_body">Die App möchte %1$s, das Voilà Speech noch nicht erkennen kann. Wähle eine andere Sprache.</string>
 
     <string name="onb_step">Schritt %1$d von %2$d</string>
     <string name="onb_mic_title">Mikrofon erlauben</string>
-    <string name="onb_mic_body">Volla Speech hört nur zu, während du diktierst. Alles bleibt auf deinem Gerät.</string>
+    <string name="onb_mic_body">Voilà Speech hört nur zu, während du diktierst. Alles bleibt auf deinem Gerät.</string>
     <string name="onb_mic_settings">In den Einstellungen erlauben</string>
     <string name="onb_lang_title">Sprache herunterladen</string>
     <string name="onb_lang_body">Einmalig %1$s MB, danach funktioniert alles offline.</string>
     <string name="onb_lang_with">Enthält auch: %1$s</string>
     <string name="onb_lang_button">%1$s herunterladen</string>
     <string name="onb_lang_other">Andere Sprache</string>
-    <string name="onb_kb_title">Volla Speech als Tastatur festlegen</string>
-    <string name="onb_kb_body">Schalte zuerst „Volla Speech Spracheingabe“ in der Liste ein und komm dann zurück.</string>
+    <string name="onb_kb_title">Voilà Speech als Tastatur festlegen</string>
+    <string name="onb_kb_body">Schalte zuerst „Voilà Speech Spracheingabe“ in der Liste ein und komm dann zurück.</string>
     <string name="onb_kb_button">Zu den Tastatur-Einstellungen</string>
-    <string name="onb_kb_choose_body">Wähle jetzt „Volla Speech Spracheingabe“ als Tastatur aus.</string>
+    <string name="onb_kb_choose_body">Wähle jetzt „Voilà Speech Spracheingabe“ als Tastatur aus.</string>
     <string name="onb_kb_choose">Tastatur auswählen</string>
-    <string name="more_title">Mehr aus Volla Speech</string>
+    <string name="more_title">Mehr aus Voilà Speech</string>
     <string name="dismiss">Ausblenden</string>
 
     <string name="settings">Einstellungen</string>
@@ -101,7 +101,7 @@
     <string name="update_failed">Suche fehlgeschlagen: %1$s</string>
     <string name="update_never">Noch nicht gesucht</string>
     <string name="update_last">Zuletzt gesucht %1$s</string>
-    <string name="app_update_available">Volla Speech %1$s ist verfügbar</string>
+    <string name="app_update_available">Voilà Speech %1$s ist verfügbar</string>
 
     <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
 </resources>

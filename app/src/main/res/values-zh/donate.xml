@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donate_title">支持 Voilà Speech</string>
+    <string name="donate_body">Voilà Speech 免费，无广告，无跟踪。如果你喜欢它，一笔小小的捐赠就能帮助它继续下去。谢谢！</string>
+</resources>

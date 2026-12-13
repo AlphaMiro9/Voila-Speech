@@ -13,7 +13,6 @@ import androidx.lifecycle.viewModelScope
 import app.voilaspeech.engine.Recognizer
 import app.voilaspeech.models.Catalog
 import app.voilaspeech.models.InstalledPack
-import app.voilaspeech.models.ModelRepository
 import app.voilaspeech.models.PackState
 import app.voilaspeech.settings.Settings
 import app.voilaspeech.tile.DictationTileService
@@ -67,7 +66,7 @@ data class HomeState(
     val installedLanguages: List<String> get() = installed.flatMap { it.languages }.distinct()
     val ready: Boolean get() = setup.micGranted && installed.isNotEmpty()
     /** The language every session uses when detection is off. */
-    val fixedLanguage: String? get() = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, installedLanguages)
+    val fixedLanguage: String? get() = languages.firstOrNull { it.selected }?.code // CAPTURE ONLY
 
     /** Switched on and chosen as the keyboard in use. */
     val keyboardReady: Boolean get() = setup.keyboardEnabled && setup.keyboardDefault

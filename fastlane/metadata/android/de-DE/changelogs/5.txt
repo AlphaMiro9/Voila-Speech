@@ -1,0 +1,2 @@
+• Voilà Speech unterstützen: neuer Abschnitt in den Einstellungen mit Buy Me a Coffee und Lightning. Alle zwei Monate fragt die Sprach-Tastatur einmal, das X schließt den Hinweis.
+• Updates: Aus F-Droid oder Zapstore installiert, öffnet die App bei einer neuen Version den Store. Von GitHub installiert, aktualisiert sie sich nach deiner Bestätigung selbst.

@@ -5,7 +5,7 @@ Keine Cloud, kein Konto, kein Tracking. Nach dem einmaligen Download eines Sprac
 Erkennung kein Netz mehr.
 
 - **Sprach-Tastatur (IME):** Voilà Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,
-  nach links wischen markiert wortweise) und Enter, ohne dass das Zuhören endet. Die Sprache
+  nach links wischen markiert wortweise) und Enter, ohne dass das Zuhören endet; Enter halten öffnet die Emoji-Auswahl. Die Sprache
   lässt sich direkt in der Tastatur wählen; die Tastatur-Taste bringt dich zurück zur vorherigen Tastatur.
 - **„Spracheingabe anfordern“** (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`): Ein Sheet gleitet über die App,
   hört zu, beendet sich selbst, wenn du fertig bist, und gibt den Text zurück.
@@ -21,7 +21,8 @@ Erkennung kein Netz mehr.
   Jedes neue Modell wird geprüft und nur übernommen, wenn die App es laden kann.
 - Fordert eine App eine Sprache an, die nicht heruntergeladen ist, erscheint ein Hinweis mit Download statt
   eines stillen Wechsels zu einer anderen Sprache.
-- Oberfläche in allen 31 Sprachen der Modelle.
+- Neue Sprachpakete von tinyasr erscheinen nach der nächsten Update-Suche von selbst in der Sprachenliste.
+- Oberfläche in allen 65 Sprachen der Modelle.
 
 ## Architektur
 

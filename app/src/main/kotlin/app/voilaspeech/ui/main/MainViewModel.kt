@@ -104,12 +104,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val setup = MutableStateFlow(SetupStatus())
     val recognizer = Recognizer(application)
 
-    private val deviceLanguage = Locale.getDefault().language
-    private val suggested = Catalog.suggestedFor(deviceLanguage) ?: Catalog.packs.first()
+    private val deviceLanguage = Catalog.baseLanguage(Locale.getDefault().language)
     private val prefs = application.getSharedPreferences("setup", Application.MODE_PRIVATE)
 
     init {
         setup.value = readSetup()
+        // the keyboard step is offered in one run of the app only, not again on every start
+        if (setup.value.keyboardEnabled || prefs.getBoolean(KEYBOARD_STEP_SHOWN, false)) dismiss(HomeState.SKIPPED_KEYBOARD)
+        finishKeyboardStep()
     }
 
     val state: StateFlow<HomeState> = combine(
@@ -117,14 +119,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         app.models.states,
         app.models.installed,
         setup,
-    ) { settings, states, installed, setup ->
+        Catalog.all,
+    ) { settings, states, installed, setup, packs ->
+        val suggested = Catalog.suggestedFor(deviceLanguage) ?: packs.first()
         val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
         val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
-        val rows = Catalog.packs.flatMap { p -> p.languages.map { it to p } }
+        val rows = packs.flatMap { p -> p.languages.map { it to p } }
             .groupBy({ it.first }, { it.second })
-            .map { (code, packs) ->
+            .map { (code, options) ->
                 // English is in several packs: show the one that is installed or loading, else the first
-                val pack = packs.firstOrNull { states[it.id] !is PackState.Available && states[it.id] != null } ?: packs.first()
+                val pack = options.firstOrNull { states[it.id] !is PackState.Available && states[it.id] != null } ?: options.first()
                 LanguageRow(
                     code = code,
                     pack = pack,
@@ -148,7 +152,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Re-reads what the system knows (permission, enabled keyboard, default recognizer, tile); call on resume. */
     fun refreshSetup() {
         setup.value = readSetup()
+        finishKeyboardStep()
         app.prewarm()
+    }
+
+    /** The guided keyboard step was on screen: the next start goes straight to the home page. */
+    fun keyboardStepShown() = prefs.edit { putBoolean(KEYBOARD_STEP_SHOWN, true) }
+
+    /** Once chosen, the step stays done, also while the user is back on another keyboard. */
+    private fun finishKeyboardStep() {
+        val s = setup.value
+        if (s.keyboardEnabled && s.keyboardDefault && HomeState.SKIPPED_KEYBOARD !in s.dismissed) dismiss(HomeState.SKIPPED_KEYBOARD)
     }
 
     private fun readSetup(): SetupStatus {
@@ -193,6 +207,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun checkUpdates() = viewModelScope.launch { app.updater.check(manual = true) }
     fun checkUpdatesIfDue() = viewModelScope.launch { app.updater.checkIfDue() }
     fun setUpdateInterval(days: Int) = viewModelScope.launch { app.settings.setUpdateInterval(days) }
+    fun setEmojiKey(v: Boolean) = viewModelScope.launch { app.settings.setEmojiKey(v) }
     fun setUpdateOnMobile(v: Boolean) = viewModelScope.launch { app.settings.setUpdateOnMobile(v) }
 
     /** A new language was picked while trying it out: go on in that language. */
@@ -217,5 +232,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() {
         recognizer.cancel()
+    }
+
+    private companion object {
+        const val KEYBOARD_STEP_SHOWN = "keyboard_step_shown"
     }
 }

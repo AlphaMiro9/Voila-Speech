@@ -4,12 +4,17 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.inputmethodservice.InputMethodService
+import android.os.Build
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodSubtype
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -20,6 +25,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -29,10 +35,13 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.voilaspeech.engine.Recognizer
 import app.voilaspeech.engine.Transcript
+import app.voilaspeech.models.Catalog
+import app.voilaspeech.settings.Settings
 import app.voilaspeech.ui.main.MainActivity
 import app.voilaspeech.ui.theme.VoilaTheme
 import app.voilaspeech.ui.voice.rememberLanguageChoice
 import app.voilaspeech.voilaApp
+import java.text.BreakIterator
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -65,6 +74,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     /** Swipe-to-select on the delete key: the cursor and the text before it when the swipe began. */
     private var selectAnchor = -1
     private var selectBefore = ""
+    /** The emoji picker is in place of the voice panel; dictation waits until it closes. */
+    private var emojiOpen by mutableStateOf(false)
+    /** Android 13+: the back gesture closes the emoji picker before the keyboard. */
+    private val closeEmojiOnBack = if (Build.VERSION.SDK_INT >= 33) OnBackInvokedCallback { closeEmoji() } else null
+    /** When listening began (uptime). */
+    private var listeningSince = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -88,9 +103,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)
             setContent {
                 VoilaTheme {
+                    val settings by voilaApp.settings.settings.collectAsStateWithLifecycle(Settings())
                     VoiceKeyboard(
                         recognizer = recognizer,
                         needsSetup = needsSetup,
+                        emojiOpen = emojiOpen,
+                        emojiKey = settings.emojiKey,
                         languageChoice = rememberLanguageChoice(onChanged = ::restartIfListening),
                         actions = KeyboardActions(
                             orb = { haptic(this); edit { if (recognizer.isActive) finishAndCommit() else startListening() } },
@@ -101,6 +119,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                             select = { steps -> edit { select(steps) } },
                             selectEnd = { delete -> edit { selectEnd(delete) } },
                             enter = { haptic(this); editStart(); edit(::enter); editEnd() },
+                            emojiOpen = ::openEmoji,
+                            emojiClose = { haptic(this); closeEmoji() },
+                            emoji = { e -> haptic(this); edit { insertEmoji(e) } },
                             setup = ::openSetup,
                         ),
                     )
@@ -126,11 +147,40 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
         recognizer.reset()
         resumeAfterEdit = false
+        hideEmoji()
         // also called from super.onDestroy(): the lifecycle may already be past this point
         if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
         }
         super.onFinishInputView(finishingInput)
+    }
+
+    // back without the gesture API (Android 12 and older, hardware keys)
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean =
+        if (keyCode == KeyEvent.KEYCODE_BACK && emojiOpen) true else super.onKeyDown(keyCode, event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode != KeyEvent.KEYCODE_BACK || !emojiOpen) return super.onKeyUp(keyCode, event)
+        closeEmoji()
+        return true
+    }
+
+    /** Text selected in the app while dictating: leave it alone, the next words would replace it. */
+    override fun onUpdateSelection(
+        oldSelStart: Int,
+        oldSelEnd: Int,
+        newSelStart: Int,
+        newSelEnd: Int,
+        candidatesStart: Int,
+        candidatesEnd: Int,
+    ) {
+        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        if (newSelStart == newSelEnd || recognizer.state.value.phase != Recognizer.Phase.Listening) return
+        // fields that select their whole text when they get the focus (address bars) are meant to be overwritten
+        if (SystemClock.uptimeMillis() - listeningSince < SELECT_GRACE_MS) return
+        // a late report of a selection that is already gone (swipe on delete)
+        if (currentInputConnection?.getSelectedText(0).isNullOrEmpty()) return
+        pauseForSelection()
     }
 
     override fun onDestroy() {
@@ -160,6 +210,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             needsSetup = true
             return
         }
+        listeningSince = SystemClock.uptimeMillis()
         session?.cancel()
         session = lifecycleScope.launch {
             recognizer.state.collect { s ->
@@ -187,6 +238,22 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
+    /**
+     * Ends the session with the words as they are in the field: committing the final text would move the cursor and
+     * drop the selection. The orb starts again, and what is said then replaces the selected text.
+     */
+    private fun pauseForSelection() {
+        session?.cancel() // at once: no more words from here on
+        edit {
+            if (!recognizer.isActive) return@edit
+            session?.cancel()
+            val lang = recognizer.state.value.transcript.lang
+            recognizer.cancel()
+            currentInputConnection?.finishComposingText()
+            voilaApp.settings.rememberLanguage(lang)
+        }
+    }
+
     /** A new language was picked: a running session continues in it. */
     private fun restartIfListening() = edit {
         if (recognizer.isActive) {
@@ -205,10 +272,40 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     private fun editEnd() = edit {
-        if (resumeAfterEdit) {
+        // editing inside the emoji picker: goes on when the picker closes
+        if (resumeAfterEdit && !emojiOpen) {
             resumeAfterEdit = false
             startListening()
         }
+    }
+
+    private fun openEmoji() {
+        if (emojiOpen) return
+        emojiOpen = true
+        editStart()
+        if (Build.VERSION.SDK_INT >= 33 && closeEmojiOnBack != null) {
+            window.window?.onBackInvokedDispatcher
+                ?.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, closeEmojiOnBack)
+        }
+    }
+
+    private fun closeEmoji() {
+        if (!emojiOpen) return
+        hideEmoji()
+        editEnd()
+    }
+
+    private fun hideEmoji() {
+        if (!emojiOpen) return
+        emojiOpen = false
+        if (Build.VERSION.SDK_INT >= 33 && closeEmojiOnBack != null) {
+            window.window?.onBackInvokedDispatcher?.unregisterOnBackInvokedCallback(closeEmojiOnBack)
+        }
+    }
+
+    private fun insertEmoji(emoji: String) {
+        currentInputConnection?.commitText(emoji, 1)
+        lifecycleScope.launch { voilaApp.settings.rememberEmoji(emoji) }
     }
 
     private fun deleteOne() {
@@ -254,12 +351,35 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
-    /** Back to the keyboard the user came from. */
-    private fun switchBack() {
-        if (!switchToPreviousInputMethod()) {
-            getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
+    /** Back to the keyboard the user came from, in the language spoken here if it has that one. */
+    private suspend fun switchBack() {
+        val imm = getSystemService(InputMethodManager::class.java)
+        val spoken = imm?.let { keyboardFor(it, voilaApp.settings.current()) }
+        if (spoken != null) {
+            switchInputMethod(spoken.first, spoken.second)
+        } else if (!switchToPreviousInputMethod()) {
+            imm?.showInputMethodPicker()
         }
     }
+
+    /**
+     * The last keyboard in the language chosen here or, with automatic detection, heard last. Its own last language
+     * may only have been passed on the way: the globe key steps through all of them before it gets here.
+     */
+    private fun keyboardFor(imm: InputMethodManager, settings: Settings): Pair<String, InputMethodSubtype>? {
+        val language = Catalog.baseLanguage(if (settings.autoDetect) settings.lastLanguage else settings.fixedLanguage)
+        val last = imm.lastInputMethodSubtype ?: return null
+        if (language.isEmpty() || Catalog.baseLanguage(last.tag) == language) return null
+        val (id, subtypes) = imm.enabledInputMethodList.asSequence()
+            .filter { it.packageName != packageName }
+            .map { it.id to imm.getEnabledInputMethodSubtypeList(it, true) }
+            .firstOrNull { (_, subtypes) -> last in subtypes } ?: return null
+        return subtypes.find { Catalog.baseLanguage(it.tag) == language }?.let { id to it }
+    }
+
+    /** The language tag; many keyboards only fill in the older locale ("de_CH"). */
+    @Suppress("DEPRECATION")
+    private val InputMethodSubtype.tag: String get() = languageTag.ifEmpty { locale.replace('_', '-') }
 
     private fun separatorBeforeCursor(): String {
         val before = currentInputConnection?.getTextBeforeCursor(1, 0)
@@ -276,15 +396,32 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     companion object {
         private const val SELECT_LOOKBACK = 2_000
+        private const val SELECT_GRACE_MS = 500L
 
-        /** Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). */
+        /**
+         * Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). Every
+         * emoji counts as a word of its own: they usually stand in a row without spaces.
+         */
         internal fun wordsBack(text: String, n: Int): Int {
+            val chars = BreakIterator.getCharacterInstance().apply { setText(text) }
+            fun before(i: Int) = chars.preceding(i).coerceAtLeast(0)
             var i = text.length
             repeat(n) {
                 while (i > 0 && text[i - 1].isWhitespace()) i--
-                while (i > 0 && !text[i - 1].isWhitespace()) i--
+                if (i > 0 && isEmoji(text, before(i), i)) {
+                    i = before(i)
+                } else {
+                    while (i > 0 && !text[i - 1].isWhitespace() && !isEmoji(text, before(i), i)) i = before(i)
+                }
             }
             return text.length - i
+        }
+
+        /** Whether the character at [start] until [end] is an emoji: a pictogram, or a sign or digit drawn as one. */
+        private fun isEmoji(text: String, start: Int, end: Int): Boolean {
+            val first = text.codePointAt(start)
+            return (first >= 0x2600 && Character.getType(first) == Character.OTHER_SYMBOL.toInt()) ||
+                (start until end).any { text[it] == '\uFE0F' || text[it] == '\u20E3' }
         }
     }
 }

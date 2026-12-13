@@ -80,8 +80,7 @@ class VoilaRecognitionService : RecognitionService() {
     /** Android 13+: an app asks to download the model for its language (e.g. after ERROR_LANGUAGE_UNAVAILABLE). */
     override fun onTriggerModelDownload(recognizerIntent: Intent) {
         val tag = recognizerIntent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE) ?: return
-        val base = tag.replace('_', '-').substringBefore('-').lowercase()
-        Catalog.suggestedFor(base)?.let { voilaApp.models.download(it.id) }
+        Catalog.suggestedFor(tag)?.let { voilaApp.models.download(it.id) }
     }
 
     override fun onStopListening(listener: Callback) {

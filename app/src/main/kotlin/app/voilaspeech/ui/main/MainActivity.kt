@@ -8,26 +8,68 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntOffset
 import app.voilaspeech.tile.DictationTileService
 import app.voilaspeech.ui.theme.VoilaTheme
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 private enum class Page { Home, Languages, Settings }
+
+/** How far a page goes along with the back gesture before the finger lets go. */
+private const val BACK_PREVIEW = 0.35f
+private const val BACK_MILLIS = 350
+
+/** Pages are drawn above the home page, whichever of them comes or goes. */
+private const val HOME_Z = -1f
+private const val PAGE_Z = 1f
+
+/**
+ * Moves [pages] to [page], and during a back gesture to the home page in step with the finger (predictive back).
+ * Letting go goes on from there; a cancelled gesture runs back.
+ */
+@Composable
+private fun PageTransitions(pages: SeekableTransitionState<Page>, page: Page, onBack: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(page) { pages.animateTo(page) }
+    PredictiveBackHandler(enabled = page != Page.Home) { events ->
+        try {
+            // a preview only: the page follows the finger a part of the way, letting go finishes it
+            events.collect { pages.seekTo(it.progress * BACK_PREVIEW, Page.Home) }
+            onBack()
+        } catch (e: CancellationException) {
+            // this coroutine ends with the gesture, so the way back runs outside of it
+            scope.launch {
+                animate(pages.fraction, 0f) { value, _ ->
+                    launch { if (value > 0f) pages.seekTo(value, Page.Home) else pages.snapTo(page) }
+                }
+            }
+            throw e
+        }
+    }
+}
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -38,16 +80,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             VoilaTheme {
                 var page by rememberSaveable { mutableStateOf(Page.Home) }
-                BackHandler(enabled = page != Page.Home) { page = Page.Home }
-                AnimatedContent(
-                    targetState = page,
+                val pages = remember { SeekableTransitionState(page) }
+                PageTransitions(pages, page, onBack = { page = Page.Home })
+                rememberTransition(pages, label = "page").AnimatedContent(
                     transitionSpec = {
-                        val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
-                        val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 500f)
-                        (slideInHorizontally(motion) { it * dir / 3 } + fadeIn())
-                            .togetherWith(slideOutHorizontally(motion) { -it * dir / 3 } + fadeOut())
+                        // a page lies on top of the home page and slides in and out; nothing fades, so texts never mix
+                        if (targetState != Page.Home) {
+                            val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 500f)
+                            ContentTransform(slideInHorizontally(motion) { it }, slideOutHorizontally(motion) { -it / 4 }, PAGE_Z)
+                        } else {
+                            // even steps: the back gesture moves through this animation with the finger
+                            val motion = tween<IntOffset>(BACK_MILLIS, easing = FastOutSlowInEasing)
+                            ContentTransform(slideInHorizontally(motion) { -it / 4 }, slideOutHorizontally(motion) { it }, HOME_Z)
+                        }
                     },
-                    label = "page",
                 ) { p ->
                     when (p) {
                         Page.Languages -> LanguagesScreen(vm, onBack = { page = Page.Home })

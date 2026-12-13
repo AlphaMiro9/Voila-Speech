@@ -5,8 +5,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ApplicationInfo
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,8 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -82,7 +78,6 @@ fun DonationPanel(onClose: () -> Unit) {
 /** The settings section's content. */
 @Composable
 fun DonationSettings() {
-    val context = LocalContext.current
     Text(
         stringResource(R.string.donate_body),
         style = MaterialTheme.typography.bodyMedium,
@@ -90,17 +85,6 @@ fun DonationSettings() {
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
     )
     DonationWays(Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
-    // debug builds only: nobody can wait two months to see the request
-    if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
-        var due by remember { mutableStateOf(false) }
-        ListItem(
-            modifier = Modifier.clickable { DonationReminder(context).makeDue(); due = true },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-            supportingContent = {
-                Text(stringResource(if (due) R.string.donate_test_done else R.string.donate_test_body))
-            },
-        ) { Text(stringResource(R.string.donate_test)) }
-    }
 }
 
 /** Both open where one can pay: the page in the browser, the address in a Lightning wallet. Without one it is copied. */

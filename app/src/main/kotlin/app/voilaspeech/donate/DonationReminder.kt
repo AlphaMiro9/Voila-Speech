@@ -48,9 +48,6 @@ class DonationReminder(context: Context) {
         open = false
     }
 
-    /** For tests: the request comes the next time the keyboard opens. */
-    fun makeDue() = prefs.edit { putLong(NEXT, System.currentTimeMillis()) }
-
     private fun postpone(now: Long) = prefs.edit { putLong(NEXT, now + INTERVAL_MS) }
 
     companion object {

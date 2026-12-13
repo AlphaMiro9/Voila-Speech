@@ -3,7 +3,4 @@
     <string name="donate_title">Support Voilà Speech</string>
     <string name="donate_body">Voilà Speech is free, with no ads and no tracking. If you enjoy it, a small donation helps keep it going. Thank you!</string>
     <!-- debug builds only -->
-    <string name="donate_test" translatable="false">Test: show the donation request</string>
-    <string name="donate_test_body" translatable="false">Only in test builds. Tap, then open the voice keyboard.</string>
-    <string name="donate_test_done" translatable="false">Ready: open the voice keyboard in any text field now.</string>
 </resources>

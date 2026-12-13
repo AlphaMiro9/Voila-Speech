@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             VoilaTheme {
-                var page by rememberSaveable { mutableStateOf(Page.Home) }
+                var page by rememberSaveable { mutableStateOf(if (intent.hasExtra("languages")) Page.Languages else Page.Home) }
                 val pages = remember { SeekableTransitionState(page) }
                 PageTransitions(pages, page, onBack = { page = Page.Home })
                 rememberTransition(pages, label = "page").AnimatedContent(

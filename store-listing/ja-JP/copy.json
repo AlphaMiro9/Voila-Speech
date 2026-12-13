@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "話すだけで、\n*文字になる*",
+    "body": "あらゆる入力欄で使える音声キーボード。"
+  },
+  "languages": {
+    "title": "60以上の言語を\n*オフラインで*",
+    "body": "一度ダウンロードすれば、通信なしで音声入力。"
+  },
+  "emoji": {
+    "title": "絵文字も\n*長押しひとつ*",
+    "body": "Enter を長押しして選び、そのまま話し続けられます。"
+  },
+  "everywhere": {
+    "title": "いつものアプリで\n*音声入力*",
+    "body": "画面の上に開き、聞き取って、テキストを渡します。"
+  },
+  "private": {
+    "title": "あなたの声は\n*端末の中だけ*",
+    "body": "クラウドなし、アカウントなし、追跡なし。"
+  }
+}

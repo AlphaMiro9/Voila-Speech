@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Tu vorbești,\ntelefonul *scrie*",
+    "body": "Tastatura vocală pentru orice câmp de text."
+  },
+  "languages": {
+    "title": "Peste 60 de limbi,\ntoate *offline*",
+    "body": "Descarcă o dată, apoi dictează fără rețea."
+  },
+  "emoji": {
+    "title": "Emoji\n*dintr-o apăsare*",
+    "body": "Ține apăsat Enter și alege. Apoi vorbește mai departe."
+  },
+  "everywhere": {
+    "title": "Introducere vocală\n*în aplicațiile tale*",
+    "body": "Se deschide deasupra, ascultă și returnează textul."
+  },
+  "private": {
+    "title": "Vocea ta rămâne\n*pe telefonul tău*",
+    "body": "Fără cloud, fără cont, fără urmărire."
+  }
+}

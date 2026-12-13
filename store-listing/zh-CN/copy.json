@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "你来说，\n它来*写*",
+    "body": "适用于任何文本框的语音键盘。"
+  },
+  "languages": {
+    "title": "60 多种语言，\n全部*离线*",
+    "body": "下载一次，之后无需网络即可听写。"
+  },
+  "emoji": {
+    "title": "表情符号，\n*一按即来*",
+    "body": "长按 Enter 选择，然后继续说。"
+  },
+  "everywhere": {
+    "title": "在你的应用中\n*语音输入*",
+    "body": "在上层打开，聆听，然后返回文字。"
+  },
+  "private": {
+    "title": "你的声音留在\n*你的手机上*",
+    "body": "没有云端，没有账号，没有跟踪。"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Þú talar,\nsíminn *skrifar*",
+    "body": "Raddlyklaborð fyrir alla textareiti."
+  },
+  "languages": {
+    "title": "Yfir 60 tungumál,\nöll *án nettengingar*",
+    "body": "Sæktu einu sinni og lestu svo fyrir án nets."
+  },
+  "emoji": {
+    "title": "Tjákn með\n*einni snertingu*",
+    "body": "Haltu Enter inni og veldu. Haltu svo áfram að tala."
+  },
+  "everywhere": {
+    "title": "Raddinnsláttur fyrir\n*forritin þín*",
+    "body": "Opnast ofan á, hlustar og skilar textanum."
+  },
+  "private": {
+    "title": "Röddin þín verður eftir\n*í símanum*",
+    "body": "Ekkert ský, enginn aðgangur, engin rakning."
+  }
+}

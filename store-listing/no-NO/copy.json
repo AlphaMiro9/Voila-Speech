@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Du snakker.\nDen *skriver*.",
+    "body": "Taletastaturet for alle tekstfelt."
+  },
+  "languages": {
+    "title": "Over 60 språk,\nalle *uten nett*",
+    "body": "Last ned én gang, og dikter uten nettverk."
+  },
+  "emoji": {
+    "title": "Emojier med\n*ett trykk*",
+    "body": "Hold inne Enter og velg. Snakk så videre."
+  },
+  "everywhere": {
+    "title": "Taleinndata for\n*appene dine*",
+    "body": "Åpnes oppå, lytter og gir teksten tilbake."
+  },
+  "private": {
+    "title": "Stemmen din blir\n*på telefonen*",
+    "body": "Ingen sky, ingen konto, ingen sporing."
+  }
+}

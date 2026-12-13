@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Sinä puhut,\npuhelin *kirjoittaa*",
+    "body": "Puhenäppäimistö kaikkiin tekstikenttiin."
+  },
+  "languages": {
+    "title": "Yli 60 kieltä,\nkaikki *offline*",
+    "body": "Lataa kerran ja sanele ilman verkkoa."
+  },
+  "emoji": {
+    "title": "Emojit\n*yhdellä painalluksella*",
+    "body": "Pidä Enteriä painettuna ja valitse. Jatka sitten puhumista."
+  },
+  "everywhere": {
+    "title": "Puhesyöttö\n*sovelluksiisi*",
+    "body": "Avautuu päälle, kuuntelee ja palauttaa tekstin."
+  },
+  "private": {
+    "title": "Äänesi pysyy\n*puhelimessasi*",
+    "body": "Ei pilveä, ei tiliä, ei seurantaa."
+  }
+}

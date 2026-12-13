@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Jūs kalbate,\njis *rašo*",
+    "body": "Balso klaviatūra bet kuriam teksto laukui."
+  },
+  "languages": {
+    "title": "Daugiau nei 60 kalbų,\nvisos *neprisijungus*",
+    "body": "Atsisiųskite kartą ir diktuokite be tinklo."
+  },
+  "emoji": {
+    "title": "Jaustukai\n*vienu paspaudimu*",
+    "body": "Palaikykite „Enter“ ir pasirinkite. Tada kalbėkite toliau."
+  },
+  "everywhere": {
+    "title": "Įvestis balsu\n*jūsų programoms*",
+    "body": "Atsidaro viršuje, klauso ir grąžina tekstą."
+  },
+  "private": {
+    "title": "Jūsų balsas lieka\n*jūsų telefone*",
+    "body": "Jokios debesijos, jokios paskyros, jokio sekimo."
+  }
+}

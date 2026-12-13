@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Du taler.\nDen *skriver*.",
+    "body": "Stemmetastaturet til ethvert tekstfelt."
+  },
+  "languages": {
+    "title": "Over 60 sprog,\nalle *offline*",
+    "body": "Hent én gang, og diktér uden netværk."
+  },
+  "emoji": {
+    "title": "Emojier med\n*ét tryk*",
+    "body": "Hold Enter nede, og vælg. Tal så videre."
+  },
+  "everywhere": {
+    "title": "Stemmeinput til\n*dine apps*",
+    "body": "Åbner ovenpå, lytter og giver teksten tilbage."
+  },
+  "private": {
+    "title": "Din stemme bliver\n*på telefonen*",
+    "body": "Ingen sky, ingen konto, ingen sporing."
+  }
+}

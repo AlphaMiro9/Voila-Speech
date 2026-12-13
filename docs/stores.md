@@ -1,7 +1,7 @@
 # Stores: F-Droid und Zapstore
 
 Nur für Voilà Speech. Texte und Bilder liegen in `fastlane/metadata/android/`, die Bilder entstehen aus
-`store-listing/` (`npx screenshot-studio export --fastlane`).
+`store-listing/`. Wie, steht in [store-images.md](store-images.md).
 
 ## Beta-Versionen
 

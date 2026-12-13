@@ -8,11 +8,6 @@ Made with [Screenshot Studio](https://github.com/bernaferrari/screenshot-studio)
 | Words, per language | `<locale>/copy.json`, `<locale>/listing.json` |
 | The look | `theme.css`, `theme.ts` |
 | Image and capture sizes | `profiles.json` |
-| The capture tour | `capture.tour.ts` (build and runs: `studio.json` → `capture`) |
+| Captures on a phone | `capture/` |
 
-```sh
-npx screenshot-studio studio --open     # the editor
-npx screenshot-studio check             # quick check, no rendering
-npx screenshot-studio export            # render every card
-npx screenshot-studio recapture --boot  # build, capture on the emulator, export
-```
+How the images are made, step by step: [docs/store-images.md](../docs/store-images.md).

@@ -70,3 +70,35 @@ header p{margin:28px 0 0;font-size:42px;line-height:1.28;font-weight:440;color:v
 .phone header{text-align:center}
 .phone h1{font-size:100px}
 .phone header p{margin:24px auto 0}
+
+/* Every script its own sans face: a system default may be a serif, or Nastaliq (far too tall here) for Urdu. */
+:root:lang(ar),:root:lang(fa),:root:lang(ur){--script-font:"Noto Sans Arabic"}
+:root:lang(iw),:root:lang(he){--script-font:"Noto Sans Hebrew"}
+:root:lang(hi),:root:lang(mr){--script-font:"Noto Sans Devanagari"}
+:root:lang(as),:root:lang(bn){--script-font:"Noto Sans Bengali"}
+:root:lang(gu){--script-font:"Noto Sans Gujarati"}
+:root:lang(pa){--script-font:"Noto Sans Gurmukhi"}
+:root:lang(or){--script-font:"Noto Sans Oriya"}
+:root:lang(ta){--script-font:"Noto Sans Tamil"}
+:root:lang(te){--script-font:"Noto Sans Telugu"}
+:root:lang(kn){--script-font:"Noto Sans Kannada"}
+:root:lang(ml){--script-font:"Noto Sans Malayalam"}
+:root:lang(si){--script-font:"Noto Sans Sinhala"}
+:root:lang(th){--script-font:"Noto Sans Thai"}
+:root:lang(lo){--script-font:"Noto Sans Lao"}
+:root:lang(km){--script-font:"Noto Sans Khmer"}
+:root:lang(my){--script-font:"Noto Sans Myanmar"}
+:root:lang(hy){--script-font:"Noto Sans Armenian"}
+:root:lang(ka){--script-font:"Noto Sans Georgian"}
+:root:lang(ja){--script-font:"Noto Sans CJK JP"}
+:root:lang(ko){--script-font:"Noto Sans CJK KR"}
+:root:lang(zh-CN){--script-font:"Noto Sans CJK SC"}
+:root:lang(zh-HK){--script-font:"Noto Sans CJK HK"}
+
+/* Right to left: sentence marks and Latin words go where they belong. */
+:root:is(:lang(ar),:lang(fa),:lang(iw),:lang(ur)) header{direction:rtl}
+
+/* These scripts reach further up and down than Latin, and must not be pulled together. */
+:root:is(:lang(ar),:lang(fa),:lang(ur),:lang(hi),:lang(mr),:lang(as),:lang(bn),:lang(gu),:lang(pa),:lang(or),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(si),:lang(th),:lang(lo),:lang(km),:lang(my)) h1{font-size:92px;line-height:1.28;letter-spacing:0}
+:root:is(:lang(iw),:lang(hy),:lang(ka),:lang(ja),:lang(ko),:lang(zh)) h1{font-size:100px;line-height:1.14;letter-spacing:0}
+:root:is(:lang(ml),:lang(ta),:lang(my),:lang(te),:lang(kn),:lang(si)) h1{font-size:80px}

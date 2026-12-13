@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Siz gapirasiz,\nu *yozadi*",
+    "body": "Har qanday matn maydoni uchun ovozli klaviatura."
+  },
+  "languages": {
+    "title": "60 dan ortiq til,\nhammasi *oflayn*",
+    "body": "Bir marta yuklab oling, keyin tarmoqsiz ayting."
+  },
+  "emoji": {
+    "title": "Emojilar\n*bitta bosishda*",
+    "body": "Enter tugmasini bosib turib tanlang. Keyin gapiravering."
+  },
+  "everywhere": {
+    "title": "Ilovalaringiz uchun\n*ovozli kiritish*",
+    "body": "Ustida ochiladi, tinglaydi va matnni qaytaradi."
+  },
+  "private": {
+    "title": "Ovozingiz qoladi\n*telefoningizda*",
+    "body": "Bulut yo‘q, hisob yo‘q, kuzatuv yo‘q."
+  }
+}

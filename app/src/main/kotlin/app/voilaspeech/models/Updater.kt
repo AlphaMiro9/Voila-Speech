@@ -135,6 +135,7 @@ class Updater(
     }
 
     private fun checkApp() {
+        if (StoreInstall.fromStore(context)) return
         val o = JSONObject(get("https://api.github.com/repos/$APP_REPO/releases/latest"))
         val version = o.getString("tag_name").removePrefix("v")
         val assets: JSONArray = o.optJSONArray("assets") ?: JSONArray()
@@ -148,6 +149,7 @@ class Updater(
     }
 
     private fun readRelease(): AppRelease? {
+        if (StoreInstall.fromStore(context)) return null
         val v = prefs.getString(APP_VERSION, null) ?: return null
         val url = prefs.getString(APP_URL, null) ?: return null
         val current = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()

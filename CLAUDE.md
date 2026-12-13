@@ -83,7 +83,7 @@ rustup target add aarch64-linux-android x86_64-linux-android
   Deinstallation und ohne dass die heruntergeladenen Sprachpakete verloren gehen.
   SHA-256: `12:53:02:A3:DE:72:43:89:DB:E9:C2:71:B9:95:CF:9C:25:65:2A:19:4D:A1:9D:21:6D:C6:57:57:EE:37:7C:F2`
 - **Release-Schlüssel** (Alias `volla-speech`, `CN=Volla Speech, O=AlphaMiro9`), SHA-256:
-  `31:24:F1:18:7A:E5:AF:9D:5F:01:81:9F:35:66:A5:D5:E8:41:20:0C:09:1B:FF:8C:CB:BF:C6:D5:09:8D:84:25`.
+  `57:9A:BF:7B:F9:53:19:1C:29:05:6A:6E:C4:92:87:50:27:6A:8E:1B:8D:5E:3C:FE:DD:8E:10:9C:35:67:D6:E7`.
   Liegt als GitHub-Secrets `VOILA_KEYSTORE_BASE64`, `VOILA_KEYSTORE_PASSWORD`, `VOILA_KEY_ALIAS`, `VOILA_KEY_PASSWORD`;
   die einzige Sicherungskopie (Datei + Passwort) hat der Nutzer. Ohne ihn keine Updates mehr – nie neu erzeugen,
   ohne dass der Nutzer es ausdrücklich will.

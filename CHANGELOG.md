@@ -8,6 +8,8 @@ automatisch zu den Release-Notes auf GitHub.
 - **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Buy-Me-a-Coffee-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; das X oben rechts schließt den Hinweis. Ein Tipp auf die Lightning-Adresse öffnet die Wallet.
 - **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
 
+## [0.5.0] – 2026-12-13
+
 - **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
 - **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
 
@@ -99,7 +101,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.voilaspeech/.recognizer.VoilaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/voila-speech/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/voila-speech/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.5.0
 [0.4.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0
 [0.2.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.2.0

@@ -1,0 +1,367 @@
+{
+  "ok": true,
+  "cards": [
+    {
+      "locale": "en-US",
+      "kind": "phone",
+      "index": 0,
+      "feature": "keyboard",
+      "file": "en-US/phone/01-keyboard.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 207447,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/01-keyboard.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "en-US",
+      "kind": "phone",
+      "index": 1,
+      "feature": "languages",
+      "file": "en-US/phone/02-languages.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 264165,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/02-languages.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "en-US",
+      "kind": "phone",
+      "index": 2,
+      "feature": "emoji",
+      "file": "en-US/phone/03-emoji.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 278972,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/03-emoji.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "en-US",
+      "kind": "phone",
+      "index": 3,
+      "feature": "everywhere",
+      "file": "en-US/phone/04-everywhere.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 206983,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/04-everywhere.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "en-US",
+      "kind": "phone",
+      "index": 4,
+      "feature": "private",
+      "file": "en-US/phone/05-private.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 244449,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/05-home.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "en-US",
+      "kind": "feature",
+      "index": 0,
+      "feature": "feature-graphic",
+      "file": "en-US/graphics/feature-graphic.png",
+      "width": 1024,
+      "height": 500,
+      "bytes": 244129,
+      "notes": [],
+      "layout": {
+        "width": 1024,
+        "height": 500,
+        "devices": [
+          {
+            "raw": "phone/05-home.png",
+            "left": 610,
+            "top": 56,
+            "width": 330,
+            "height": 716
+          }
+        ],
+        "callouts": []
+      }
+    },
+    {
+      "locale": "de-DE",
+      "kind": "phone",
+      "index": 0,
+      "feature": "keyboard",
+      "file": "de-DE/phone/01-keyboard.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 224022,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/01-keyboard.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "de-DE",
+      "kind": "phone",
+      "index": 1,
+      "feature": "languages",
+      "file": "de-DE/phone/02-languages.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 280957,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/02-languages.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "de-DE",
+      "kind": "phone",
+      "index": 2,
+      "feature": "emoji",
+      "file": "de-DE/phone/03-emoji.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 286356,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/03-emoji.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "de-DE",
+      "kind": "phone",
+      "index": 3,
+      "feature": "everywhere",
+      "file": "de-DE/phone/04-everywhere.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 219489,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/04-everywhere.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    },
+    {
+      "locale": "de-DE",
+      "kind": "phone",
+      "index": 4,
+      "feature": "private",
+      "file": "de-DE/phone/05-private.jpg",
+      "width": 1080,
+      "height": 2160,
+      "bytes": 260900,
+      "notes": [],
+      "layout": {
+        "width": 1080,
+        "height": 2160,
+        "devices": [
+          {
+            "raw": "phone/05-home.png",
+            "left": 185,
+            "top": 545,
+            "width": 710,
+            "height": 1544
+          }
+        ],
+        "header": {
+          "left": 84,
+          "top": 110,
+          "width": 912,
+          "height": 282
+        },
+        "callouts": []
+      }
+    }
+  ],
+  "warnings": [
+    "en-US/phone/01-home.jpg is no longer in the gallery; delete it, or export with --prune"
+  ],
+  "locales": [
+    {
+      "locale": "en-US",
+      "cards": 6,
+      "untranslated": 0,
+      "borrowedCaptures": 0,
+      "movedCallouts": 0,
+      "fixedCallouts": 0,
+      "shrunk": 0
+    },
+    {
+      "locale": "de-DE",
+      "cards": 5,
+      "untranslated": 0,
+      "borrowedCaptures": 0,
+      "movedCallouts": 0,
+      "fixedCallouts": 0,
+      "shrunk": 0
+    }
+  ],
+  "finishedAt": "2026-12-13T11:06:43.944Z",
+  "options": {
+    "strict": false
+  }
+}

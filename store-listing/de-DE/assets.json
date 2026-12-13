@@ -1,0 +1,81 @@
+{
+  "galleries": {
+    "phone": [
+      {
+        "locale": "de-DE",
+        "kind": "phone",
+        "index": 0,
+        "feature": "keyboard",
+        "file": "phone/01-keyboard.jpg",
+        "width": 1080,
+        "height": 2160,
+        "bytes": 224022,
+        "notes": [],
+        "slide": 0,
+        "sources": [
+          "raw/phone/01-keyboard.png"
+        ]
+      },
+      {
+        "locale": "de-DE",
+        "kind": "phone",
+        "index": 1,
+        "feature": "languages",
+        "file": "phone/02-languages.jpg",
+        "width": 1080,
+        "height": 2160,
+        "bytes": 280957,
+        "notes": [],
+        "slide": 1,
+        "sources": [
+          "raw/phone/02-languages.png"
+        ]
+      },
+      {
+        "locale": "de-DE",
+        "kind": "phone",
+        "index": 2,
+        "feature": "emoji",
+        "file": "phone/03-emoji.jpg",
+        "width": 1080,
+        "height": 2160,
+        "bytes": 286356,
+        "notes": [],
+        "slide": 2,
+        "sources": [
+          "raw/phone/03-emoji.png"
+        ]
+      },
+      {
+        "locale": "de-DE",
+        "kind": "phone",
+        "index": 3,
+        "feature": "everywhere",
+        "file": "phone/04-everywhere.jpg",
+        "width": 1080,
+        "height": 2160,
+        "bytes": 219489,
+        "notes": [],
+        "slide": 3,
+        "sources": [
+          "raw/phone/04-everywhere.png"
+        ]
+      },
+      {
+        "locale": "de-DE",
+        "kind": "phone",
+        "index": 4,
+        "feature": "private",
+        "file": "phone/05-private.jpg",
+        "width": 1080,
+        "height": 2160,
+        "bytes": 260900,
+        "notes": [],
+        "slide": 4,
+        "sources": [
+          "raw/phone/05-home.png"
+        ]
+      }
+    ]
+  }
+}

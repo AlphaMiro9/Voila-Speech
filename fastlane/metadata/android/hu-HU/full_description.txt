@@ -1,0 +1,18 @@
+Offline beszédfelismerés. Azonnal. Privátan.
+
+<b>Ön beszél, a telefon ír</b>
+Hangbillentyűzet minden szövegmezőhöz.
+
+<b>Több mint 60 nyelv, mind offline</b>
+Egyszer letölti, aztán hálózat nélkül diktál.
+
+<b>Emojik egy nyomásra</b>
+Tartsa lenyomva az Entert, és válasszon. Aztán beszéljen tovább.
+
+<b>Hangbevitel az alkalmazásaihoz</b>
+Megnyílik felül, figyel, és visszaadja a szöveget.
+
+<b>A hangja a telefonján marad</b>
+Nincs felhő, nincs fiók, nincs követés.
+
+Teljesen offline · Nyílt forráskódú (GPL-3.0) · Modellek: tinyasr

@@ -78,7 +78,10 @@ header p{margin:28px 0 0;font-size:42px;line-height:1.28;font-weight:440;color:v
 :root:lang(as),:root:lang(bn){--script-font:"Noto Sans Bengali"}
 :root:lang(gu){--script-font:"Noto Sans Gujarati"}
 :root:lang(pa){--script-font:"Noto Sans Gurmukhi"}
-:root:lang(or){--script-font:"Noto Sans Oriya"}
+/* newer than the packaged one, which puts vowel signs in the wrong place */
+@font-face{font-family:"Voila Oriya";src:url(assets/NotoSansOriya-400.woff2) format("woff2");font-weight:100 599;font-display:block}
+@font-face{font-family:"Voila Oriya";src:url(assets/NotoSansOriya-700.woff2) format("woff2");font-weight:600 900;font-display:block}
+:root:lang(or){--script-font:"Voila Oriya"}
 :root:lang(ta){--script-font:"Noto Sans Tamil"}
 :root:lang(te){--script-font:"Noto Sans Telugu"}
 :root:lang(kn){--script-font:"Noto Sans Kannada"}
@@ -102,3 +105,6 @@ header p{margin:28px 0 0;font-size:42px;line-height:1.28;font-weight:440;color:v
 :root:is(:lang(ar),:lang(fa),:lang(ur),:lang(hi),:lang(mr),:lang(as),:lang(bn),:lang(gu),:lang(pa),:lang(or),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(si),:lang(th),:lang(lo),:lang(km),:lang(my)) h1{font-size:92px;line-height:1.28;letter-spacing:0}
 :root:is(:lang(iw),:lang(hy),:lang(ka),:lang(ja),:lang(ko),:lang(zh)) h1{font-size:100px;line-height:1.14;letter-spacing:0}
 :root:is(:lang(ml),:lang(ta),:lang(my),:lang(te),:lang(kn),:lang(si)) h1{font-size:80px}
+
+/* Japanese: break between phrases, not inside a word. */
+:root:lang(ja) header p{word-break:auto-phrase}

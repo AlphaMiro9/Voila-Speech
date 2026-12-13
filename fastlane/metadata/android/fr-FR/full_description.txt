@@ -1,0 +1,18 @@
+Reconnaissance vocale hors ligne. Instantanée. Privée.
+
+<b>Vous parlez, il écrit</b>
+Le clavier vocal pour tous les champs de texte.
+
+<b>Plus de 60 langues, toutes hors ligne</b>
+Téléchargez une fois, puis dictez sans réseau.
+
+<b>Les emojis d’un seul appui</b>
+Maintenez Entrée et choisissez. Puis continuez à parler.
+
+<b>La saisie vocale pour vos applis</b>
+S’ouvre par-dessus, écoute et renvoie le texte.
+
+<b>Votre voix reste sur votre téléphone</b>
+Pas de cloud, pas de compte, pas de pistage.
+
+Entièrement hors ligne · Open source (GPL-3.0) · Modèles : tinyasr

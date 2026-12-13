@@ -1,0 +1,18 @@
+Spraak naar tekst, offline. Direct. Privé.
+
+<b>Jij praat, je telefoon schrijft</b>
+Het spraaktoetsenbord voor elk tekstveld.
+
+<b>Meer dan 60 talen, allemaal offline</b>
+Eén keer downloaden, daarna dicteren zonder netwerk.
+
+<b>Emoji’s met één druk</b>
+Houd Enter ingedrukt en kies. Praat dan verder.
+
+<b>Spraakinvoer voor jouw apps</b>
+Opent erbovenop, luistert en geeft de tekst terug.
+
+<b>Je stem blijft op je telefoon</b>
+Geen cloud, geen account, geen tracking.
+
+Volledig offline · Open source (GPL-3.0) · Modellen: tinyasr

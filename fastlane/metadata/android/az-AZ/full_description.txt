@@ -1,0 +1,18 @@
+Oflayn nitqdən mətnə. Dərhal. Məxfi.
+
+<b>Siz danışın, o yazsın</b>
+İstənilən mətn sahəsi üçün səsli klaviatura.
+
+<b>60-dan çox dil, hamısı oflayn</b>
+Bir dəfə endirin, sonra şəbəkəsiz diktə edin.
+
+<b>Emojilər bir toxunuşla</b>
+Enter-i basılı saxlayıb seçin. Sonra danışmağa davam edin.
+
+<b>Tətbiqləriniz üçün səsli daxiletmə</b>
+Üstdə açılır, dinləyir və mətni qaytarır.
+
+<b>Səsiniz qalır telefonunuzda</b>
+Bulud yox, hesab yox, izləmə yox.
+
+Tam oflayn · Açıq mənbə (GPL-3.0) · Modellər: tinyasr

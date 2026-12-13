@@ -1,0 +1,18 @@
+Runa tekstā bezsaistē. Uzreiz. Privāti.
+
+<b>Jūs runājat, tas raksta</b>
+Balss tastatūra jebkuram teksta laukam.
+
+<b>Vairāk nekā 60 valodu, visas bezsaistē</b>
+Lejupielādējiet vienreiz un diktējiet bez tīkla.
+
+<b>Emocijzīmes ar vienu pieskārienu</b>
+Turiet Enter un izvēlieties. Tad runājiet tālāk.
+
+<b>Balss ievade jūsu lietotnēm</b>
+Atveras virspusē, klausās un atdod tekstu.
+
+<b>Jūsu balss paliek jūsu tālrunī</b>
+Bez mākoņa, bez konta, bez izsekošanas.
+
+Pilnībā bezsaistē · Atvērtais pirmkods (GPL-3.0) · Modeļi: tinyasr

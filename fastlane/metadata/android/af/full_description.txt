@@ -1,0 +1,18 @@
+Spraak na teks, vanlyn. Onmiddellik. Privaat.
+
+<b>Jy praat. Dit skryf.</b>
+Die stemsleutelbord vir enige teksveld.
+
+<b>60+ tale, alles vanlyn</b>
+Laai een keer af, dikteer dan sonder netwerk.
+
+<b>Emoji’s met een druk</b>
+Hou Enter in en kies. Praat dan verder.
+
+<b>Steminvoer vir jou apps</b>
+Maak bo-oor oop, luister en gee die teks terug.
+
+<b>Jou stem bly op jou foon</b>
+Geen wolk, geen rekening, geen nasporing.
+
+Heeltemal vanlyn · Oopbron (GPL-3.0) · Modelle: tinyasr

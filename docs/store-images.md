@@ -122,3 +122,7 @@ adb shell ime set --user 0 <gemerkte Tastatur>
   Schriften dort eintragen, hohe Schriften mit kleinerem Titel und mehr Zeilenabstand.
 - **Lint bricht den Bau der Aufnahme-Version ab,** obwohl er übersetzt: `LocalContext.current.resources` nicht direkt
   in Compose lesen, sondern über eine Hilfsfunktion.
+- **Karten fehlen nach dem Rendern:** Ist ein Titel zu lang, bricht der Export für diese Sprache ab („Copy does not
+  fit“). Darum zählen: fünf JPGs je Sprache. Titel kürzen und die Sprache neu rendern.
+- **Odia:** Die Noto-Schrift aus den Linux-Paketen setzt Vokalzeichen falsch; die richtige liegt in
+  `store-listing/assets/`.

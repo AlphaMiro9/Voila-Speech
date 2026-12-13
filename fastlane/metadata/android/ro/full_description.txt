@@ -1,0 +1,18 @@
+Vorbire în text, offline. Instant. Privat.
+
+<b>Tu vorbești, telefonul scrie</b>
+Tastatura vocală pentru orice câmp de text.
+
+<b>Peste 60 de limbi, toate offline</b>
+Descarcă o dată, apoi dictează fără rețea.
+
+<b>Emoji dintr-o apăsare</b>
+Ține apăsat Enter și alege. Apoi vorbește mai departe.
+
+<b>Introducere vocală în aplicațiile tale</b>
+Se deschide deasupra, ascultă și returnează textul.
+
+<b>Vocea ta rămâne pe telefonul tău</b>
+Fără cloud, fără cont, fără urmărire.
+
+Complet offline · Open source (GPL-3.0) · Modele: tinyasr

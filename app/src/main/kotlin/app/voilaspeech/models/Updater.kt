@@ -88,7 +88,7 @@ class Updater(
     suspend fun checkIfDue() {
         val days = settings.current().updateIntervalDays
         if (days <= 0) return
-        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return checkAppIfDue()
+        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return retryApp(days)
         check(manual = false)
     }
 
@@ -136,10 +136,10 @@ class Updater(
         return Status.UpToDate(done)
     }
 
-    /** A new app version should not wait for the language packs' interval: one small question a day, when the app opens. */
-    private suspend fun checkAppIfDue() {
+    /** If only the question for a new app version failed last time, it does not wait for another interval. */
+    private suspend fun retryApp(days: Int) {
         val since = System.currentTimeMillis() - prefs.getLong(LAST_APP_CHECK, 0L)
-        if (since in 0 until TimeUnit.DAYS.toMillis(1)) return
+        if (since in 0 until TimeUnit.DAYS.toMillis(days.toLong())) return
         withContext(Dispatchers.IO) { runCatching { checkApp() } }
     }
 

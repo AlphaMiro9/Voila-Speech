@@ -6,7 +6,7 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 - **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Buy-Me-a-Coffee-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; das X oben rechts schließt den Hinweis. Ein Tipp auf die Lightning-Adresse öffnet die Wallet.
-- **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung. Nach neuen Versionen sucht sie beim Öffnen, höchstens einmal am Tag.
+- **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
 
 ## [0.4.0] – 2026-12-13
 

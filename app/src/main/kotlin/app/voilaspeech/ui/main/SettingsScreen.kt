@@ -44,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voilaspeech.R
 import app.voilaspeech.donate.DonationSettings
 import app.voilaspeech.models.Updater
+import app.voilaspeech.update.AppUpdateCard
 
 /** Update choices for the automatic check, in days; 0 is off. */
 private val INTERVALS = listOf(0, 1, 7, 14, 30)
@@ -58,6 +59,7 @@ fun SettingsScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val status by vm.updateStatus.collectAsStateWithLifecycle()
     val lastCheck by vm.lastUpdateCheck.collectAsStateWithLifecycle()
+    val release by vm.appRelease.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
 
     Scaffold(
@@ -110,6 +112,7 @@ fun SettingsScreen(
                         },
                     ) { Text(stringResource(R.string.update_mobile)) }
                     CheckNowRow(status, lastCheck, onCheck = { vm.checkUpdates() })
+                    release?.let { AppUpdateCard(it.version) }
                 }
             }
             item(key = "donate") { Group(stringResource(R.string.donate_title)) { DonationSettings() } }

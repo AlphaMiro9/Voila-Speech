@@ -7,8 +7,10 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import android.net.ConnectivityManager
+import androidx.core.content.pm.PackageInfoCompat
 import app.voilaspeech.settings.Settings
 import app.voilaspeech.settings.SettingsRepository
+import app.voilaspeech.update.UpdateSource
 import app.voilaspeech.voilaApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,7 +88,7 @@ class Updater(
     suspend fun checkIfDue() {
         val days = settings.current().updateIntervalDays
         if (days <= 0) return
-        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return
+        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return checkAppIfDue()
         check(manual = false)
     }
 
@@ -134,8 +136,19 @@ class Updater(
         return Status.UpToDate(done)
     }
 
+    /** A new app version should not wait for the language packs' interval: one small question a day, when the app opens. */
+    private suspend fun checkAppIfDue() {
+        val since = System.currentTimeMillis() - prefs.getLong(LAST_APP_CHECK, 0L)
+        if (since in 0 until TimeUnit.DAYS.toMillis(1)) return
+        withContext(Dispatchers.IO) { runCatching { checkApp() } }
+    }
+
     private fun checkApp() {
-        if (StoreInstall.fromStore(context)) return
+        if (UpdateSource.isFDroid(UpdateSource.of(context))) {
+            val installed = PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(context.packageName, 0))
+            val version = UpdateSource.fDroidVersion(get(UpdateSource.fDroidApi(context)), installed)
+            return remember(version?.let { AppRelease(it, "") })
+        }
         val o = JSONObject(get("https://api.github.com/repos/$APP_REPO/releases/latest"))
         val version = o.getString("tag_name").removePrefix("v")
         val assets: JSONArray = o.optJSONArray("assets") ?: JSONArray()
@@ -143,13 +156,16 @@ class Updater(
             .firstOrNull { it.getString("name").endsWith(".apk") }
         val url = apk?.getString("browser_download_url") ?: o.getString("html_url")
         val current = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-        val release = AppRelease(version, url).takeIf { newer(version, current) }
-        prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url).apply()
+        remember(AppRelease(version, url).takeIf { newer(version, current) })
+    }
+
+    private fun remember(release: AppRelease?) {
+        prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url)
+            .putLong(LAST_APP_CHECK, System.currentTimeMillis()).apply()
         _appRelease.value = release
     }
 
     private fun readRelease(): AppRelease? {
-        if (StoreInstall.fromStore(context)) return null
         val v = prefs.getString(APP_VERSION, null) ?: return null
         val url = prefs.getString(APP_URL, null) ?: return null
         val current = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
@@ -178,6 +194,7 @@ class Updater(
         private const val JOB_ID = 1001
         private const val APP_REPO = "AlphaMiro9/Voila-Speech"
         private const val LAST_CHECK = "last_check"
+        private const val LAST_APP_CHECK = "last_app_check"
         private const val REJECTED = "rejected"
         private const val APP_VERSION = "app_version"
         private const val APP_URL = "app_url"

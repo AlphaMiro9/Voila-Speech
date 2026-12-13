@@ -1,2 +1,2 @@
 • Support Voilà Speech: a new section in the settings with Buy Me a Coffee and Lightning. Every two months the voice keyboard asks once; the x closes it.
-• Installed from F-Droid or Zapstore: the store brings new versions, the app no longer asks GitHub for them.
+• Updates: installed from F-Droid or Zapstore, the app opens the store when there is a new version. Installed from GitHub, it updates itself after you confirm.

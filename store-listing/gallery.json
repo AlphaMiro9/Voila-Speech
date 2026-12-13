@@ -1,0 +1,39 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/gallery.schema.json",
+  "phone": [
+    {
+      "feature": "keyboard",
+      "raw": "phone/01-keyboard.png",
+      "layout": "big"
+    },
+    {
+      "feature": "languages",
+      "raw": "phone/02-languages.png",
+      "layout": "big"
+    },
+    {
+      "feature": "emoji",
+      "raw": "phone/03-emoji.png",
+      "layout": "big"
+    },
+    {
+      "feature": "everywhere",
+      "raw": "phone/04-everywhere.png",
+      "layout": "big"
+    },
+    {
+      "feature": "private",
+      "raw": "phone/05-home.png",
+      "layout": "big"
+    }
+  ],
+  "feature": [
+    {
+      "feature": "feature-graphic",
+      "layout": "banner",
+      "identity": true,
+      "raw": "phone/05-home.png",
+      "file": "graphics/feature-graphic.png"
+    }
+  ]
+}

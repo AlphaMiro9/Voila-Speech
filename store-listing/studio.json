@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/studio.schema.json",
+  "app": "Voilà Speech",
+  "locales": [
+    "en-US",
+    "de-DE"
+  ],
+  "defaultLocale": "en-US",
+  "supersample": 2,
+  "fastlane": {
+    "dir": "fastlane/metadata/android",
+    "screenshots": {
+      "phone": "images/phoneScreenshots"
+    },
+    "screenshotLocales": "all"
+  }
+}

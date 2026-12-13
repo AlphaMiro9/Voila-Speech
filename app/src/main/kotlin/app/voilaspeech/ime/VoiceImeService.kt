@@ -33,6 +33,8 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import app.voilaspeech.donate.DonationPanel
+import app.voilaspeech.donate.DonationReminder
 import app.voilaspeech.engine.Recognizer
 import app.voilaspeech.engine.Transcript
 import app.voilaspeech.models.Catalog
@@ -83,6 +85,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private val closeEmojiOnBack = if (Build.VERSION.SDK_INT >= 33) OnBackInvokedCallback { closeEmoji() } else null
     /** When listening began (uptime). */
     private var listeningSince = 0L
+    private val donation by lazy { DonationReminder(this) }
 
     override fun onCreate() {
         super.onCreate()
@@ -108,6 +111,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)
             setContent {
                 VoilaTheme {
+                    if (donation.open) return@VoilaTheme DonationPanel { donation.dismiss(); edit { startListening() } }
                     val settings by voilaApp.settings.settings.collectAsStateWithLifecycle(Settings())
                     VoiceKeyboard(
                         recognizer = recognizer,
@@ -140,7 +144,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
-        if (!restarting) edit { startListening() }
+        if (!restarting && !donation.openIfDue()) edit { startListening() }
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -153,6 +157,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         recognizer.reset()
         resumeAfterEdit = false
         hideEmoji()
+        donation.keyboardHidden()
         // also called from super.onDestroy(): the lifecycle may already be past this point
         if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)

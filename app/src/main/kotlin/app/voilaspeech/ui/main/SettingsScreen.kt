@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voilaspeech.R
+import app.voilaspeech.donate.DonationSettings
 import app.voilaspeech.models.Updater
 
 /** Update choices for the automatic check, in days; 0 is off. */
@@ -111,6 +112,7 @@ fun SettingsScreen(
                     CheckNowRow(status, lastCheck, onCheck = { vm.checkUpdates() })
                 }
             }
+            item(key = "donate") { Group(stringResource(R.string.donate_title)) { DonationSettings() } }
         }
     }
 }

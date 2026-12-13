@@ -100,7 +100,7 @@ private enum class Panel { Voice, Emoji, Setup }
  * would sit at the screen's edge, and above navigation buttons they need distance so neither is hit by mistake.
  */
 @Composable
-private fun bottomSpace(): Dp {
+internal fun bottomSpace(): Dp {
     val density = LocalDensity.current
     val inset = WindowInsets.navigationBars.getBottom(density)
     val buttons = WindowInsets.tappableElement.getBottom(density) > 0

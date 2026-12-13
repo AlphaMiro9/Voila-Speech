@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Ko-fi-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; ein Tipp auf „Später“ schließt den Hinweis.
+
 ## [0.4.0] – 2026-12-13
 
 **Wichtig:** Ab dieser Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.

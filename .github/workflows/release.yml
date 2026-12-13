@@ -67,6 +67,7 @@ jobs:
           # notes: the CHANGELOG.md section of this version, else GitHub's generated notes
           awk -v v="${version%%-*}" '/^## \[/ { on = index($0, "[" v "]") > 0; next } /^\[[^]]*\]: / { on = 0 } on' \
             CHANGELOG.md > notes.md
+          scripts/voila-release-notes.sh "$GITHUB_REF_NAME" >> notes.md
           if [ -s notes.md ]; then notes=(--notes-file notes.md); else notes=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" --title "Voilà Speech $version" \
             "${notes[@]}" ${{ steps.version.outputs.prerelease }} \

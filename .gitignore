@@ -29,3 +29,6 @@ Thumbs.db
 keystore.properties
 *.jks
 keystore/release*
+
+# zsp (Zapstore) may keep a Nostr signer here: never into git
+.env

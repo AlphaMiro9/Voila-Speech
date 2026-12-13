@@ -1,9 +1,9 @@
-# Zapstore listing. Publishing needs the app's claim first: run `zsp` once by hand with the release keystore.
+# Zapstore listing. The developer proves the app is theirs once, with scripts/zapstore.sh; after that Zapstore takes
+# every new GitHub release by itself and reads this file from main. The notes are those of the GitHub release.
 # Name, icon, summary, description and screenshots come from fastlane/metadata/android.
 repository: https://github.com/AlphaMiro9/Voila-Speech
 release_source: https://github.com/AlphaMiro9/Voila-Speech
 match: '^VoilaSpeech-.*\.apk$'
 license: GPL-3.0-or-later
 tags: [speech-to-text, dictation, keyboard, voice, offline, privacy, accessibility]
-release_notes: ./CHANGELOG.md
 metadata_sources: [fastlane, github]

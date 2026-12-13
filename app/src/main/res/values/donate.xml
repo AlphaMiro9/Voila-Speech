@@ -2,5 +2,4 @@
 <resources>
     <string name="donate_title">Support Voilà Speech</string>
     <string name="donate_body">Voilà Speech is free, with no ads and no tracking. If you enjoy it, a small donation helps keep it going. Thank you!</string>
-    <!-- debug builds only -->
 </resources>

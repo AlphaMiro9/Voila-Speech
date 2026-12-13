@@ -114,7 +114,7 @@ fun SettingsScreen(
                     // not "everything is up to date" next to a new app version
                     val shown = if (release != null && status == Updater.Status.UpToDate(0)) Updater.Status.Idle else status
                     CheckNowRow(shown, lastCheck, onCheck = { vm.checkUpdates() })
-                    release?.let { AppUpdateCard(it.version) }
+                    release?.let { AppUpdateCard(it.version, Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
                 }
             }
             item(key = "donate") { Group(stringResource(R.string.donate_title)) { DonationSettings() } }

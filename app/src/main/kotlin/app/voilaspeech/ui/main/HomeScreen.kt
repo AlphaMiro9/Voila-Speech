@@ -133,7 +133,7 @@ fun HomeScreen(
 
             release?.let { r ->
                 item(key = "appUpdate") {
-                    Section { AppUpdateCard(r.version) }
+                    AppUpdateCard(r.version)
                 }
             }
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Sina räägid,\ntema *kirjutab*",
+    "body": "Kõneklaviatuur igale tekstiväljale."
+  },
+  "languages": {
+    "title": "Üle 60 keele,\nkõik *võrguta*",
+    "body": "Laadi korra alla ja dikteeri ilma võrguta."
+  },
+  "emoji": {
+    "title": "Emotikonid\n*ühe vajutusega*",
+    "body": "Hoia Enterit all ja vali. Siis räägi edasi."
+  },
+  "everywhere": {
+    "title": "Häälsisestus\n*sinu rakendustele*",
+    "body": "Avaneb peal, kuulab ja annab teksti tagasi."
+  },
+  "private": {
+    "title": "Sinu hääl jääb\n*sinu telefoni*",
+    "body": "Ei pilve, ei kontot, ei jälgimist."
+  }
+}

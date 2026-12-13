@@ -1,0 +1,18 @@
+Govor v besedilo brez povezave. Takoj. Zasebno.
+
+<b>Vi govorite, telefon piše</b>
+Glasovna tipkovnica za vsako besedilno polje.
+
+<b>Več kot 60 jezikov, vsi brez povezave</b>
+Prenesite enkrat, nato narekujte brez omrežja.
+
+<b>Emodžiji z enim pritiskom</b>
+Pridržite Enter in izberite. Nato govorite naprej.
+
+<b>Glasovni vnos za vaše aplikacije</b>
+Odpre se na vrhu, posluša in vrne besedilo.
+
+<b>Vaš glas ostane v telefonu</b>
+Brez oblaka, brez računa, brez sledenja.
+
+Popolnoma brez povezave · Odprta koda (GPL-3.0) · Modeli: tinyasr

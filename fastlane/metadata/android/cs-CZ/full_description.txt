@@ -1,0 +1,18 @@
+Převod řeči na text offline. Okamžitě. Soukromě.
+
+<b>Vy mluvíte, telefon píše</b>
+Hlasová klávesnice pro každé textové pole.
+
+<b>Přes 60 jazyků, vše offline</b>
+Jednou stáhnete, pak diktujete bez sítě.
+
+<b>Emoji jedním podržením</b>
+Podržte Enter a vyberte. Pak mluvte dál.
+
+<b>Hlasové zadávání pro vaše aplikace</b>
+Otevře se navrchu, poslouchá a vrátí text.
+
+<b>Váš hlas zůstává v telefonu</b>
+Žádný cloud, žádný účet, žádné sledování.
+
+Zcela offline · Open source (GPL-3.0) · Modely: tinyasr

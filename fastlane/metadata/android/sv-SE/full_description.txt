@@ -1,0 +1,18 @@
+Tal till text offline. Direkt. Privat.
+
+<b>Du pratar. Den skriver.</b>
+Rösttangentbordet för alla textfält.
+
+<b>Över 60 språk, alla offline</b>
+Ladda ner en gång och diktera utan nätverk.
+
+<b>Emojier med ett tryck</b>
+Håll in Enter och välj. Prata sedan vidare.
+
+<b>Röstinmatning för dina appar</b>
+Öppnas ovanpå, lyssnar och ger tillbaka texten.
+
+<b>Din röst stannar i din telefon</b>
+Inget moln, inget konto, ingen spårning.
+
+Helt offline · Öppen källkod (GPL-3.0) · Modeller: tinyasr

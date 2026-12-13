@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Siz danışın,\no *yazsın*",
+    "body": "İstənilən mətn sahəsi üçün səsli klaviatura."
+  },
+  "languages": {
+    "title": "60-dan çox dil,\nhamısı *oflayn*",
+    "body": "Bir dəfə endirin, sonra şəbəkəsiz diktə edin."
+  },
+  "emoji": {
+    "title": "Emojilər\n*bir toxunuşla*",
+    "body": "Enter-i basılı saxlayıb seçin. Sonra danışmağa davam edin."
+  },
+  "everywhere": {
+    "title": "Tətbiqləriniz üçün\n*səsli daxiletmə*",
+    "body": "Üstdə açılır, dinləyir və mətni qaytarır."
+  },
+  "private": {
+    "title": "Səsiniz qalır\n*telefonunuzda*",
+    "body": "Bulud yox, hesab yox, izləmə yox."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Tú hablas,\ntu móvil *escribe*",
+    "body": "El teclado de voz para cualquier campo de texto."
+  },
+  "languages": {
+    "title": "Más de 60 idiomas,\ntodos *sin conexión*",
+    "body": "Descarga una vez y dicta sin red."
+  },
+  "emoji": {
+    "title": "Emojis con\n*una pulsación*",
+    "body": "Mantén pulsado Enter y elige. Luego sigue hablando."
+  },
+  "everywhere": {
+    "title": "Entrada de voz para\n*tus apps*",
+    "body": "Se abre encima, escucha y devuelve el texto."
+  },
+  "private": {
+    "title": "Tu voz se queda\n*en tu teléfono*",
+    "body": "Sin nube, sin cuenta, sin rastreo."
+  }
+}

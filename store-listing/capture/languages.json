@@ -1,0 +1,327 @@
+{
+  "en": {
+    "store": "en-US",
+    "title": "Saturday dinner",
+    "text": "We still need bread, tomatoes and good olive oil. I will pick up the cake on the way home."
+  },
+  "de": {
+    "store": "de-DE",
+    "title": "Essen am Samstag",
+    "text": "Wir brauchen noch Brot, Tomaten und gutes Olivenöl. Den Kuchen hole ich auf dem Heimweg ab."
+  },
+  "af": {
+    "store": "af",
+    "title": "Saterdagete",
+    "text": "Ons het nog brood, tamaties en goeie olyfolie nodig. Ek kry die koek op pad huis toe."
+  },
+  "ar": {
+    "store": "ar",
+    "title": "عشاء السبت",
+    "text": "ما زلنا بحاجة إلى الخبز والطماطم وزيت زيتون جيد. سأحضر الكعكة في طريق العودة إلى المنزل."
+  },
+  "as": {
+    "store": "as",
+    "title": "শনিবাৰৰ নিশাৰ আহাৰ",
+    "text": "আমাক এতিয়াও পাউৰুটি, বিলাহী আৰু ভাল অলিভ অইল লাগে। ঘৰলৈ আহোঁতে মই কেকটো লৈ আহিম।"
+  },
+  "az": {
+    "store": "az-AZ",
+    "title": "Şənbə yeməyi",
+    "text": "Hələ çörək, pomidor və yaxşı zeytun yağı lazımdır. Tortu evə qayıdanda götürəcəyəm."
+  },
+  "bg": {
+    "store": "bg",
+    "title": "Вечеря в събота",
+    "text": "Още ни трябват хляб, домати и хубав зехтин. Ще взема тортата на връщане към вкъщи."
+  },
+  "bn": {
+    "store": "bn-BD",
+    "title": "শনিবারের রাতের খাবার",
+    "text": "আমাদের এখনও রুটি, টমেটো আর ভালো অলিভ অয়েল লাগবে। বাড়ি ফেরার পথে আমি কেকটা নিয়ে আসব।"
+  },
+  "bs": {
+    "store": "bs",
+    "title": "Večera u subotu",
+    "text": "Još nam trebaju hljeb, paradajz i dobro maslinovo ulje. Tortu ću pokupiti na putu kući."
+  },
+  "b+yue": {
+    "store": "zh-HK",
+    "title": "星期六晚飯",
+    "text": "我哋仲要買麵包、番茄同好嘅橄欖油。我返屋企嗰陣順路攞個蛋糕。"
+  },
+  "cs": {
+    "store": "cs-CZ",
+    "title": "Sobotní večeře",
+    "text": "Ještě potřebujeme chleba, rajčata a dobrý olivový olej. Dort vyzvednu cestou domů."
+  },
+  "da": {
+    "store": "da-DK",
+    "title": "Middag på lørdag",
+    "text": "Vi mangler stadig brød, tomater og god olivenolie. Jeg henter kagen på vej hjem."
+  },
+  "el": {
+    "store": "el-GR",
+    "title": "Δείπνο Σαββάτου",
+    "text": "Χρειαζόμαστε ακόμα ψωμί, ντομάτες και καλό ελαιόλαδο. Θα πάρω την τούρτα γυρνώντας στο σπίτι."
+  },
+  "es": {
+    "store": "es-ES",
+    "title": "Cena del sábado",
+    "text": "Aún necesitamos pan, tomates y un buen aceite de oliva. Recogeré la tarta de camino a casa."
+  },
+  "et": {
+    "store": "et",
+    "title": "Laupäevane õhtusöök",
+    "text": "Meil on veel vaja leiba, tomateid ja head oliiviõli. Võtan koogi koduteel kaasa."
+  },
+  "fa": {
+    "store": "fa",
+    "title": "شام شنبه",
+    "text": "هنوز نان، گوجه‌فرنگی و روغن زیتون خوب لازم داریم. کیک را در راه برگشت به خانه می‌گیرم."
+  },
+  "fi": {
+    "store": "fi-FI",
+    "title": "Lauantain illallinen",
+    "text": "Tarvitsemme vielä leipää, tomaatteja ja hyvää oliiviöljyä. Haen kakun kotimatkalla."
+  },
+  "fr": {
+    "store": "fr-FR",
+    "title": "Dîner de samedi",
+    "text": "Il nous faut encore du pain, des tomates et une bonne huile d’olive. Je prendrai le gâteau en rentrant."
+  },
+  "gu": {
+    "store": "gu",
+    "title": "શનિવારનું રાત્રિભોજન",
+    "text": "આપણને હજુ બ્રેડ, ટામેટાં અને સારું ઑલિવ તેલ જોઈએ છે. ઘરે જતી વખતે હું કેક લેતો આવીશ."
+  },
+  "hi": {
+    "store": "hi-IN",
+    "title": "शनिवार का खाना",
+    "text": "हमें अभी ब्रेड, टमाटर और अच्छा जैतून का तेल चाहिए। केक घर लौटते समय ले लिया जाएगा।"
+  },
+  "hr": {
+    "store": "hr",
+    "title": "Večera u subotu",
+    "text": "Još nam trebaju kruh, rajčice i dobro maslinovo ulje. Tortu ću pokupiti na putu kući."
+  },
+  "hu": {
+    "store": "hu-HU",
+    "title": "Szombati vacsora",
+    "text": "Még kell kenyér, paradicsom és jó olívaolaj. A tortát hazafelé elhozom."
+  },
+  "hy": {
+    "store": "hy-AM",
+    "title": "Շաբաթ օրվա ընթրիք",
+    "text": "Դեռ պետք են հաց, լոլիկ և լավ ձիթապտղի յուղ։ Տորթը կվերցնեմ տուն գնալու ճանապարհին։"
+  },
+  "in": {
+    "store": "id",
+    "title": "Makan malam Sabtu",
+    "text": "Kita masih perlu roti, tomat, dan minyak zaitun yang bagus. Saya akan mengambil kuenya dalam perjalanan pulang."
+  },
+  "is": {
+    "store": "is-IS",
+    "title": "Laugardagsmatur",
+    "text": "Okkur vantar enn brauð, tómata og góða ólífuolíu. Ég sæki kökuna á leiðinni heim."
+  },
+  "it": {
+    "store": "it-IT",
+    "title": "Cena di sabato",
+    "text": "Ci servono ancora pane, pomodori e un buon olio d’oliva. Prendo la torta tornando a casa."
+  },
+  "iw": {
+    "store": "iw-IL",
+    "title": "ארוחת ערב בשבת",
+    "text": "אנחנו עדיין צריכים לחם, עגבניות ושמן זית טוב. את העוגה אאסוף בדרך הביתה."
+  },
+  "ja": {
+    "store": "ja-JP",
+    "title": "土曜日の夕食",
+    "text": "パンとトマトとおいしいオリーブオイルがまだ必要です。ケーキは帰りに受け取ります。"
+  },
+  "ka": {
+    "store": "ka-GE",
+    "title": "შაბათის ვახშამი",
+    "text": "კიდევ გვჭირდება პური, პომიდორი და კარგი ზეითუნის ზეთი. ტორტს სახლისკენ გზაზე წამოვიღებ."
+  },
+  "kk": {
+    "store": "kk",
+    "title": "Сенбідегі кешкі ас",
+    "text": "Бізге әлі нан, қызанақ және жақсы зәйтүн майы керек. Тортты үйге қайтар жолда алып кетемін."
+  },
+  "km": {
+    "store": "km-KH",
+    "title": "អាហារពេលល្ងាចថ្ងៃសៅរ៍",
+    "text": "យើងនៅត្រូវការនំប៉័ង ប៉េងប៉ោះ និងប្រេងអូលីវល្អ។ ខ្ញុំនឹងយកនំខេកតាមផ្លូវទៅផ្ទះ។"
+  },
+  "kn": {
+    "store": "kn-IN",
+    "title": "ಶನಿವಾರದ ಊಟ",
+    "text": "ನಮಗೆ ಇನ್ನೂ ಬ್ರೆಡ್, ಟೊಮೆಟೊ ಮತ್ತು ಒಳ್ಳೆಯ ಆಲಿವ್ ಎಣ್ಣೆ ಬೇಕು. ಮನೆಗೆ ಬರುವಾಗ ನಾನು ಕೇಕ್ ತರುತ್ತೇನೆ."
+  },
+  "ko": {
+    "store": "ko-KR",
+    "title": "토요일 저녁 식사",
+    "text": "빵과 토마토, 좋은 올리브유가 아직 필요해요. 케이크는 집에 가는 길에 찾아갈게요."
+  },
+  "ky": {
+    "store": "ky-KG",
+    "title": "Ишембидеги кечки тамак",
+    "text": "Бизге дагы нан, помидор жана жакшы зайтун майы керек. Тортту үйгө кайтып баратып алып кетем."
+  },
+  "lo": {
+    "store": "lo-LA",
+    "title": "ອາຫານແລງວັນເສົາ",
+    "text": "ພວກເຮົາຍັງຕ້ອງການເຂົ້າຈີ່, ໝາກເລັ່ນ ແລະ ນ້ຳມັນໝາກກອກດີໆ. ຂ້ອຍຈະໄປເອົາເຄັກຕອນກັບບ້ານ."
+  },
+  "lt": {
+    "store": "lt",
+    "title": "Šeštadienio vakarienė",
+    "text": "Mums dar reikia duonos, pomidorų ir gero alyvuogių aliejaus. Tortą paimsiu pakeliui namo."
+  },
+  "lv": {
+    "store": "lv",
+    "title": "Sestdienas vakariņas",
+    "text": "Mums vēl vajag maizi, tomātus un labu olīveļļu. Kūku paņemšu mājupceļā."
+  },
+  "mk": {
+    "store": "mk-MK",
+    "title": "Вечера во сабота",
+    "text": "Уште ни требаат леб, домати и добро маслиново масло. Тортата ќе ја земам на пат кон дома."
+  },
+  "ml": {
+    "store": "ml-IN",
+    "title": "ശനിയാഴ്ചത്തെ അത്താഴം",
+    "text": "നമുക്ക് ഇനിയും ബ്രെഡും തക്കാളിയും നല്ല ഒലിവ് ഓയിലും വേണം. വീട്ടിലേക്കുള്ള വഴിയിൽ ഞാൻ കേക്ക് വാങ്ങാം."
+  },
+  "mr": {
+    "store": "mr-IN",
+    "title": "शनिवारचे जेवण",
+    "text": "आपल्याला अजून ब्रेड, टोमॅटो आणि चांगले ऑलिव्ह तेल हवे आहे. घरी येताना मी केक घेऊन येईन."
+  },
+  "ms": {
+    "store": "ms",
+    "title": "Makan malam Sabtu",
+    "text": "Kita masih perlukan roti, tomato dan minyak zaitun yang baik. Saya akan ambil kek dalam perjalanan pulang."
+  },
+  "my": {
+    "store": "my-MM",
+    "title": "စနေနေ့ ညစာ",
+    "text": "ပေါင်မုန့်၊ ခရမ်းချဉ်သီးနှင့် သံလွင်ဆီကောင်းကောင်း လိုသေးတယ်။ အိမ်အပြန်လမ်းမှာ ကိတ်မုန့် ဝင်ယူခဲ့မယ်။"
+  },
+  "nb": {
+    "store": "no-NO",
+    "title": "Middag på lørdag",
+    "text": "Vi trenger fortsatt brød, tomater og god olivenolje. Jeg henter kaken på vei hjem."
+  },
+  "nl": {
+    "store": "nl-NL",
+    "title": "Eten op zaterdag",
+    "text": "We hebben nog brood, tomaten en goede olijfolie nodig. Ik haal de taart op de terugweg op."
+  },
+  "or": {
+    "store": "or",
+    "title": "ଶନିବାର ରାତି ଖାଇବା",
+    "text": "ଆମକୁ ଆହୁରି ପାଉଁରୁଟି, ଟମାଟୋ ଏବଂ ଭଲ ଅଲିଭ୍ ତେଲ ଦରକାର। ଘରକୁ ଫେରିବା ବେଳେ ମୁଁ କେକ୍ ନେଇ ଆସିବି।"
+  },
+  "pa": {
+    "store": "pa",
+    "title": "ਸ਼ਨੀਵਾਰ ਦਾ ਖਾਣਾ",
+    "text": "ਸਾਨੂੰ ਅਜੇ ਬ੍ਰੈੱਡ, ਟਮਾਟਰ ਅਤੇ ਚੰਗਾ ਜੈਤੂਨ ਦਾ ਤੇਲ ਚਾਹੀਦਾ ਹੈ। ਘਰ ਆਉਂਦਿਆਂ ਮੈਂ ਕੇਕ ਲੈ ਆਵਾਂਗਾ।"
+  },
+  "pl": {
+    "store": "pl-PL",
+    "title": "Sobotnia kolacja",
+    "text": "Potrzebujemy jeszcze chleba, pomidorów i dobrej oliwy. Tort odbiorę w drodze do domu."
+  },
+  "pt": {
+    "store": "pt-BR",
+    "title": "Jantar de sábado",
+    "text": "Ainda precisamos de pão, tomates e um bom azeite. Vou buscar o bolo no caminho de casa."
+  },
+  "ro": {
+    "store": "ro",
+    "title": "Cina de sâmbătă",
+    "text": "Mai avem nevoie de pâine, roșii și un ulei de măsline bun. Iau tortul în drum spre casă."
+  },
+  "ru": {
+    "store": "ru-RU",
+    "title": "Ужин в субботу",
+    "text": "Нам ещё нужны хлеб, помидоры и хорошее оливковое масло. Торт заберу по дороге домой."
+  },
+  "si": {
+    "store": "si-LK",
+    "title": "සෙනසුරාදා රාත්‍රී කෑම",
+    "text": "අපට තව පාන්, තක්කාලි සහ හොඳ ඔලිව් තෙල් ඕනෑ. ගෙදර යන ගමන් මම කේක් එක ගන්නම්."
+  },
+  "sk": {
+    "store": "sk",
+    "title": "Sobotná večera",
+    "text": "Ešte potrebujeme chlieb, paradajky a dobrý olivový olej. Tortu vyzdvihnem cestou domov."
+  },
+  "sl": {
+    "store": "sl",
+    "title": "Sobotna večerja",
+    "text": "Potrebujemo še kruh, paradižnik in dobro oljčno olje. Torto bom prevzel na poti domov."
+  },
+  "sq": {
+    "store": "sq",
+    "title": "Darka e së shtunës",
+    "text": "Na duhen ende bukë, domate dhe vaj ulliri i mirë. Tortën do ta marr rrugës për në shtëpi."
+  },
+  "sr": {
+    "store": "sr",
+    "title": "Вечера у суботу",
+    "text": "Још нам требају хлеб, парадајз и добро маслиново уље. Торту ћу узети на путу кући."
+  },
+  "sv": {
+    "store": "sv-SE",
+    "title": "Middag på lördag",
+    "text": "Vi behöver fortfarande bröd, tomater och bra olivolja. Jag hämtar tårtan på vägen hem."
+  },
+  "ta": {
+    "store": "ta-IN",
+    "title": "சனிக்கிழமை இரவு உணவு",
+    "text": "நமக்கு இன்னும் ரொட்டி, தக்காளி, நல்ல ஆலிவ் எண்ணெய் தேவை. வீட்டிற்கு வரும் வழியில் கேக்கை வாங்கி வருகிறேன்."
+  },
+  "te": {
+    "store": "te-IN",
+    "title": "శనివారం విందు",
+    "text": "మనకు ఇంకా బ్రెడ్, టమాటాలు, మంచి ఆలివ్ నూనె కావాలి. ఇంటికి వచ్చే దారిలో నేను కేక్ తీసుకొస్తాను."
+  },
+  "th": {
+    "store": "th",
+    "title": "มื้อเย็นวันเสาร์",
+    "text": "เรายังต้องซื้อขนมปัง มะเขือเทศ และน้ำมันมะกอกดี ๆ เดี๋ยวฉันแวะรับเค้กระหว่างทางกลับบ้าน"
+  },
+  "tr": {
+    "store": "tr-TR",
+    "title": "Cumartesi yemeği",
+    "text": "Hâlâ ekmek, domates ve iyi bir zeytinyağı lazım. Pastayı eve dönerken alırım."
+  },
+  "uk": {
+    "store": "uk",
+    "title": "Вечеря в суботу",
+    "text": "Нам ще потрібні хліб, помідори й добра оливкова олія. Торт заберу дорогою додому."
+  },
+  "ur": {
+    "store": "ur",
+    "title": "ہفتے کا کھانا",
+    "text": "ہمیں ابھی روٹی، ٹماٹر اور اچھا زیتون کا تیل چاہیے۔ کیک میں گھر آتے ہوئے لے لوں گا۔"
+  },
+  "uz": {
+    "store": "uz",
+    "title": "Shanba kechki ovqati",
+    "text": "Bizga hali non, pomidor va yaxshi zaytun moyi kerak. Tortni uyga qaytayotib olib ketaman."
+  },
+  "vi": {
+    "store": "vi",
+    "title": "Bữa tối thứ Bảy",
+    "text": "Chúng ta vẫn cần bánh mì, cà chua và dầu ô liu ngon. Tôi sẽ lấy bánh kem trên đường về nhà."
+  },
+  "zh": {
+    "store": "zh-CN",
+    "title": "周六晚餐",
+    "text": "我们还需要面包、番茄和好的橄榄油。我回家路上去取蛋糕。"
+  }
+}

@@ -1,0 +1,18 @@
+Mowa na tekst offline. Natychmiast. Prywatnie.
+
+<b>Ty mówisz, telefon pisze</b>
+Klawiatura głosowa do każdego pola tekstowego.
+
+<b>Ponad 60 języków, wszystkie offline</b>
+Pobierz raz, potem dyktuj bez sieci.
+
+<b>Emoji jednym przytrzymaniem</b>
+Przytrzymaj Enter i wybierz. Potem mów dalej.
+
+<b>Wprowadzanie głosowe w Twoich aplikacjach</b>
+Otwiera się na wierzchu, słucha i oddaje tekst.
+
+<b>Twój głos zostaje w Twoim telefonie</b>
+Bez chmury, bez konta, bez śledzenia.
+
+Całkowicie offline · Open source (GPL-3.0) · Modele: tinyasr

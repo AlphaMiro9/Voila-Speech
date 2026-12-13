@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Vous parlez,\nil *écrit*",
+    "body": "Le clavier vocal pour tous les champs de texte."
+  },
+  "languages": {
+    "title": "Plus de 60 langues,\ntoutes *hors ligne*",
+    "body": "Téléchargez une fois, puis dictez sans réseau."
+  },
+  "emoji": {
+    "title": "Les emojis\n*d’un seul appui*",
+    "body": "Maintenez Entrée et choisissez. Puis continuez à parler."
+  },
+  "everywhere": {
+    "title": "La saisie vocale\n*pour vos applis*",
+    "body": "S’ouvre par-dessus, écoute et renvoie le texte."
+  },
+  "private": {
+    "title": "Votre voix reste\n*sur votre téléphone*",
+    "body": "Pas de cloud, pas de compte, pas de pistage."
+  }
+}

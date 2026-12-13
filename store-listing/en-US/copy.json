@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "You speak.\nIt *writes*.",
+    "body": "The voice keyboard for any text field."
+  },
+  "languages": {
+    "title": "60+ languages,\nall *offline*",
+    "body": "Download once, then dictate without a network."
+  },
+  "emoji": {
+    "title": "Emoji,\n*one hold* away",
+    "body": "Hold Enter and pick. Then keep talking."
+  },
+  "everywhere": {
+    "title": "Voice input for\n*your apps*",
+    "body": "Opens on top, listens, hands back the text."
+  },
+  "private": {
+    "title": "Your voice stays\n*on your phone*",
+    "body": "No cloud, no account, no tracking."
+  },
+  "feature-graphic": {
+    "title": "",
+    "tagline": "You speak. *It writes.* Offline."
+  }
+}

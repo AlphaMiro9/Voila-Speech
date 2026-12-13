@@ -1,0 +1,18 @@
+Kõne tekstiks ilma internetita. Kohe. Privaatselt.
+
+<b>Sina räägid, tema kirjutab</b>
+Kõneklaviatuur igale tekstiväljale.
+
+<b>Üle 60 keele, kõik võrguta</b>
+Laadi korra alla ja dikteeri ilma võrguta.
+
+<b>Emotikonid ühe vajutusega</b>
+Hoia Enterit all ja vali. Siis räägi edasi.
+
+<b>Häälsisestus sinu rakendustele</b>
+Avaneb peal, kuulab ja annab teksti tagasi.
+
+<b>Sinu hääl jääb sinu telefoni</b>
+Ei pilve, ei kontot, ei jälgimist.
+
+Täiesti internetita · Avatud lähtekood (GPL-3.0) · Mudelid: tinyasr

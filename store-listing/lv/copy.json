@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Jūs runājat,\ntas *raksta*",
+    "body": "Balss tastatūra jebkuram teksta laukam."
+  },
+  "languages": {
+    "title": "Vairāk nekā 60 valodu,\nvisas *bezsaistē*",
+    "body": "Lejupielādējiet vienreiz un diktējiet bez tīkla."
+  },
+  "emoji": {
+    "title": "Emocijzīmes\n*ar vienu pieskārienu*",
+    "body": "Turiet Enter un izvēlieties. Tad runājiet tālāk."
+  },
+  "everywhere": {
+    "title": "Balss ievade\n*jūsu lietotnēm*",
+    "body": "Atveras virspusē, klausās un atdod tekstu."
+  },
+  "private": {
+    "title": "Jūsu balss paliek\n*jūsu tālrunī*",
+    "body": "Bez mākoņa, bez konta, bez izsekošanas."
+  }
+}

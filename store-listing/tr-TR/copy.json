@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Siz konuşun,\no *yazsın*",
+    "body": "Her metin alanı için sesli klavye."
+  },
+  "languages": {
+    "title": "60’tan fazla dil,\nhepsi *çevrimdışı*",
+    "body": "Bir kez indirin, sonra ağ olmadan dikte edin."
+  },
+  "emoji": {
+    "title": "Emojiler\n*tek basışta*",
+    "body": "Enter’ı basılı tutup seçin. Sonra konuşmaya devam edin."
+  },
+  "everywhere": {
+    "title": "Uygulamalarınız için\n*sesli giriş*",
+    "body": "Üstte açılır, dinler ve metni geri verir."
+  },
+  "private": {
+    "title": "Sesiniz kalır\n*telefonunuzda*",
+    "body": "Bulut yok, hesap yok, izleme yok."
+  }
+}

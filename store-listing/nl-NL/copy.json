@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Jij praat,\nje telefoon *schrijft*",
+    "body": "Het spraaktoetsenbord voor elk tekstveld."
+  },
+  "languages": {
+    "title": "Meer dan 60 talen,\nallemaal *offline*",
+    "body": "Eén keer downloaden, daarna dicteren zonder netwerk."
+  },
+  "emoji": {
+    "title": "Emoji’s met\n*één druk*",
+    "body": "Houd Enter ingedrukt en kies. Praat dan verder."
+  },
+  "everywhere": {
+    "title": "Spraakinvoer voor\n*jouw apps*",
+    "body": "Opent erbovenop, luistert en geeft de tekst terug."
+  },
+  "private": {
+    "title": "Je stem blijft\n*op je telefoon*",
+    "body": "Geen cloud, geen account, geen tracking."
+  }
+}

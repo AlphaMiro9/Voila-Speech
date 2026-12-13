@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Bạn nói,\nmáy *viết*",
+    "body": "Bàn phím giọng nói cho mọi ô văn bản."
+  },
+  "languages": {
+    "title": "Hơn 60 ngôn ngữ,\ntất cả *ngoại tuyến*",
+    "body": "Tải một lần, rồi đọc chính tả không cần mạng."
+  },
+  "emoji": {
+    "title": "Emoji chỉ với\n*một lần giữ*",
+    "body": "Giữ Enter rồi chọn. Sau đó nói tiếp."
+  },
+  "everywhere": {
+    "title": "Nhập bằng giọng nói cho\n*ứng dụng của bạn*",
+    "body": "Mở phía trên, lắng nghe và trả lại văn bản."
+  },
+  "private": {
+    "title": "Giọng nói của bạn ở lại\n*trên điện thoại*",
+    "body": "Không đám mây, không tài khoản, không theo dõi."
+  }
+}

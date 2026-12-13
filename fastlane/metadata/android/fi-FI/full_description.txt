@@ -1,0 +1,18 @@
+Puhe tekstiksi ilman verkkoa. Heti. Yksityisesti.
+
+<b>Sinä puhut, puhelin kirjoittaa</b>
+Puhenäppäimistö kaikkiin tekstikenttiin.
+
+<b>Yli 60 kieltä, kaikki offline</b>
+Lataa kerran ja sanele ilman verkkoa.
+
+<b>Emojit yhdellä painalluksella</b>
+Pidä Enteriä painettuna ja valitse. Jatka sitten puhumista.
+
+<b>Puhesyöttö sovelluksiisi</b>
+Avautuu päälle, kuuntelee ja palauttaa tekstin.
+
+<b>Äänesi pysyy puhelimessasi</b>
+Ei pilveä, ei tiliä, ei seurantaa.
+
+Täysin ilman verkkoa · Avointa lähdekoodia (GPL-3.0) · Mallit: tinyasr

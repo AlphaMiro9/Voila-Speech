@@ -1,0 +1,18 @@
+Tale til tekst offline. Med det samme. Privat.
+
+<b>Du taler. Den skriver.</b>
+Stemmetastaturet til ethvert tekstfelt.
+
+<b>Over 60 sprog, alle offline</b>
+Hent én gang, og diktér uden netværk.
+
+<b>Emojier med ét tryk</b>
+Hold Enter nede, og vælg. Tal så videre.
+
+<b>Stemmeinput til dine apps</b>
+Åbner ovenpå, lytter og giver teksten tilbage.
+
+<b>Din stemme bliver på telefonen</b>
+Ingen sky, ingen konto, ingen sporing.
+
+Helt offline · Open source (GPL-3.0) · Modeller: tinyasr

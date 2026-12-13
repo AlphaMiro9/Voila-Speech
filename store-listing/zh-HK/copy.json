@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "你講，\n佢就*寫*",
+    "body": "任何文字欄都用得嘅語音鍵盤。"
+  },
+  "languages": {
+    "title": "60 幾種語言，\n全部*離線*",
+    "body": "下載一次，之後冇網絡都可以口述。"
+  },
+  "emoji": {
+    "title": "表情符號，\n*一撳就有*",
+    "body": "長按 Enter 揀選，然後繼續講。"
+  },
+  "everywhere": {
+    "title": "喺你嘅 App 入面\n*語音輸入*",
+    "body": "喺上面打開，聆聽，再交返文字。"
+  },
+  "private": {
+    "title": "你把聲留喺\n*你部電話*",
+    "body": "冇雲端、冇帳戶、冇追蹤。"
+  }
+}

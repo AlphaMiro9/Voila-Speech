@@ -1,0 +1,18 @@
+Kalba tekstu be interneto. Iškart. Privačiai.
+
+<b>Jūs kalbate, jis rašo</b>
+Balso klaviatūra bet kuriam teksto laukui.
+
+<b>Daugiau nei 60 kalbų, visos neprisijungus</b>
+Atsisiųskite kartą ir diktuokite be tinklo.
+
+<b>Jaustukai vienu paspaudimu</b>
+Palaikykite „Enter“ ir pasirinkite. Tada kalbėkite toliau.
+
+<b>Įvestis balsu jūsų programoms</b>
+Atsidaro viršuje, klauso ir grąžina tekstą.
+
+<b>Jūsų balsas lieka jūsų telefone</b>
+Jokios debesijos, jokios paskyros, jokio sekimo.
+
+Visiškai be interneto · Atvirasis kodas (GPL-3.0) · Modeliai: tinyasr

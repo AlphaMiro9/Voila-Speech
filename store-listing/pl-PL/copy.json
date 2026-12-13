@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Ty mówisz,\ntelefon *pisze*",
+    "body": "Klawiatura głosowa do każdego pola tekstowego."
+  },
+  "languages": {
+    "title": "Ponad 60 języków,\nwszystkie *offline*",
+    "body": "Pobierz raz, potem dyktuj bez sieci."
+  },
+  "emoji": {
+    "title": "Emoji\n*jednym przytrzymaniem*",
+    "body": "Przytrzymaj Enter i wybierz. Potem mów dalej."
+  },
+  "everywhere": {
+    "title": "Wprowadzanie głosowe\n*w Twoich aplikacjach*",
+    "body": "Otwiera się na wierzchu, słucha i oddaje tekst."
+  },
+  "private": {
+    "title": "Twój głos zostaje\n*w Twoim telefonie*",
+    "body": "Bez chmury, bez konta, bez śledzenia."
+  }
+}

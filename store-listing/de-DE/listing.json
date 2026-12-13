@@ -1,0 +1,5 @@
+{
+  "title": "Voilà Speech",
+  "shortDescription": "Offline-Sprachtastatur: Sprich, und der Text erscheint sofort. Privat",
+  "fullDescription": "Voilà Speech macht aus Sprache Text, direkt auf deinem Telefon. Keine Cloud, kein Konto, kein Tracking: Ist ein Sprachpaket einmal geladen, braucht die Erkennung kein Netz.\n\n<b>Sprach-Tastatur</b>\n• Hört sofort zu und schreibt live in jedes Textfeld\n• Löschen, Wörter per Wischen markieren, Enter: Das Zuhören läuft weiter\n• Emoji-Auswahl und eine Taste zurück zur gewohnten Tastatur\n\n<b>Für das ganze System</b>\n• Spracheingabe für Apps, die sie anfordern\n• Als Assistent-App wählbar: Die Assistent-Geste startet das Diktat\n• Schnelleinstellungen-Kachel: überall in die Zwischenablage diktieren\n\n<b>Sprachen</b>\n• Über 60 Sprachen, je Paket etwa 30 bis 40 MB\n• Erkennt, welche deiner geladenen Sprachen du sprichst\n• Pakete werden Datei für Datei geprüft und aktuell gehalten\n\n<b>Privat gebaut</b>\n• Das Mikrofon ist nur an, während du diktierst\n• Das Netz dient nur dazu, Sprachpakete zu laden und zu aktualisieren und nach neuen Versionen zu suchen (GitHub)\n• Open Source unter GPL-3.0, Modelle von tinyasr"
+}

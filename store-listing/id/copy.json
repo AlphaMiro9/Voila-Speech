@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Anda bicara,\nponsel *menulis*",
+    "body": "Keyboard suara untuk kolom teks apa pun."
+  },
+  "languages": {
+    "title": "60+ bahasa,\nsemuanya *offline*",
+    "body": "Unduh sekali, lalu dikte tanpa jaringan."
+  },
+  "emoji": {
+    "title": "Emoji dengan\n*sekali tahan*",
+    "body": "Tahan Enter dan pilih. Lalu lanjut bicara."
+  },
+  "everywhere": {
+    "title": "Input suara untuk\n*aplikasi Anda*",
+    "body": "Terbuka di atas, mendengarkan, lalu mengembalikan teks."
+  },
+  "private": {
+    "title": "Suara Anda tetap\n*di ponsel Anda*",
+    "body": "Tanpa cloud, tanpa akun, tanpa pelacakan."
+  }
+}

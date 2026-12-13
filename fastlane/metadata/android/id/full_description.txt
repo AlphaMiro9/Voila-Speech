@@ -1,0 +1,18 @@
+Ucapan ke teks secara offline. Instan. Privat.
+
+<b>Anda bicara, ponsel menulis</b>
+Keyboard suara untuk kolom teks apa pun.
+
+<b>60+ bahasa, semuanya offline</b>
+Unduh sekali, lalu dikte tanpa jaringan.
+
+<b>Emoji dengan sekali tahan</b>
+Tahan Enter dan pilih. Lalu lanjut bicara.
+
+<b>Input suara untuk aplikasi Anda</b>
+Terbuka di atas, mendengarkan, lalu mengembalikan teks.
+
+<b>Suara Anda tetap di ponsel Anda</b>
+Tanpa cloud, tanpa akun, tanpa pelacakan.
+
+Sepenuhnya offline · Sumber terbuka (GPL-3.0) · Model: tinyasr

@@ -1,0 +1,18 @@
+Oflayn nutqni matnga. Darhol. Maxfiy.
+
+<b>Siz gapirasiz, u yozadi</b>
+Har qanday matn maydoni uchun ovozli klaviatura.
+
+<b>60 dan ortiq til, hammasi oflayn</b>
+Bir marta yuklab oling, keyin tarmoqsiz ayting.
+
+<b>Emojilar bitta bosishda</b>
+Enter tugmasini bosib turib tanlang. Keyin gapiravering.
+
+<b>Ilovalaringiz uchun ovozli kiritish</b>
+Ustida ochiladi, tinglaydi va matnni qaytaradi.
+
+<b>Ovozingiz qoladi telefoningizda</b>
+Bulut yo‘q, hisob yo‘q, kuzatuv yo‘q.
+
+To‘liq oflayn · Ochiq manba (GPL-3.0) · Modellar: tinyasr

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Du sprichst.\nDein Handy *schreibt*.",
+    "body": "Die Sprach-Tastatur für jedes Textfeld."
+  },
+  "languages": {
+    "title": "Über 60 Sprachen,\nganz *offline*",
+    "body": "Einmal laden, dann ohne Netz diktieren."
+  },
+  "emoji": {
+    "title": "Emojis mit\n*einem Griff*",
+    "body": "Enter halten, auswählen, weitersprechen."
+  },
+  "everywhere": {
+    "title": "Spracheingabe für\n*deine Apps*",
+    "body": "Öffnet sich darüber, hört zu, liefert den Text."
+  },
+  "private": {
+    "title": "Deine Stimme bleibt\n*auf dem Handy*",
+    "body": "Keine Cloud, kein Konto, kein Tracking."
+  },
+  "feature-graphic": {
+    "title": "",
+    "tagline": "Du sprichst. *Dein Handy schreibt.* Offline."
+  }
+}

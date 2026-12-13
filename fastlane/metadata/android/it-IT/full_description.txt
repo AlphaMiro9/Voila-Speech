@@ -1,0 +1,18 @@
+Da voce a testo offline. Istantaneo. Privato.
+
+<b>Tu parli, il telefono scrive</b>
+La tastiera vocale per ogni campo di testo.
+
+<b>Oltre 60 lingue, tutte offline</b>
+Scarica una volta, poi detta senza rete.
+
+<b>Emoji con una pressione</b>
+Tieni premuto Invio e scegli. Poi continua a parlare.
+
+<b>Input vocale per le tue app</b>
+Si apre sopra, ascolta e restituisce il testo.
+
+<b>La tua voce resta sul tuo telefono</b>
+Niente cloud, niente account, niente tracciamento.
+
+Completamente offline · Open source (GPL-3.0) · Modelli: tinyasr

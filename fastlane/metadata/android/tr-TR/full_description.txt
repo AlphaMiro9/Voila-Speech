@@ -1,0 +1,18 @@
+Çevrimdışı konuşmadan metne. Anında. Gizli.
+
+<b>Siz konuşun, o yazsın</b>
+Her metin alanı için sesli klavye.
+
+<b>60’tan fazla dil, hepsi çevrimdışı</b>
+Bir kez indirin, sonra ağ olmadan dikte edin.
+
+<b>Emojiler tek basışta</b>
+Enter’ı basılı tutup seçin. Sonra konuşmaya devam edin.
+
+<b>Uygulamalarınız için sesli giriş</b>
+Üstte açılır, dinler ve metni geri verir.
+
+<b>Sesiniz kalır telefonunuzda</b>
+Bulut yok, hesap yok, izleme yok.
+
+Tamamen çevrimdışı · Açık kaynak (GPL-3.0) · Modeller: tinyasr

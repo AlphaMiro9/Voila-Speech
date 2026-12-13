@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Ön beszél,\na telefon *ír*",
+    "body": "Hangbillentyűzet minden szövegmezőhöz."
+  },
+  "languages": {
+    "title": "Több mint 60 nyelv,\nmind *offline*",
+    "body": "Egyszer letölti, aztán hálózat nélkül diktál."
+  },
+  "emoji": {
+    "title": "Emojik\n*egy nyomásra*",
+    "body": "Tartsa lenyomva az Entert, és válasszon. Aztán beszéljen tovább."
+  },
+  "everywhere": {
+    "title": "Hangbevitel\n*az alkalmazásaihoz*",
+    "body": "Megnyílik felül, figyel, és visszaadja a szöveget."
+  },
+  "private": {
+    "title": "A hangja\n*a telefonján marad*",
+    "body": "Nincs felhő, nincs fiók, nincs követés."
+  }
+}

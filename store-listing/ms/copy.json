@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Anda bercakap,\ntelefon *menulis*",
+    "body": "Papan kekunci suara untuk mana-mana medan teks."
+  },
+  "languages": {
+    "title": "60+ bahasa,\nsemuanya *luar talian*",
+    "body": "Muat turun sekali, kemudian imlak tanpa rangkaian."
+  },
+  "emoji": {
+    "title": "Emoji dengan\n*sekali tekan*",
+    "body": "Tahan Enter dan pilih. Kemudian terus bercakap."
+  },
+  "everywhere": {
+    "title": "Input suara untuk\n*apl anda*",
+    "body": "Dibuka di atas, mendengar, lalu memulangkan teks."
+  },
+  "private": {
+    "title": "Suara anda kekal\n*dalam telefon anda*",
+    "body": "Tiada awan, tiada akaun, tiada penjejakan."
+  }
+}

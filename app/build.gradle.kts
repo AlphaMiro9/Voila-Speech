@@ -79,6 +79,12 @@ android {
         jniLibs.useLegacyPackaging = false
     }
 
+    // the encrypted dependency list Google Play reads: F-Droid rejects APKs that carry it
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     lint {
         abortOnError = true
         warningsAsErrors = false

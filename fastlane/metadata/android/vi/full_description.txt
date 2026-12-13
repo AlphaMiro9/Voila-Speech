@@ -1,0 +1,18 @@
+Chuyển giọng nói thành văn bản ngoại tuyến. Tức thì. Riêng tư.
+
+<b>Bạn nói, máy viết</b>
+Bàn phím giọng nói cho mọi ô văn bản.
+
+<b>Hơn 60 ngôn ngữ, tất cả ngoại tuyến</b>
+Tải một lần, rồi đọc chính tả không cần mạng.
+
+<b>Emoji chỉ với một lần giữ</b>
+Giữ Enter rồi chọn. Sau đó nói tiếp.
+
+<b>Nhập bằng giọng nói cho ứng dụng của bạn</b>
+Mở phía trên, lắng nghe và trả lại văn bản.
+
+<b>Giọng nói của bạn ở lại trên điện thoại</b>
+Không đám mây, không tài khoản, không theo dõi.
+
+Hoàn toàn ngoại tuyến · Mã nguồn mở (GPL-3.0) · Mô hình: tinyasr

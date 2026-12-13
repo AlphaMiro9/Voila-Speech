@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Vi govorite,\ntelefon *piše*",
+    "body": "Glasovna tipkovnica za vsako besedilno polje."
+  },
+  "languages": {
+    "title": "Več kot 60 jezikov,\nvsi *brez povezave*",
+    "body": "Prenesite enkrat, nato narekujte brez omrežja."
+  },
+  "emoji": {
+    "title": "Emodžiji\n*z enim pritiskom*",
+    "body": "Pridržite Enter in izberite. Nato govorite naprej."
+  },
+  "everywhere": {
+    "title": "Glasovni vnos za\n*vaše aplikacije*",
+    "body": "Odpre se na vrhu, posluša in vrne besedilo."
+  },
+  "private": {
+    "title": "Vaš glas ostane\n*v telefonu*",
+    "body": "Brez oblaka, brez računa, brez sledenja."
+  }
+}

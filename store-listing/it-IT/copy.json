@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Tu parli,\nil telefono *scrive*",
+    "body": "La tastiera vocale per ogni campo di testo."
+  },
+  "languages": {
+    "title": "Oltre 60 lingue,\ntutte *offline*",
+    "body": "Scarica una volta, poi detta senza rete."
+  },
+  "emoji": {
+    "title": "Emoji con\n*una pressione*",
+    "body": "Tieni premuto Invio e scegli. Poi continua a parlare."
+  },
+  "everywhere": {
+    "title": "Input vocale per\n*le tue app*",
+    "body": "Si apre sopra, ascolta e restituisce il testo."
+  },
+  "private": {
+    "title": "La tua voce resta\n*sul tuo telefono*",
+    "body": "Niente cloud, niente account, niente tracciamento."
+  }
+}

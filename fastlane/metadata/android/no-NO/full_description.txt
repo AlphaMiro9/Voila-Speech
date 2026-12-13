@@ -1,0 +1,18 @@
+Tale til tekst uten nett. Straks. Privat.
+
+<b>Du snakker. Den skriver.</b>
+Taletastaturet for alle tekstfelt.
+
+<b>Over 60 språk, alle uten nett</b>
+Last ned én gang, og dikter uten nettverk.
+
+<b>Emojier med ett trykk</b>
+Hold inne Enter og velg. Snakk så videre.
+
+<b>Taleinndata for appene dine</b>
+Åpnes oppå, lytter og gir teksten tilbake.
+
+<b>Stemmen din blir på telefonen</b>
+Ingen sky, ingen konto, ingen sporing.
+
+Helt uten nett · Åpen kildekode (GPL-3.0) · Modeller: tinyasr

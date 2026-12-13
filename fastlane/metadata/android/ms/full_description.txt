@@ -1,0 +1,18 @@
+Pertuturan ke teks luar talian. Serta-merta. Peribadi.
+
+<b>Anda bercakap, telefon menulis</b>
+Papan kekunci suara untuk mana-mana medan teks.
+
+<b>60+ bahasa, semuanya luar talian</b>
+Muat turun sekali, kemudian imlak tanpa rangkaian.
+
+<b>Emoji dengan sekali tekan</b>
+Tahan Enter dan pilih. Kemudian terus bercakap.
+
+<b>Input suara untuk apl anda</b>
+Dibuka di atas, mendengar, lalu memulangkan teks.
+
+<b>Suara anda kekal dalam telefon anda</b>
+Tiada awan, tiada akaun, tiada penjejakan.
+
+Sepenuhnya luar talian · Sumber terbuka (GPL-3.0) · Model: tinyasr

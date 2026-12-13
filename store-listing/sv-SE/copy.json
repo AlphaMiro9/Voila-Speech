@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Du pratar.\nDen *skriver*.",
+    "body": "Rösttangentbordet för alla textfält."
+  },
+  "languages": {
+    "title": "Över 60 språk,\nalla *offline*",
+    "body": "Ladda ner en gång och diktera utan nätverk."
+  },
+  "emoji": {
+    "title": "Emojier med\n*ett tryck*",
+    "body": "Håll in Enter och välj. Prata sedan vidare."
+  },
+  "everywhere": {
+    "title": "Röstinmatning för\n*dina appar*",
+    "body": "Öppnas ovanpå, lyssnar och ger tillbaka texten."
+  },
+  "private": {
+    "title": "Din röst stannar\n*i din telefon*",
+    "body": "Inget moln, inget konto, ingen spårning."
+  }
+}

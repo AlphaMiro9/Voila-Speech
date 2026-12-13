@@ -1,0 +1,18 @@
+Voz para texto offline. Instantâneo. Privado.
+
+<b>Você fala, o celular escreve</b>
+O teclado de voz para qualquer campo de texto.
+
+<b>Mais de 60 idiomas, todos offline</b>
+Baixe uma vez e dite sem rede.
+
+<b>Emojis com um toque longo</b>
+Segure Enter e escolha. Depois continue falando.
+
+<b>Entrada de voz para os seus apps</b>
+Abre por cima, ouve e devolve o texto.
+
+<b>Sua voz fica no seu celular</b>
+Sem nuvem, sem conta, sem rastreamento.
+
+Totalmente offline · Código aberto (GPL-3.0) · Modelos: tinyasr

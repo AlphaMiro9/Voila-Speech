@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "말하면\n*글이 됩니다*",
+    "body": "모든 입력란에서 쓰는 음성 키보드."
+  },
+  "languages": {
+    "title": "60개 이상의 언어,\n모두 *오프라인*",
+    "body": "한 번만 다운로드하면 네트워크 없이 받아씁니다."
+  },
+  "emoji": {
+    "title": "이모지도\n*한 번 길게 눌러*",
+    "body": "Enter를 길게 눌러 고르고 계속 말하세요."
+  },
+  "everywhere": {
+    "title": "내 앱에서 쓰는\n*음성 입력*",
+    "body": "화면 위에 열려 듣고 텍스트를 돌려줍니다."
+  },
+  "private": {
+    "title": "내 목소리는\n*내 휴대폰에만*",
+    "body": "클라우드도, 계정도, 추적도 없습니다."
+  }
+}

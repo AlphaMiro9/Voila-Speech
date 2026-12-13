@@ -1,0 +1,18 @@
+Voz a texto sin conexión. Al instante. Privado.
+
+<b>Tú hablas, tu móvil escribe</b>
+El teclado de voz para cualquier campo de texto.
+
+<b>Más de 60 idiomas, todos sin conexión</b>
+Descarga una vez y dicta sin red.
+
+<b>Emojis con una pulsación</b>
+Mantén pulsado Enter y elige. Luego sigue hablando.
+
+<b>Entrada de voz para tus apps</b>
+Se abre encima, escucha y devuelve el texto.
+
+<b>Tu voz se queda en tu teléfono</b>
+Sin nube, sin cuenta, sin rastreo.
+
+Totalmente sin conexión · Código abierto (GPL-3.0) · Modelos: tinyasr

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Ju flisni,\nai *shkruan*",
+    "body": "Tastiera me zë për çdo fushë teksti."
+  },
+  "languages": {
+    "title": "Mbi 60 gjuhë,\ntë gjitha *pa internet*",
+    "body": "Shkarkoni një herë, pastaj diktoni pa rrjet."
+  },
+  "emoji": {
+    "title": "Emoji me\n*një shtypje*",
+    "body": "Mbani shtypur Enter dhe zgjidhni. Pastaj vazhdoni të flisni."
+  },
+  "everywhere": {
+    "title": "Hyrje me zë për\n*aplikacionet tuaja*",
+    "body": "Hapet sipër, dëgjon dhe kthen tekstin."
+  },
+  "private": {
+    "title": "Zëri juaj mbetet\n*në telefonin tuaj*",
+    "body": "Pa re, pa llogari, pa gjurmim."
+  }
+}

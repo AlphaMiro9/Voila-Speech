@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Vy mluvíte,\ntelefon *píše*",
+    "body": "Hlasová klávesnice pro každé textové pole."
+  },
+  "languages": {
+    "title": "Přes 60 jazyků,\nvše *offline*",
+    "body": "Jednou stáhnete, pak diktujete bez sítě."
+  },
+  "emoji": {
+    "title": "Emoji\n*jedním podržením*",
+    "body": "Podržte Enter a vyberte. Pak mluvte dál."
+  },
+  "everywhere": {
+    "title": "Hlasové zadávání\n*pro vaše aplikace*",
+    "body": "Otevře se navrchu, poslouchá a vrátí text."
+  },
+  "private": {
+    "title": "Váš hlas zůstává\n*v telefonu*",
+    "body": "Žádný cloud, žádný účet, žádné sledování."
+  }
+}

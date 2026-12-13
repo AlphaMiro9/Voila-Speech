@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "keyboard": {
+    "title": "Jy praat.\nDit *skryf*.",
+    "body": "Die stemsleutelbord vir enige teksveld."
+  },
+  "languages": {
+    "title": "60+ tale,\nalles *vanlyn*",
+    "body": "Laai een keer af, dikteer dan sonder netwerk."
+  },
+  "emoji": {
+    "title": "Emoji’s met\n*een druk*",
+    "body": "Hou Enter in en kies. Praat dan verder."
+  },
+  "everywhere": {
+    "title": "Steminvoer vir\n*jou apps*",
+    "body": "Maak bo-oor oop, luister en gee die teks terug."
+  },
+  "private": {
+    "title": "Jou stem bly\n*op jou foon*",
+    "body": "Geen wolk, geen rekening, geen nasporing."
+  }
+}

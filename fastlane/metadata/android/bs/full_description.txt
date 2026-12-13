@@ -1,0 +1,18 @@
+Govor u tekst offline. Odmah. Privatno.
+
+<b>Vi govorite, on piše</b>
+Glasovna tastatura za svako polje za tekst.
+
+<b>Preko 60 jezika, sve offline</b>
+Preuzmite jednom, pa diktirajte bez mreže.
+
+<b>Emoji jednim pritiskom</b>
+Zadržite Enter i odaberite. Zatim nastavite govoriti.
+
+<b>Glasovni unos za vaše aplikacije</b>
+Otvara se iznad, sluša i vraća tekst.
+
+<b>Vaš glas ostaje na telefonu</b>
+Bez oblaka, bez računa, bez praćenja.
+
+Potpuno offline · Otvoreni kod (GPL-3.0) · Modeli: tinyasr

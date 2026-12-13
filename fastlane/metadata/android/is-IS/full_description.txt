@@ -1,0 +1,18 @@
+Tal í texta án nettengingar. Strax. Í einrúmi.
+
+<b>Þú talar, síminn skrifar</b>
+Raddlyklaborð fyrir alla textareiti.
+
+<b>Yfir 60 tungumál, öll án nettengingar</b>
+Sæktu einu sinni og lestu svo fyrir án nets.
+
+<b>Tjákn með einni snertingu</b>
+Haltu Enter inni og veldu. Haltu svo áfram að tala.
+
+<b>Raddinnsláttur fyrir forritin þín</b>
+Opnast ofan á, hlustar og skilar textanum.
+
+<b>Röddin þín verður eftir í símanum</b>
+Ekkert ský, enginn aðgangur, engin rakning.
+
+Alveg án nettengingar · Opinn hugbúnaður (GPL-3.0) · Líkön: tinyasr

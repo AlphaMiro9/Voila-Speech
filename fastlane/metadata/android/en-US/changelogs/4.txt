@@ -1,0 +1,5 @@
+• Emoji picker in the keyboard
+• 14 new language packs with 34 languages
+• Interface in 65 languages
+• Select text while dictating
+• Smoother animations

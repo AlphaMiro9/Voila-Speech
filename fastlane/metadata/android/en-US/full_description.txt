@@ -1,0 +1,21 @@
+Voilà Speech turns speech into text right on your phone. No cloud, no account, no tracking: once a language pack is downloaded, recognition needs no network.
+
+<b>Voice keyboard</b>
+• Starts listening at once and writes live into any text field
+• Delete, swipe to select words, press Enter: it keeps listening
+• Emoji picker, and one key back to your usual keyboard
+
+<b>For the whole system</b>
+• Voice input for apps that ask for it
+• Choose it as the assistant app to dictate with the assist gesture
+• Quick Settings tile: dictate from anywhere into the clipboard
+
+<b>Languages</b>
+• More than 60 languages, each pack around 30 to 40 MB
+• Detects which of your downloaded languages you speak
+• Packs are verified file by file and kept up to date
+
+<b>Private by design</b>
+• The microphone is used only while you dictate
+• The network is used only to download and update language packs and to look for new versions, on GitHub
+• Open source under GPL-3.0, with models by tinyasr

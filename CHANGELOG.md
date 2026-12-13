@@ -8,6 +8,9 @@ automatisch zu den Release-Notes auf GitHub.
 - **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Buy-Me-a-Coffee-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; das X oben rechts schließt den Hinweis. Ein Tipp auf die Lightning-Adresse öffnet die Wallet.
 - **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
 
+- **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
+- **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
+
 ## [0.4.0] – 2026-12-13
 
 **Wichtig:** Ab dieser Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.

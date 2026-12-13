@@ -111,7 +111,7 @@ fun DonationSettings() {
     }
 }
 
-/** Ko-fi opens in the browser; the Lightning address is copied, for whichever wallet the user has. */
+/** Buy Me a Coffee opens in the browser; the Lightning address is copied, for whichever wallet the user has. */
 @Composable
 private fun DonationWays(background: Color) {
     val context = LocalContext.current
@@ -122,7 +122,7 @@ private fun DonationWays(background: Color) {
             copied = false
         }
     }
-    Way("Ko-fi", Donations.KOFI, R.drawable.ic_chevron_right, background) { context.openKofi() }
+    Way("Buy Me a Coffee", Donations.COFFEE, R.drawable.ic_chevron_right, background) { context.openCoffeePage() }
     Way(
         "Lightning",
         if (copied) stringResource(R.string.copied) else Donations.LIGHTNING,
@@ -145,9 +145,9 @@ private fun Way(name: String, address: String, icon: Int, background: Color, onC
     ) { Text(name) }
 }
 
-private fun Context.openKofi() {
+private fun Context.openCoffeePage() {
     try {
-        startActivity(Intent(Intent.ACTION_VIEW, "https://${Donations.KOFI}".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        startActivity(Intent(Intent.ACTION_VIEW, "https://${Donations.COFFEE}".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {
         // no browser: the address is on screen
     }

@@ -82,6 +82,11 @@ cargo test --lib
 cargo run --release --example stream_wav -- config.json audio.wav --realtime
 ```
 
+## Unterstützen
+
+Voilà Speech ist kostenlos. Wer die Entwicklung unterstützen möchte:
+[Buy Me a Coffee](https://buymeacoffee.com/alphamiro) oder Lightning an `m.g@cake.cash`.
+
 ## Lizenz
 
 GPL-3.0-or-later, wie tinyasr und seine Modelle. Modelle trainiert u. a. auf YODAS v3 (CC BY 3.0),

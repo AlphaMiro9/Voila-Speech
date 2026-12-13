@@ -10,8 +10,7 @@ import java.util.concurrent.TimeUnit
 
 /** Where donations go. */
 object Donations {
-    // TODO: the page's real address; do not merge before
-    const val KOFI = "ko-fi.com"
+    const val COFFEE = "buymeacoffee.com/alphamiro"
     const val LIGHTNING = "m.g@cake.cash"
 }
 

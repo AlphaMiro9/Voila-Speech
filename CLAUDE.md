@@ -49,7 +49,8 @@ Erkennung in Rust (`rust/voila-core`, baut auf [tinyasr](https://github.com/dkar
 3. `.github/workflows/release.yml` prüft Tag == `versionName`, baut, signiert mit dem Release-Schlüssel, prüft die
    Signatur und veröffentlicht das GitHub-Release mit `VoilaSpeech-X.Y.Z.apk`, `.sha256` und dem CHANGELOG-Abschnitt
    als Notes. Tags mit Suffix (`vX.Y.Z-rc1`) werden Pre-Releases.
-4. Signatur einer APK von Hand prüfen: `apksigner verify --print-certs <apk>`, nicht `keytool`. Die APK hat nur eine
+4. Stores: siehe `docs/stores.md`. Zapstore übernimmt jedes fertige GitHub-Release von selbst.
+5. Signatur einer APK von Hand prüfen: `apksigner verify --print-certs <apk>`, nicht `keytool`. Die APK hat nur eine
    v2-Signatur (minSdk 29), die `keytool` nicht lesen kann.
 
 ## Bauen & Testen

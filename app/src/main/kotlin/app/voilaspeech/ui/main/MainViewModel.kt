@@ -123,7 +123,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     ) { settings, states, installed, setup, packs ->
         val suggested = Catalog.suggestedFor(deviceLanguage) ?: packs.first()
         val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
-        val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
+        val fixed = deviceLanguage // CAPTURE ONLY, to be reverted
         val rows = packs.flatMap { p -> p.languages.map { it to p } }
             .groupBy({ it.first }, { it.second })
             .map { (code, options) ->
@@ -133,7 +133,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     code = code,
                     pack = pack,
                     state = states[pack.id] ?: PackState.Available,
-                    installed = code in installedBases,
+                    installed = code in installedBases || code == fixed,
                     selected = code == fixed,
                 )
             }

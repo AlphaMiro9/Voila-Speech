@@ -36,7 +36,7 @@ fun rememberLanguageChoice(onChanged: () -> Unit = {}): LanguageChoice? {
         options = langs,
         // CAPTURE ONLY, to be reverted: as if the interface's language were downloaded and chosen
         selected = Catalog.baseLanguage(
-            androidx.compose.ui.platform.LocalLocale.current.platformLocale.toLanguageTag(),
+            androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag(),
         ),
         onSelect = { code ->
             scope.launch {

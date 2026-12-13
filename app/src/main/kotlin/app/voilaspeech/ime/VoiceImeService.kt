@@ -110,6 +110,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             createConfigurationContext(android.content.res.Configuration(resources.configuration).apply { setLocales(own) })
         }
         return ComposeView(localized).apply {
+            layoutDirection = localized.resources.configuration.layoutDirection
             setViewTreeLifecycleOwner(this@VoiceImeService)
             setViewTreeViewModelStoreOwner(this@VoiceImeService)
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)

@@ -67,8 +67,11 @@ class Updater(
         try {
             _status.value = Status.Checking
             withContext(Dispatchers.IO) {
-                runCatching { checkApp() }
-                _status.value = checkModels(manual, settings.current())
+                val app = runCatching { checkApp() }
+                val packs = checkModels(manual, settings.current())
+                // "up to date" would be wrong if nobody could say so for the app
+                if (manual && packs == Status.UpToDate(0)) app.getOrThrow()
+                _status.value = packs
             }
             val now = System.currentTimeMillis()
             prefs.edit().putLong(LAST_CHECK, now).apply()
@@ -146,8 +149,13 @@ class Updater(
     private fun checkApp() {
         if (UpdateSource.isFDroid(UpdateSource.of(context))) {
             val installed = PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(context.packageName, 0))
-            val version = UpdateSource.fDroidVersion(get(UpdateSource.fDroidApi(context)), installed)
-            return remember(version?.let { AppRelease(it, "") })
+            val answer = try {
+                get(UpdateSource.fDroidApi(context))
+            } catch (e: IOException) {
+                // from another repository in the F-Droid app: that app has to notice new versions by itself
+                if (e.message == "HTTP 404") null else throw e
+            }
+            return remember(answer?.let { UpdateSource.fDroidVersion(it, installed) }?.let { AppRelease(it, "") })
         }
         val o = JSONObject(get("https://api.github.com/repos/$APP_REPO/releases/latest"))
         val version = o.getString("tag_name").removePrefix("v")

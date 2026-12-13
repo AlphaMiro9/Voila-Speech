@@ -111,7 +111,9 @@ fun SettingsScreen(
                             Switch(checked = state.settings.updateOnMobile, onCheckedChange = { vm.setUpdateOnMobile(it) })
                         },
                     ) { Text(stringResource(R.string.update_mobile)) }
-                    CheckNowRow(status, lastCheck, onCheck = { vm.checkUpdates() })
+                    // not "everything is up to date" next to a new app version
+                    val shown = if (release != null && status == Updater.Status.UpToDate(0)) Updater.Status.Idle else status
+                    CheckNowRow(shown, lastCheck, onCheck = { vm.checkUpdates() })
                     release?.let { AppUpdateCard(it.version) }
                 }
             }

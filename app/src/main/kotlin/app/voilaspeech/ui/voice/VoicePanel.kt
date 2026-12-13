@@ -203,7 +203,7 @@ private fun CopyButton(text: String) {
 /** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
 @Composable
 private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
-    val locale = LocalContext.current.resources.configuration.locales[0]
+    val locale = LocalContext.current.captureLocale()
     var open by remember { mutableStateOf(false) }
     // automatic: name what is being heard right now
     val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
@@ -300,7 +300,7 @@ private fun LanguageChip(code: String, visible: Boolean) {
                     label = "lang",
                 ) { c ->
                     Text(
-                        languageName(c, LocalContext.current.resources.configuration.locales[0]),
+                        languageName(c, LocalContext.current.captureLocale()),
                         style = MaterialTheme.typography.labelLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(start = 6.dp),

@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -203,7 +204,7 @@ private fun CopyButton(text: String) {
 /** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
 @Composable
 private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
-    val locale = LocalContext.current.captureLocale()
+    val locale = LocalLocale.current.platformLocale
     var open by remember { mutableStateOf(false) }
     // automatic: name what is being heard right now
     val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
@@ -300,7 +301,7 @@ private fun LanguageChip(code: String, visible: Boolean) {
                     label = "lang",
                 ) { c ->
                     Text(
-                        languageName(c, LocalContext.current.captureLocale()),
+                        languageName(c, LocalLocale.current.platformLocale),
                         style = MaterialTheme.typography.labelLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(start = 6.dp),

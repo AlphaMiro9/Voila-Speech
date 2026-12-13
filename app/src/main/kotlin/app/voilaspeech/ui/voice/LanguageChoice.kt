@@ -6,7 +6,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.voilaspeech.models.Catalog
+import app.voilaspeech.models.ModelRepository
 import app.voilaspeech.voilaApp
 import kotlinx.coroutines.launch
 
@@ -34,10 +34,7 @@ fun rememberLanguageChoice(onChanged: () -> Unit = {}): LanguageChoice? {
     if (langs.isEmpty()) return null
     return LanguageChoice(
         options = langs,
-        // CAPTURE ONLY, to be reverted: as if the interface's language were downloaded and chosen
-        selected = Catalog.baseLanguage(
-            LocalContext.current.captureLocale().toLanguageTag(),
-        ),
+        selected = if (s.autoDetect) null else ModelRepository.matchLanguage(s.fixedLanguage, langs),
         onSelect = { code ->
             scope.launch {
                 if (code == null) app.settings.useAutoDetect() else app.settings.selectLanguage(code)
@@ -46,6 +43,3 @@ fun rememberLanguageChoice(onChanged: () -> Unit = {}): LanguageChoice? {
         },
     )
 }
-
-/** CAPTURE ONLY, to be reverted. */
-internal fun android.content.Context.captureLocale(): java.util.Locale = resources.configuration.locales[0]

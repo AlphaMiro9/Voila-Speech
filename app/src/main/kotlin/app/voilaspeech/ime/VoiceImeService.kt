@@ -102,15 +102,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             root.setViewTreeViewModelStoreOwner(this)
             root.setViewTreeSavedStateRegistryOwner(this)
         }
-        // CAPTURE ONLY, to be reverted: the app's language instead of the system's
-        val own = if (Build.VERSION.SDK_INT >= 33) getSystemService(android.app.LocaleManager::class.java).applicationLocales else null
-        val localized = if (own == null || own.isEmpty) {
-            this
-        } else {
-            createConfigurationContext(android.content.res.Configuration(resources.configuration).apply { setLocales(own) })
-        }
-        return ComposeView(localized).apply {
-            layoutDirection = localized.resources.configuration.layoutDirection
+        return ComposeView(this).apply {
             setViewTreeLifecycleOwner(this@VoiceImeService)
             setViewTreeViewModelStoreOwner(this@VoiceImeService)
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)

@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import app.voilaspeech.engine.Recognizer
 import app.voilaspeech.models.Catalog
 import app.voilaspeech.models.InstalledPack
+import app.voilaspeech.models.ModelRepository
 import app.voilaspeech.models.PackState
 import app.voilaspeech.settings.Settings
 import app.voilaspeech.tile.DictationTileService
@@ -66,7 +67,7 @@ data class HomeState(
     val installedLanguages: List<String> get() = installed.flatMap { it.languages }.distinct()
     val ready: Boolean get() = setup.micGranted && installed.isNotEmpty()
     /** The language every session uses when detection is off. */
-    val fixedLanguage: String? get() = languages.firstOrNull { it.selected }?.code // CAPTURE ONLY
+    val fixedLanguage: String? get() = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, installedLanguages)
 
     /** Switched on and chosen as the keyboard in use. */
     val keyboardReady: Boolean get() = setup.keyboardEnabled && setup.keyboardDefault
@@ -122,7 +123,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     ) { settings, states, installed, setup, packs ->
         val suggested = Catalog.suggestedFor(deviceLanguage) ?: packs.first()
         val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
-        val fixed = deviceLanguage // CAPTURE ONLY, to be reverted
+        val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
         val rows = packs.flatMap { p -> p.languages.map { it to p } }
             .groupBy({ it.first }, { it.second })
             .map { (code, options) ->
@@ -132,7 +133,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     code = code,
                     pack = pack,
                     state = states[pack.id] ?: PackState.Available,
-                    installed = code in installedBases || code == fixed,
+                    installed = code in installedBases,
                     selected = code == fixed,
                 )
             }

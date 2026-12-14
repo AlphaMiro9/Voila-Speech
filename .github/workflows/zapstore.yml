@@ -1,0 +1,31 @@
+name: Zapstore
+
+# Publishes the latest final GitHub release on Zapstore, signed with a delegate key that can publish releases but not
+# change who owns the app. Runs by itself after every release; a failure here never touches the release on GitHub.
+# Setup: docs/stores.md
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: zapstore
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Publish
+        env:
+          SIGN_WITH: ${{ secrets.ZAPSTORE_SIGN_WITH }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/zapstore-publish.sh

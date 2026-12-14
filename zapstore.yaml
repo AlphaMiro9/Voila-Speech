@@ -1,5 +1,5 @@
-# Zapstore listing. The developer proves the app is theirs once, with scripts/zapstore.sh; after that Zapstore takes
-# every new GitHub release by itself and reads this file from main. The notes are those of the GitHub release.
+# Zapstore listing. The developer proves the app is theirs once, with scripts/zapstore.sh; after that
+# .github/workflows/zapstore.yml publishes every final GitHub release, with that release's notes.
 # Name, icon, summary, description and screenshots come from fastlane/metadata/android.
 repository: https://github.com/AlphaMiro9/Voila-Speech
 release_source: https://github.com/AlphaMiro9/Voila-Speech

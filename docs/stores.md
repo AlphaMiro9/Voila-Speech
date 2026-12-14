@@ -10,7 +10,9 @@ Nur für Voilà Speech. Texte und Bilder liegen in `fastlane/metadata/android/`,
    Haben sich Texte oder Bilder geändert, auch diese in `fastlane/metadata/android/`.
 3. Version und Tag entstehen in Volla Speech und kommen von dort (siehe `CLAUDE.md`). Das Release-Workflow baut,
    signiert und veröffentlicht auf GitHub. `scripts/voila-release-notes.sh` hängt Voilàs eigene Einträge an die Notes.
-4. Zapstore übernimmt das GitHub-Release von selbst. Kontrolle: `scripts/zapstore.sh check`.
+4. Nach jedem Release veröffentlicht der Workflow „Zapstore“ (`.github/workflows/zapstore.yml`) die Version dort und
+   wartet, bis sie gelistet ist. Schlägt er fehl, bleibt das GitHub-Release davon unberührt: Ursache beheben und
+   `gh workflow run zapstore.yml` starten. Kontrolle: `scripts/zapstore.sh check`.
 5. Danach per PR die Voilà-Einträge aus „Unreleased“ unter die Überschrift der neuen Version verschieben. Vergisst man
    es, werden sie trotzdem nicht doppelt angekündigt.
 
@@ -22,10 +24,24 @@ Nur für Voilà Speech. Texte und Bilder liegen in `fastlane/metadata/android/`,
 - Keystore-Datei und Passwort: das beweist, dass die App dem Entwickler gehört,
 - dem Nostr-Schlüssel: am besten eine `bunker://`-Adresse aus einer Signier-App, sonst `nsec`,
 - „Publish … now?“: „Publish now“, vorher zeigt er eine Vorschau,
-- künftigen Versionen: „Let Zapstore publish them for you“.
+- künftigen Versionen: siehe nächster Abschnitt.
 
 Keystore, Passwort, `nsec` und Bunker-Adresse nie an eine KI geben oder committen (`.env` ist ignoriert). Der Nachweis
 gilt zwei Jahre, dann den Assistenten erneut starten.
+
+### Veröffentlichen über GitHub (einmalig)
+
+Zapstore will neue GitHub-Versionen selbst übernehmen, hat es bei 0.6.0 aber nicht getan. Darum veröffentlicht GitHub
+Actions mit einem eigenen Nostr-Schlüssel (Delegate). Er darf Versionen veröffentlichen, aber nicht ändern, wem die App
+gehört.
+
+1. `node scripts/zapstore-key.mjs` erzeugt den Schlüssel, legt den geheimen Teil ungesehen als GitHub-Secret
+   `ZAPSTORE_SIGN_WITH` ab und zeigt nur den öffentlichen Teil (`npub1…`).
+2. `scripts/zapstore.sh` starten, bei der Frage nach künftigen Versionen „Set up CI/CD publishing (advanced)“ wählen,
+   diesen `npub` einfügen, dann Keystore und den eigenen Nostr-Zugang angeben.
+3. `gh workflow run zapstore.yml` veröffentlicht die neueste fertige Version.
+
+Schlüssel verloren oder bekannt geworden: Schritte 1 und 2 wiederholen, der neue ersetzt den alten.
 
 ## Beta-Versionen
 

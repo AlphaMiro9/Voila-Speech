@@ -5,6 +5,7 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt
 automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
+- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 ## [0.7.0] – 2026-12-15
 

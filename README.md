@@ -4,6 +4,7 @@ Offline-Spracherkennung für Android: nativ in Kotlin mit **Material 3 Expressiv
 Keine Cloud, kein Konto, kein Tracking. Nach dem einmaligen Download eines Sprachpakets braucht die
 Erkennung kein Netz mehr.
 
+[<img src="docs/website.svg" alt="Voilà Speech direkt im Browser ausprobieren" height="60">](https://alphamiro9.github.io/voila/de/)
 [<img src="docs/get-it-on-zapstore.svg" alt="Voilà Speech im Zapstore" height="60">](https://zapstore.dev/apps/app.voilaspeech)
 
 - **Sprach-Tastatur (IME):** Voilà Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,

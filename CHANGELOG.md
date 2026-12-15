@@ -5,13 +5,12 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt
 automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
-- **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Buy-Me-a-Coffee-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; das X oben rechts schließt den Hinweis. Ein Tipp auf die Lightning-Adresse öffnet die Wallet.
-- **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
-- **Website:** Unten auf der Startseite und in den Einstellungen führt ein Knopf zur neuen Website von Voilà Speech.
+- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 ## [0.7.0] – 2026-12-15
 
 - **Kein Punkt nach einem einzelnen Wort:** Wer nur ein Wort diktiert, etwa einen Namen oder einen Suchbegriff, bekommt es ohne Punkt. Spricht man weiter, erscheint der Punkt wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
+- **Website:** Unten auf der Startseite und in den Einstellungen führt ein Knopf zur neuen Website von Voilà Speech.
 
 ## [0.6.0] – 2026-12-13
 
@@ -22,6 +21,7 @@ automatisch zu den Release-Notes auf GitHub.
 - **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
 - **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
 - **App-Updates:** Gibt es eine neue Version, lädt die App sie auf Tippen selbst herunter, prüft sie und installiert sie nach deiner Bestätigung. Stammt sie aus einem Store, öffnet sie ihn stattdessen.
+- **Voilà Speech unterstützen:** Neuer Abschnitt in den Einstellungen mit Buy-Me-a-Coffee-Seite und Lightning-Adresse. Alle zwei Monate bittet die Sprach-Tastatur einmal freundlich um eine kleine Spende; das X oben rechts schließt den Hinweis. Ein Tipp auf die Lightning-Adresse öffnet die Wallet.
 
 ## [0.4.0] – 2026-12-13
 

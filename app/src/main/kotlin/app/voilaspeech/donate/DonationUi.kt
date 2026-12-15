@@ -121,26 +121,19 @@ private fun DonationWays(modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun Way(
-    icon: Int,
-    name: String,
-    address: String?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    trailing: @Composable () -> Unit,
-) {
+private fun Way(icon: Int, name: String, address: String, onClick: () -> Unit, trailing: @Composable () -> Unit) {
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
                 Text(name, style = MaterialTheme.typography.titleMedium)
-                if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium)
+                Text(address, style = MaterialTheme.typography.bodyMedium)
             }
             trailing()
         }

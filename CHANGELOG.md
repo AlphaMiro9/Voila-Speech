@@ -9,6 +9,8 @@ automatisch zu den Release-Notes auf GitHub.
 - **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
 - **Website:** Unten auf der Startseite und in den Einstellungen führt ein Knopf zur neuen Website von Voilà Speech.
 
+- **Kein Punkt nach einem einzelnen Wort:** Wer nur ein Wort diktiert, etwa einen Namen oder einen Suchbegriff, bekommt es ohne Punkt. Spricht man weiter, erscheint der Punkt wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
+
 ## [0.6.0] – 2026-12-13
 
 - **Mikrofontaste anderer Tastaturen:** Sie öffnet wieder die Sprach-Tastatur. Das ging seit 0.3.0 zum Beispiel mit der Android-Tastatur (AOSP) nicht mehr.

@@ -9,6 +9,8 @@ automatisch zu den Release-Notes auf GitHub.
 - **App-Updates:** Gibt es eine neue Version, öffnet die App den Store, aus dem sie stammt (F-Droid oder Zapstore). Wurde sie von GitHub installiert, lädt sie die neue Version selbst herunter, prüft sie und installiert sie nach deiner Bestätigung.
 - **Website:** Unten auf der Startseite und in den Einstellungen führt ein Knopf zur neuen Website von Voilà Speech.
 
+## [0.7.0] – 2026-12-15
+
 - **Kein Punkt nach einem einzelnen Wort:** Wer nur ein Wort diktiert, etwa einen Namen oder einen Suchbegriff, bekommt es ohne Punkt. Spricht man weiter, erscheint der Punkt wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
 
 ## [0.6.0] – 2026-12-13
@@ -109,7 +111,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.voilaspeech/.recognizer.VoilaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/voila-speech/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/voila-speech/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.7.0
 [0.6.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.6.0
 [0.5.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.5.0
 [0.4.0]: https://github.com/AlphaMiro9/voila-speech/releases/tag/v0.4.0

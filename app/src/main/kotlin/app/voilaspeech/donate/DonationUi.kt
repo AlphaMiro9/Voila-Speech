@@ -121,19 +121,26 @@ private fun DonationWays(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Way(icon: Int, name: String, address: String, onClick: () -> Unit, trailing: @Composable () -> Unit) {
+internal fun Way(
+    icon: Int,
+    name: String,
+    address: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit,
+) {
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
                 Text(name, style = MaterialTheme.typography.titleMedium)
-                Text(address, style = MaterialTheme.typography.bodyMedium)
+                if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium)
             }
             trailing()
         }
@@ -141,7 +148,7 @@ private fun Way(icon: Int, name: String, address: String, onClick: () -> Unit, t
 }
 
 /** Whether an app took it. */
-private fun Context.open(uri: String): Boolean =
+internal fun Context.open(uri: String): Boolean =
     try {
         startActivity(Intent(Intent.ACTION_VIEW, uri.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true

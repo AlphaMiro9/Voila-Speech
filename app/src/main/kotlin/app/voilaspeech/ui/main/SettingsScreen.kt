@@ -45,6 +45,7 @@ import app.voilaspeech.R
 import app.voilaspeech.donate.DonationSettings
 import app.voilaspeech.models.Updater
 import app.voilaspeech.update.AppUpdateCard
+import app.voilaspeech.website.WebsiteSettings
 
 /** Update choices for the automatic check, in days; 0 is off. */
 private val INTERVALS = listOf(0, 1, 7, 14, 30)
@@ -118,6 +119,7 @@ fun SettingsScreen(
                 }
             }
             item(key = "donate") { Group(stringResource(R.string.donate_title)) { DonationSettings() } }
+            item(key = "website") { Group(stringResource(R.string.website)) { WebsiteSettings() } }
         }
     }
 }

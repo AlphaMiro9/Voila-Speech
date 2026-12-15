@@ -1,0 +1,2 @@
+• No full stop after a single word: names and search terms come without one. If you go on speaking, it returns if the sentence ended there. "?" and "!" stay.
+• Website: a button at the bottom of the start page and in the settings leads to the new Voilà Speech website.

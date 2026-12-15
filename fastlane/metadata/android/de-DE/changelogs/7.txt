@@ -1,0 +1,2 @@
+• Kein Punkt nach einem einzelnen Wort: Namen und Suchbegriffe kommen ohne Punkt. Sprichst du weiter, erscheint er wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
+• Website: Unten auf der Startseite und in den Einstellungen führt ein Knopf zur neuen Website von Voilà Speech.

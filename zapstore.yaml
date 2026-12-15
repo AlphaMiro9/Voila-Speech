@@ -4,6 +4,7 @@
 repository: https://github.com/AlphaMiro9/Voila-Speech
 release_source: https://github.com/AlphaMiro9/Voila-Speech
 match: '^VoilaSpeech-.*\.apk$'
+website: https://alphamiro9.github.io/voila/
 license: GPL-3.0-or-later
 tags: [speech-to-text, dictation, keyboard, voice, offline, privacy, accessibility]
 metadata_sources: [fastlane, github]

@@ -50,6 +50,7 @@ import app.voilaspeech.ui.voice.VoicePanel
 import app.voilaspeech.ui.voice.languageName
 import app.voilaspeech.ui.voice.rememberLanguageChoice
 import app.voilaspeech.update.AppUpdateCard
+import app.voilaspeech.website.WebsiteButton
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -192,6 +193,7 @@ fun HomeScreen(
                     )
                 }
             }
+            item(key = "website") { WebsiteButton() }
         }
     }
 }

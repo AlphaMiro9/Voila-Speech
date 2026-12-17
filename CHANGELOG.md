@@ -5,7 +5,6 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt
 automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
-- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 - **Automatische Sprache:** Welche Sprache gesprochen wird, erkennt jetzt der Erkennungskern selbst. Das geht deutlich schneller als bisher und braucht eine Datei weniger beim ersten Download.
 - **Weniger Akkuverbrauch:** Der Mikrofonknopf bewegt sich nur noch, während die App zuhört oder den Text fertigstellt. Bisher lief seine Animation, solange die Tastatur offen war.
@@ -16,6 +15,7 @@ automatisch zu den Release-Notes auf GitHub.
 - **Diktieren in anderen Apps:** Apps bekommen keine Zwischenergebnisse aus späteren Aufnahmen mehr.
 - **Richtige Meldung:** Ist das Mikrofon belegt, steht dort nicht mehr, die Berechtigung fehle.
 - **Weitere Korrekturen:** Ein gerade gelöschtes Sprachpaket taucht nicht wieder auf, Updates mit unpassenden Dateien werden nicht immer wieder geladen, und lange Wörter lassen den Text nicht mehr springen.
+- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 ## [0.8.0] – 2026-12-15
 

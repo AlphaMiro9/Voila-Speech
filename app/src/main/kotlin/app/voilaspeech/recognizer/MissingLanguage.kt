@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voilaspeech.R
 import app.voilaspeech.models.Catalog
 import app.voilaspeech.models.PackState
+import app.voilaspeech.ui.failureText
 import app.voilaspeech.ui.main.megabytes
 import app.voilaspeech.ui.voice.languageName
 import app.voilaspeech.voilaApp
@@ -101,7 +102,7 @@ fun MissingLanguage(
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         if (st is PackState.Failed) {
                             Text(
-                                stringResource(R.string.failed, st.reason),
+                                failureText(R.string.failed, st.reason),
                                 color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodySmall,
                                 textAlign = TextAlign.Center,

@@ -44,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voilaspeech.R
 import app.voilaspeech.donate.DonationSettings
 import app.voilaspeech.models.Updater
+import app.voilaspeech.ui.failureText
 import app.voilaspeech.update.AppUpdateCard
 import app.voilaspeech.website.WebsiteSettings
 
@@ -196,7 +197,7 @@ private fun CheckNowRow(status: Updater.Status, lastCheck: Long, onCheck: () -> 
         is Updater.Status.UpToDate ->
             if (status.updated == 0) stringResource(R.string.update_none) else stringResource(R.string.update_done, status.updated)
         is Updater.Status.Waiting -> stringResource(R.string.update_waiting, status.count)
-        is Updater.Status.Failed -> stringResource(R.string.update_failed, status.reason)
+        is Updater.Status.Failed -> failureText(R.string.update_failed, status.reason)
         Updater.Status.Idle ->
             if (lastCheck == 0L) {
                 stringResource(R.string.update_never)

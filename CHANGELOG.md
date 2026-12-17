@@ -5,7 +5,6 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt
 automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
-- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 - **Ruhiger Text beim Diktieren:** Wörter erscheinen erst, wenn die Erkennung sich sicher ist. Bisher standen die neuesten Wörter sofort da und änderten sich noch mehrmals. Beim Beenden ist wie bisher sofort der ganze Text da.
 - **Nachricht gesendet, Text weg:** Sendet man eine Nachricht, während die Tastatur noch zuhört, schreibt sie den gesendeten Text nicht mehr ins leere Feld. Sie hört weiter zu, für die nächste Nachricht.
@@ -18,6 +17,7 @@ automatisch zu den Release-Notes auf GitHub.
 - **Diktieren in anderen Apps:** Apps bekommen keine Zwischenergebnisse aus späteren Aufnahmen mehr.
 - **Richtige Meldung:** Ist das Mikrofon belegt, steht dort nicht mehr, die Berechtigung fehle.
 - **Weitere Korrekturen:** Ein gerade gelöschtes Sprachpaket taucht nicht wieder auf, Updates mit unpassenden Dateien werden nicht immer wieder geladen, und lange Wörter lassen den Text nicht mehr springen.
+- **Website:** Der Link steht nur noch in den Einstellungen, als schlichte Zeile „Voilà Speech“. Der Knopf auf der Startseite ist weg.
 
 ## [0.8.0] – 2026-12-15
 

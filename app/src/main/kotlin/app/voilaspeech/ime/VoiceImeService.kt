@@ -74,6 +74,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var prefix = ""
     /** The dictated text in the field so far (without [prefix]). */
     private var shown = ""
+    /** The field has [shown], as far as it tells: some never say what they hold. */
+    private var inField = false
     private var needsSetup by mutableStateOf(false)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
@@ -167,6 +169,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         viewStarted = true
+        if (restarting && takenAway()) startOver()
         // the app language was changed since the view was made
         if (!restarting && appLocales() != viewLocales) setInputView(onCreateInputView())
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
@@ -178,9 +181,16 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         // keep what is already in the field; drop the rest of the session
         session?.cancel()
         if (recognizer.isActive) {
+            // no time left for the newest words to settle: as they were heard last
+            val text = recognizer.state.value.transcript.latest
             recognizer.cancel()
-            currentInputConnection?.finishComposingText()
+            currentInputConnection?.run {
+                val wanted = text.isNotEmpty() && text != shown && !takenAway()
+                if (wanted && getSelectedText(0).isNullOrEmpty()) setComposingText(prefix + text, 1)
+                finishComposingText()
+            }
         }
+        inField = false
         recognizer.reset()
         resumeAfterEdit = false
         selectAnchor = -1
@@ -214,6 +224,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         candidatesEnd: Int,
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        if (takenAway()) return startOver()
         if (newSelStart == newSelEnd || recognizer.state.value.phase != Recognizer.Phase.Listening) return
         // fields that select their whole text when they get the focus (address bars) are meant to be overwritten
         if (SystemClock.uptimeMillis() - listeningSince < SELECT_GRACE_MS) return
@@ -248,6 +259,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         currentInputConnection?.finishComposingText() // words of a session that broke off stay
         prefix = separatorBeforeCursor()
         shown = ""
+        inField = false
         if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
             needsSetup = recognizer.state.value.error == Recognizer.PERMISSION
             return
@@ -266,9 +278,27 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         // only what is new: setting the text again would undo a selection and put the cursor back at the end
         if (text.isEmpty() || text == shown) return
         val ic = currentInputConnection ?: return
+        if (takenAway()) return startOver()
         if (shown.isNotEmpty() && !ic.getSelectedText(0).isNullOrEmpty()) return pauseForSelection()
         shown = text
         ic.setComposingText(prefix + text, 1)
+        inField = !ic.getTextBeforeCursor(1, 0).isNullOrEmpty()
+    }
+
+    /** The app emptied the field while dictating: the message was sent. Its text must not come back. */
+    private fun takenAway(): Boolean {
+        val ic = if (inField) currentInputConnection else null
+        return ic?.getTextBeforeCursor(1, 0)?.isEmpty() == true && ic.getTextAfterCursor(1, 0)?.isEmpty() == true
+    }
+
+    /** Forgets what was dictated so far and goes on listening, for the next message. */
+    private fun startOver() = edit {
+        if (!recognizer.isActive || !takenAway()) return@edit // already done, or finished meanwhile
+        session?.cancel()
+        val lang = recognizer.state.value.transcript.lang
+        recognizer.cancel()
+        voilaApp.settings.rememberLanguage(lang)
+        startListening()
     }
 
     /** Stops the session and commits its final text (formatted with punctuation and paragraphs). */
@@ -276,8 +306,10 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         if (!recognizer.isActive) return
         session?.cancel()
         val t = recognizer.stop()
+        val sent = takenAway()
+        inField = false
         val ic = currentInputConnection ?: return
-        if (t.text.isNotEmpty()) {
+        if (t.text.isNotEmpty() && !sent) {
             ic.commitText(prefix + t.text, 1)
             voilaApp.settings.rememberLanguage(t.lang)
         } else {
@@ -296,6 +328,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             session?.cancel()
             val lang = recognizer.state.value.transcript.lang
             recognizer.cancel()
+            inField = false
             currentInputConnection?.finishComposingText()
             voilaApp.settings.rememberLanguage(lang)
         }

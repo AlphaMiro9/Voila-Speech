@@ -15,7 +15,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
@@ -93,9 +93,22 @@ impl Snapshot {
 // ---------------------------------------------------------------------------------------------------------------
 // Model cache
 
+/// Something loaded once and shared. The lock is held while it loads, so whoever needs it meanwhile waits for it
+/// instead of loading it again: a keyboard that opens warms the model up and starts listening at the same moment.
+type Slot<T> = Arc<Mutex<Option<Arc<T>>>>;
+
+fn load_once<T>(slot: &Mutex<Option<Arc<T>>>, load: impl FnOnce() -> Result<T, String>) -> Result<Arc<T>, String> {
+    // a load that panicked left nothing behind: try again
+    let mut slot = slot.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(x) = &*slot {
+        return Ok(x.clone());
+    }
+    Ok(slot.insert(Arc::new(load()?)).clone())
+}
+
 /// Loaded models, most recently used first. Each pack is ~50 MB in memory, so only two stay loaded.
 struct ModelCache {
-    entries: Vec<(String, Arc<Models>)>,
+    entries: Vec<(String, Slot<Models>)>,
     vad: HashMap<String, Arc<Vec<u8>>>,
 }
 
@@ -110,46 +123,49 @@ fn read(path: &str) -> Result<Vec<u8>, String> {
     std::fs::read(path).map_err(|e| format!("{path}: {e}"))
 }
 
-/// The models of `asr`, loaded or from the cache. Loading happens outside the lock so a session waiting on another
-/// pack is not blocked by it.
+/// The models of `asr`, loaded or from the cache. Loading happens outside the cache's lock so a session waiting on
+/// another pack is not blocked by it.
 pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Result<Arc<Models>, String> {
-    {
+    let slot = {
         let mut c = cache().lock().unwrap();
-        if let Some(i) = c.entries.iter().position(|(p, _)| p == asr) {
-            let e = c.entries.remove(i);
-            let m = e.1.clone();
-            c.entries.insert(0, e);
-            return Ok(m);
-        }
-    }
-    let t = Instant::now();
-    let vad_bytes = {
+        let e = match c.entries.iter().position(|(p, _)| p == asr) {
+            Some(i) => c.entries.remove(i),
+            None => (asr.to_owned(), Slot::default()),
+        };
+        let slot = e.1.clone();
+        c.entries.insert(0, e);
+        c.entries.truncate(CACHE_SIZE);
+        slot
+    };
+    let loaded = load_once(&slot, || {
         let cached = cache().lock().unwrap().vad.get(vad).cloned();
-        match cached {
+        let vad_bytes = match cached {
             Some(v) => v,
             None => {
                 let v = Arc::new(read(vad)?);
                 cache().lock().unwrap().vad.insert(vad.to_owned(), v.clone());
                 v
             }
-        }
-    };
+        };
+        load(asr, &vad_bytes, para, threads)
+    });
+    if loaded.is_err() {
+        // a pack that cannot be loaded takes no place in the cache
+        cache().lock().unwrap().entries.retain(|(_, s)| !Arc::ptr_eq(s, &slot));
+    }
+    loaded
+}
+
+fn load(asr: &str, vad: &[u8], para: Option<&str>, threads: usize) -> Result<Models, String> {
+    let t = Instant::now();
     let asr_bytes = read(asr)?;
-    let mut m = Models::load(Files { asr: &asr_bytes, vad: &vad_bytes }).map_err(|e| format!("{asr}: {e}"))?;
+    let mut m = Models::load(Files { asr: &asr_bytes, vad }).map_err(|e| format!("{asr}: {e}"))?;
     drop(asr_bytes);
     if let Some(p) = para.filter(|p| Path::new(p).exists()) {
         m.set_para(Some(&read(p)?)).map_err(|e| format!("{p}: {e}"))?;
     }
     m.set_threads(threads.max(1));
-    let m = Arc::new(m);
     log::info!("loaded {asr} in {:?}", t.elapsed());
-    let mut c = cache().lock().unwrap();
-    if let Some(i) = c.entries.iter().position(|(p, _)| p == asr) {
-        // another thread loaded it meanwhile: keep theirs
-        return Ok(c.entries[i].1.clone());
-    }
-    c.entries.insert(0, (asr.to_owned(), m.clone()));
-    c.entries.truncate(CACHE_SIZE);
     Ok(m)
 }
 
@@ -161,9 +177,10 @@ pub fn trim() {
     *lid_slot().lock().unwrap() = None;
 }
 
-/// The recognizer's own language codes (loads and caches it).
+/// The recognizer's own language codes. Not cached: sessions need it with their own settings.
 pub fn model_langs(asr: &str, vad: &str) -> Result<Vec<String>, String> {
-    Ok(models(asr, vad, None, 1)?.langs().into_iter().map(str::to_owned).collect())
+    let m = load(asr, &read(vad)?, None, 1)?;
+    Ok(m.langs().into_iter().map(str::to_owned).collect())
 }
 
 fn lid_slot() -> &'static Mutex<Option<Arc<Lid>>> {
@@ -173,14 +190,12 @@ fn lid_slot() -> &'static Mutex<Option<Arc<Lid>>> {
 
 /// tinylid, loaded once and kept until [`trim`].
 fn language_id(model: &str) -> Result<Arc<Lid>, String> {
-    let mut slot = lid_slot().lock().unwrap();
-    if let Some(l) = &*slot {
-        return Ok(l.clone());
-    }
-    let t = Instant::now();
-    let l = Arc::new(Lid::load(&read(model)?)?);
-    log::info!("tinylid ready in {:?}", t.elapsed());
-    Ok(slot.insert(l).clone())
+    load_once(lid_slot(), || {
+        let t = Instant::now();
+        let l = Lid::load(&read(model)?)?;
+        log::info!("tinylid ready in {:?}", t.elapsed());
+        Ok(l)
+    })
 }
 
 /// Loads what a session with `cfg` will need first, so it starts warm.
@@ -379,7 +394,7 @@ impl Transcript {
     fn apply(&mut self, events: Vec<Event>) -> bool {
         let mut changed = false;
         for e in events {
-            changed = true;
+            changed |= !matches!(e, Event::Eou { .. });
             match e {
                 Event::Commit(w) => {
                     self.committed.extend(w);
@@ -392,7 +407,7 @@ impl Transcript {
                     self.tail = tail;
                 }
                 Event::Language(l) => self.lang = l,
-                Event::Eou { .. } => changed = false,
+                Event::Eou { .. } => {}
             }
         }
         changed
@@ -744,6 +759,42 @@ mod tests {
             requests,
             answers,
         );
+    }
+
+    #[test]
+    fn the_end_of_a_turn_does_not_hide_changes_before_it() {
+        let mut t = Transcript::default();
+        let eou = || Event::Eou { at: 1.0, p: 0.9 };
+        assert!(t.apply(vec![Event::Language("de".into()), eou()]));
+        assert!(!t.apply(vec![eou()]));
+    }
+
+    #[test]
+    fn loaded_once_for_everyone_waiting() {
+        let slot = Slot::default();
+        let loads = std::sync::atomic::AtomicUsize::new(0);
+        thread::scope(|s| {
+            for _ in 0..4 {
+                s.spawn(|| {
+                    load_once(&slot, || {
+                        loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                        thread::sleep(Duration::from_millis(20));
+                        Ok(1)
+                    })
+                });
+            }
+        });
+        assert_eq!(loads.into_inner(), 1);
+        // a failure is not kept: the next one tries again
+        let slot = Slot::default();
+        assert!(load_once(&slot, || Err::<i32, _>("broken".into())).is_err());
+        assert_eq!(*load_once(&slot, || Ok(2)).unwrap(), 2);
+    }
+
+    #[test]
+    fn a_pack_that_cannot_be_loaded_leaves_the_cache() {
+        assert!(models("/missing.tzf", "/missing.onnx", None, 1).is_err());
+        assert!(cache().lock().unwrap().entries.iter().all(|(p, _)| p != "/missing.tzf"));
     }
 
     #[test]

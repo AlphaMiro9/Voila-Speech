@@ -89,6 +89,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private val closeEmojiOnBack = if (Build.VERSION.SDK_INT >= 33) OnBackInvokedCallback { closeEmoji() } else null
     /** The app language the input view was made for, see [appLocales]. */
     private var viewLocales: LocaleList = LocaleList.getEmptyLocaleList()
+    /** Between onStartInputView and onFinishInputView: only then may the microphone be on. */
+    private var viewStarted = false
     /** When listening began (uptime). */
     private var listeningSince = 0L
     private val donation by lazy { DonationReminder(this) }
@@ -164,6 +166,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        viewStarted = true
         // the app language was changed since the view was made
         if (!restarting && appLocales() != viewLocales) setInputView(onCreateInputView())
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
@@ -171,6 +174,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
+        viewStarted = false
         // keep what is already in the field; drop the rest of the session
         session?.cancel()
         if (recognizer.isActive) {
@@ -179,6 +183,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
         recognizer.reset()
         resumeAfterEdit = false
+        selectAnchor = -1
+        selectBefore = ""
         hideEmoji()
         donation.keyboardHidden()
         // also called from super.onDestroy(): the lifecycle may already be past this point
@@ -235,13 +241,15 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         if (recognizer.isActive) return
         val app = voilaApp
         val config = app.models.engineConfig(app.settings.current())
+        if (!viewStarted) return // closed again before its turn came
         val granted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         needsSetup = config == null || !granted
         if (needsSetup || config == null) return
+        currentInputConnection?.finishComposingText() // words of a session that broke off stay
         prefix = separatorBeforeCursor()
         shown = ""
         if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
-            needsSetup = true
+            needsSetup = recognizer.state.value.error == Recognizer.PERMISSION
             return
         }
         listeningSince = SystemClock.uptimeMillis()

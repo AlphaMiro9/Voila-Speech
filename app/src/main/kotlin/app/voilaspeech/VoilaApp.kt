@@ -3,6 +3,7 @@ package app.voilaspeech
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.content.Context
+import android.util.Log
 import app.voilaspeech.engine.NativeEngine
 import app.voilaspeech.models.ModelRepository
 import app.voilaspeech.models.Updater
@@ -32,7 +33,12 @@ class VoilaApp : Application() {
     fun prewarm() {
         appScope.launch(Dispatchers.IO) {
             val cfg = models.engineConfig(settings.current()) ?: return@launch
-            NativeEngine.nativePreload(cfg)
+            try {
+                NativeEngine.nativePreload(cfg)
+            } catch (e: RuntimeException) {
+                // a model that cannot be loaded: the session that needs it says so
+                Log.w("VoilaApp", "preload failed", e)
+            }
         }
     }
 

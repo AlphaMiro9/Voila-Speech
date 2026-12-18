@@ -23,6 +23,9 @@ data class Transcript(
     /** [text] with the words that have not settled yet, for when there is no time left to wait for them. */
     val latest: String get() = committed + pending.ifEmpty { open }
 
+    /** How many characters at the end of [latest] have not settled yet: they show at once, but faded. */
+    val unsure: Int get() = latest.length - latest.commonPrefixWith(text).length
+
     companion object {
         val Empty = Transcript()
 

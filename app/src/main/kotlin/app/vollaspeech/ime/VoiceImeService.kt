@@ -10,11 +10,15 @@ import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.LocaleList
 import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import android.window.OnBackInvokedCallback
@@ -46,6 +50,7 @@ import app.vollaspeech.ui.theme.VollaTheme
 import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
 import java.text.BreakIterator
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -72,8 +77,14 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var prefix = ""
     /** The dictated text in the field so far (without [prefix]). */
     private var shown = ""
+    /** Characters at the end of [shown] drawn faded: they have not settled yet. */
+    private var shownUnsure = 0
     /** The field has [shown], as far as it tells: some never say what they hold. */
     private var inField = false
+    /** Something was dictated into the field since the input view opened. */
+    private var dictatedHere = false
+    /** The field's text before the words of this session, as [noteLeftOff] last saw it. */
+    private var noteBase: String? = null
     private var needsSetup by mutableStateOf(false)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
@@ -91,6 +102,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var viewLocales: LocaleList = LocaleList.getEmptyLocaleList()
     /** Between onStartInputView and onFinishInputView: only then may the microphone be on. */
     private var viewStarted = false
+    /** The keyboard's view, in a window that reaches higher. */
+    private var inputView: View? = null
     /** When listening began (uptime). */
     private var listeningSince = 0L
 
@@ -162,6 +175,23 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     override fun onEvaluateFullscreenMode(): Boolean = false
 
+    // a window as tall as the screen: see KeyboardWindow
+    override fun setInputView(view: View) {
+        super.setInputView(view)
+        inputView = view
+        KeyboardWindow.fill(this, view)
+    }
+
+    override fun updateFullscreenMode() {
+        super.updateFullscreenMode()
+        KeyboardWindow.fill(this, inputView)
+    }
+
+    override fun onComputeInsets(outInsets: Insets) {
+        super.onComputeInsets(outInsets)
+        KeyboardWindow.insets(inputView, outInsets)
+    }
+
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         viewStarted = true
@@ -185,8 +215,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                 if (wanted && getSelectedText(0).isNullOrEmpty()) setComposingText(prefix + text, 1)
                 finishComposingText()
             }
+            noteLeaving(text)
         }
         inField = false
+        // switching to another keyboard ends the service after the field is gone: then what was noted while dictating
+        if (dictatedHere) noteLeftOff()
+        dictatedHere = false
         recognizer.reset()
         resumeAfterEdit = false
         selectAnchor = -1
@@ -220,7 +254,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         if (takenAway()) return startOver()
-        if (newSelStart == newSelEnd || recognizer.state.value.phase != Recognizer.Phase.Listening) return
+        if (recognizer.state.value.phase != Recognizer.Phase.Listening) return
+        if (newSelStart == newSelEnd) {
+            // the cursor was put elsewhere: the next words would pull it back, so stop there and leave it
+            if (cursorMoved()) pauseForSelection()
+            return
+        }
         // fields that select their whole text when they get the focus (address bars) are meant to be overwritten
         if (SystemClock.uptimeMillis() - listeningSince < SELECT_GRACE_MS) return
         // a late report of a selection that is already gone (swipe on delete)
@@ -229,6 +268,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     override fun onDestroy() {
+        // another keyboard took over while dictating: the field is gone, and the session ends before the input view
+        if (recognizer.isActive) noteLeaving(recognizer.state.value.transcript.latest)
         recognizer.cancel()
         edits.close()
         // super finishes the input view first (see onFinishInputView), only then is the lifecycle over
@@ -252,8 +293,11 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         needsSetup = config == null || !granted
         if (needsSetup || config == null) return
         currentInputConnection?.finishComposingText() // words of a session that broke off stay
+        goOnAtEnd()
+        noteBase = null
         prefix = separatorBeforeCursor()
         shown = ""
+        shownUnsure = 0
         inField = false
         if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
             needsSetup = recognizer.state.value.error == Recognizer.PERMISSION
@@ -269,16 +313,102 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     private fun showComposing(t: Transcript) {
-        val text = t.text
+        // every word at once, the ones that have not settled yet faded
+        val text = t.latest
+        val unsure = t.unsure
         // only what is new: setting the text again would undo a selection and put the cursor back at the end
-        if (text.isEmpty() || text == shown) return
+        if (text.isEmpty() || (text == shown && unsure == shownUnsure)) return
         val ic = currentInputConnection ?: return
         if (takenAway()) return startOver()
         if (shown.isNotEmpty() && !ic.getSelectedText(0).isNullOrEmpty()) return pauseForSelection()
         shown = text
-        ic.setComposingText(prefix + text, 1)
+        shownUnsure = unsure
+        dictatedHere = true
+        ic.setComposingText(draft(prefix + text, unsure), 1)
         inField = !ic.getTextBeforeCursor(1, 0).isNullOrEmpty()
+        if (SystemClock.uptimeMillis() - leftOffAt >= LEFT_OFF_EVERY_MS) noteLeftOff()
     }
+
+    /**
+     * [text] with its last [unsure] characters faded. The mark is a composing span: the field drops it with the
+     * composing text, so it never stays in the text.
+     */
+    private fun draft(text: String, unsure: Int): CharSequence {
+        if (unsure <= 0 || unsure > text.length) return text
+        return SpannableString(text).apply {
+            setSpan(
+                ForegroundColorSpan(DRAFT_COLOR),
+                text.length - unsure,
+                text.length,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE or Spanned.SPAN_COMPOSING,
+            )
+        }
+    }
+
+    /**
+     * The cursor is no longer at the end of the words shown, as far as the field tells: put there with a tap. Late
+     * reports of the cursor's place are no reason, so this asks the field itself.
+     */
+    private fun cursorMoved(): Boolean {
+        if (!inField || shown.isEmpty()) return false
+        val ic = currentInputConnection ?: return false
+        val words = prefix + shown
+        val before = ic.getTextBeforeCursor(words.length, 0) ?: return false
+        return before.toString() != words
+    }
+
+    /**
+     * Back from fixing a word with another keyboard: dictation goes on at the end, where it stopped, not at the fix.
+     * Only if the text changed a little since (a fix, not another field); a cursor moved on purpose without changing
+     * anything stays where it is.
+     */
+    private fun goOnAtEnd() {
+        val last = leftOff ?: return
+        leftOff = null
+        val ic = currentInputConnection ?: return
+        if (last.field != fieldKey()) return
+        val (text, cursor) = fieldText(ic) ?: return
+        if (cursor == text.length || text == last.text || text == last.or) return
+        if (ic.getSelectedText(0)?.isNotEmpty() == true) return
+        val kept = text.commonPrefixWith(last.text).length + text.commonSuffixWith(last.text).length
+        if (kept < last.text.length - FIX_MAX || abs(text.length - last.text.length) > FIX_MAX) return
+        ic.setSelection(text.length, text.length)
+    }
+
+    /**
+     * Notes the field as dictation leaves it, even if it can no longer be read: with the newest words [latest] if they
+     * still got there, else with the words shown last.
+     */
+    private fun noteLeaving(latest: String) {
+        val base = noteBase ?: return
+        if (latest.isNotEmpty()) leftOff = LeftOff(fieldKey(), base + prefix + latest, base + prefix + shown)
+    }
+
+    /** Notes the field as it is now for [goOnAtEnd], if the cursor is at the end of its text; else keeps the last note. */
+    private fun noteLeftOff() {
+        leftOffAt = SystemClock.uptimeMillis()
+        val ic = currentInputConnection ?: return
+        val (text, cursor) = fieldText(ic) ?: return
+        if (text.isEmpty() || cursor != text.length) return
+        leftOff = LeftOff(fieldKey(), text)
+        val words = prefix + shown
+        if (recognizer.isActive && shown.isNotEmpty() && text.endsWith(words)) noteBase = text.dropLast(words.length)
+    }
+
+    /** The field's whole text and where the cursor is in it; null for fields that do not tell, or very long ones. */
+    private fun fieldText(ic: InputConnection): Pair<String, Int>? {
+        val before = ic.getTextBeforeCursor(FIELD_MAX, 0)?.toString() ?: return null
+        val after = ic.getTextAfterCursor(FIELD_MAX, 0)?.toString() ?: return null
+        if (before.length + after.length >= FIELD_MAX) return null
+        return before + after to before.length
+    }
+
+    /** A field's text when this keyboard closed, the cursor at its end; [or]: what it may hold instead. */
+    private class LeftOff(val field: String, val text: String, val or: String = text)
+
+    /** Which field this is: the same one again after a switch to another keyboard and back. */
+    private fun fieldKey(): String =
+        currentInputEditorInfo?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }.orEmpty()
 
     /** The app emptied the field while dictating: the message was sent. Its text must not come back. */
     private fun takenAway(): Boolean {
@@ -305,7 +435,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         inField = false
         val ic = currentInputConnection ?: return
         if (t.text.isNotEmpty() && !sent) {
-            ic.commitText(prefix + t.text, 1)
+            dictatedHere = true
+            ic.commitText(prefix + t.text + separatorAfterCursor(), 1)
+            noteLeftOff()
             vollaApp.settings.rememberLanguage(t.lang)
         } else {
             ic.finishComposingText()
@@ -456,6 +588,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     @Suppress("DEPRECATION")
     private val InputMethodSubtype.tag: String get() = languageTag.ifEmpty { locale.replace('_', '-') }
 
+    /** A space after dictated words that would otherwise run into the word after the cursor. */
+    private fun separatorAfterCursor(): String {
+        val after = currentInputConnection?.getTextAfterCursor(1, 0)
+        return if (after.isNullOrEmpty() || !after[0].isLetterOrDigit()) "" else " "
+    }
+
     private fun separatorBeforeCursor(): String {
         val before = currentInputConnection?.getTextBeforeCursor(1, 0)
         return if (before.isNullOrEmpty() || before.last().isWhitespace()) "" else " "
@@ -472,6 +610,20 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     companion object {
         private const val SELECT_LOOKBACK = 2_000
         private const val SELECT_GRACE_MS = 500L
+        private const val FIELD_MAX = 10_000
+        /** Half-transparent grey: faded on light and dark fields alike. */
+        private const val DRAFT_COLOR = 0x99808080.toInt()
+
+        /**
+         * The field as dictation left it, with the cursor at its end; see [goOnAtEnd]. Kept here: switching to another
+         * keyboard ends this service, the process lives on.
+         */
+        private var leftOff: LeftOff? = null
+        private var leftOffAt = 0L
+        /** How often [leftOff] is noted while words come in: it reads the whole field. */
+        private const val LEFT_OFF_EVERY_MS = 1_000L
+        /** The most characters a fix with another keyboard changes. */
+        private const val FIX_MAX = 200
 
         /**
          * Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). Every

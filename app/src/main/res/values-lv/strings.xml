@@ -83,6 +83,10 @@
     <string name="pause">Pauzēt</string>
     <string name="fullscreen">Pilnekrāns</string>
 
+    <string name="captions">Tiešraides subtitri</string>
+    <string name="captions_body">Mazā logā rāda, kas tiek teikts video un citās lietotnēs.</string>
+    <string name="captions_waiting">Gaida runu…</string>
+
     <string name="onb_step">%1$d. darbība no %2$d</string>
     <string name="onb_mic_title">Atļaujiet mikrofonu</string>
     <string name="onb_mic_body">Voilà Speech klausās tikai diktēšanas laikā. Viss paliek jūsu ierīcē.</string>

@@ -2,6 +2,7 @@ package app.voilaspeech.transcribe
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -10,14 +11,23 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
 import app.voilaspeech.R
+import app.voilaspeech.captions.CaptionsActivity
+import app.voilaspeech.captions.CaptionsService
+import app.voilaspeech.tile.QuickTile
+import app.voilaspeech.ui.main.DismissedHints
+import app.voilaspeech.ui.main.Extra
 import app.voilaspeech.ui.main.MainActivity
 import app.voilaspeech.ui.theme.VoilaTheme
 
 /** Recordings and videos to text: opened from the home page, or with a file shared by another app. */
 class TranscribeActivity : ComponentActivity() {
     private val vm: TranscribeViewModel by viewModels()
+    private var offerTile by mutableStateOf(false)
 
     private val pickAudio = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(vm::open) }
     private val pickVideo = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(vm::open) }
@@ -54,8 +64,26 @@ class TranscribeActivity : ComponentActivity() {
                         startActivity(Intent(this, MainActivity::class.java))
                         finish()
                     },
+                    onCaptions = { on ->
+                        if (on) startActivity(Intent(this, CaptionsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        else stopService(Intent(this, CaptionsService::class.java))
+                    },
+                    offerTile = offerTile,
+                    onAddTile = {
+                        if (Build.VERSION.SDK_INT >= 33) QuickTile.Captions.requestAdd(this) { offerTile = false }
+                    },
+                    onDismissTile = {
+                        DismissedHints.add(this, Extra.Captions.name)
+                        offerTile = false
+                    },
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        offerTile = Build.VERSION.SDK_INT >= 33 && !QuickTile.Captions.isAdded(this) &&
+            Extra.Captions.name !in DismissedHints.all(this)
     }
 }

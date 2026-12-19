@@ -1,18 +1,24 @@
 package app.voilaspeech.transcribe
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -22,6 +28,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -39,11 +46,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.voilaspeech.R
+import app.voilaspeech.captions.CaptionsService
 import app.voilaspeech.ui.voice.CopyButton
 import app.voilaspeech.ui.voice.LanguageChoice
 import app.voilaspeech.ui.voice.LanguagePicker
@@ -59,6 +70,12 @@ fun TranscribeScreen(
     onShare: (String) -> Unit,
     onSaveSubtitles: (name: String) -> Unit,
     onOpenApp: () -> Unit,
+    /** Switches the live subtitles over other apps, as their Quick Settings tile does. */
+    onCaptions: (Boolean) -> Unit,
+    /** Whether to point to that tile. */
+    offerTile: Boolean,
+    onAddTile: () -> Unit,
+    onDismissTile: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val installed by vm.installed.collectAsStateWithLifecycle()
@@ -87,7 +104,11 @@ fun TranscribeScreen(
     ) { padding ->
         Column(if (full) Modifier.fillMaxSize() else Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (s == null) {
-                ChooseFile(onPickAudio, onPickVideo)
+                Start(onPickAudio, onPickVideo, onCaptions) {
+                    AnimatedVisibility(offerTile) {
+                        TileHint(onAddTile, onDismissTile)
+                    }
+                }
                 return@Column
             }
             if (s.phase == TranscribeState.Phase.NoLanguage) {
@@ -130,16 +151,76 @@ fun TranscribeScreen(
     }
 }
 
+/** The page before a file is chosen: the picture takes what is left above, so the buttons lie near the thumb. */
 @Composable
-private fun ChooseFile(onPickAudio: () -> Unit, onPickVideo: () -> Unit) {
-    Text(
-        stringResource(R.string.transcribe_body),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-    )
-    FileKind(R.drawable.ic_audio, stringResource(R.string.transcribe_audio), onPickAudio)
-    FileKind(R.drawable.ic_video, stringResource(R.string.transcribe_video), onPickVideo)
+private fun Start(onPickAudio: () -> Unit, onPickVideo: () -> Unit, onCaptions: (Boolean) -> Unit, hint: @Composable () -> Unit) {
+    val captions by CaptionsService.state.collectAsStateWithLifecycle()
+    // their small window opens at the bottom: the switch moves up, or it would lie underneath
+    val bottom by animateDpAsState(if (captions != null) 168.dp else 72.dp, label = "bottom")
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = 8.dp, bottom = bottom),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                stringResource(R.string.transcribe_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SoundToText(Modifier.fillMaxWidth().weight(1f))
+            FileKind(R.drawable.ic_audio, stringResource(R.string.transcribe_audio), onPickAudio)
+            FileKind(R.drawable.ic_video, stringResource(R.string.transcribe_video), onPickVideo)
+            CaptionsSwitch(captions != null, onCaptions)
+            hint()
+        }
+    }
+}
+
+@Composable
+private fun CaptionsSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
+    Surface(
+        checked = on,
+        onCheckedChange = onChange,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Switch },
+    ) {
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_captions), null)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.captions), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.captions_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            Switch(checked = on, onCheckedChange = null)
+        }
+    }
+}
+
+/** Looks like the hints on the home page, in line with the buttons above; the switch there says what it is about. */
+@Composable
+private fun TileHint(onAdd: () -> Unit, onDismiss: () -> Unit) {
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            // as high as the close button, so that icon, title and button share one line
+            Box(Modifier.height(48.dp), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.ic_captions), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(Modifier.weight(1f)) {
+                Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
+                    Text(stringResource(R.string.setup_tile), style = MaterialTheme.typography.titleMedium)
+                }
+                FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add)) }
+            }
+            IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
+        }
+    }
 }
 
 @Composable
@@ -151,7 +232,7 @@ private fun FileKind(icon: Int, title: String, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            Modifier.padding(horizontal = 20.dp, vertical = 22.dp),
+            Modifier.padding(horizontal = 20.dp, vertical = 26.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

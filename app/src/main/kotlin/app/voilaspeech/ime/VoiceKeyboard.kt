@@ -75,6 +75,7 @@ import app.voilaspeech.R
 import app.voilaspeech.engine.Recognizer
 import app.voilaspeech.ui.voice.LanguageChoice
 import app.voilaspeech.ui.voice.VoicePanel
+import app.voilaspeech.ui.voice.WordOffer
 
 /** What the keys do; the service runs each on the text field, in order. */
 class KeyboardActions(
@@ -123,6 +124,7 @@ fun VoiceKeyboard(
     emojiOpen: Boolean,
     emojiKey: Boolean,
     languageChoice: LanguageChoice?,
+    wordOffer: WordOffer?,
     actions: KeyboardActions,
 ) {
     val state by recognizer.state.collectAsStateWithLifecycle()
@@ -182,6 +184,7 @@ fun VoiceKeyboard(
                         onOrbClick = actions.orb,
                         showTranscript = false,
                         languageChoice = languageChoice,
+                        wordOffer = wordOffer,
                         modifier = Modifier.padding(bottom = bottom),
                         leading = {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {

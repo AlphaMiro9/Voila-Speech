@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Annet språk</string>
     <string name="onb_kb_title">Gjør Volla Speech til tastaturet ditt</string>
     <string name="onb_kb_body">Slå først på «Volla Speech taleinntasting» i listen, og kom så tilbake.</string>
-    <string name="onb_kb_button">Åpne tastaturinnstillingene</string>
+    <string name="onb_kb_enable">Slå på tastatur</string>
     <string name="onb_kb_choose_body">Velg nå «Volla Speech taleinntasting» som tastatur.</string>
     <string name="onb_kb_choose">Velg tastatur</string>
     <string name="more_title">Få mer ut av Volla Speech</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Innstillinger</string>
     <string name="settings_setup">Oppsett</string>
+    <string name="settings_tiles">Ruter i hurtiginnstillingene</string>
     <string name="settings_keyboard">Tastatur</string>
     <string name="emoji_key">Emoji-tast</string>
     <string name="emoji_key_body">Som standard åpnes emojivelgeren når du holder inne Enter. Slå på dette for også å vise en egen tast over tastaturtasten.</string>

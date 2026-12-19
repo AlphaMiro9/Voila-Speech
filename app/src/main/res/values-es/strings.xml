@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Otro idioma</string>
     <string name="onb_kb_title">Haz de Volla Speech tu teclado</string>
     <string name="onb_kb_body">Primero activa «Entrada de voz de Volla Speech» en la lista y luego vuelve.</string>
-    <string name="onb_kb_button">Abrir ajustes del teclado</string>
+    <string name="onb_kb_enable">Activar teclado</string>
     <string name="onb_kb_choose_body">Ahora elige «Entrada de voz de Volla Speech» como teclado.</string>
     <string name="onb_kb_choose">Elegir teclado</string>
     <string name="more_title">Saca más partido a Volla Speech</string>
     <string name="dismiss">Ocultar</string>
     <string name="settings">Ajustes</string>
     <string name="settings_setup">Configuración</string>
+    <string name="settings_tiles">Iconos de ajustes rápidos</string>
     <string name="settings_keyboard">Teclado</string>
     <string name="emoji_key">Tecla de emojis</string>
     <string name="emoji_key_body">De forma predeterminada, al mantener pulsado Intro se abre el selector de emojis. Actívalo para mostrar también una tecla adicional encima de la tecla del teclado.</string>

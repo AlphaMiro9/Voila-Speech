@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Інша мова</string>
     <string name="onb_kb_title">Зробіть Volla Speech клавіатурою</string>
     <string name="onb_kb_body">Спершу увімкніть «Голосове введення Volla Speech» у списку й поверніться.</string>
-    <string name="onb_kb_button">Відкрити налаштування клавіатури</string>
+    <string name="onb_kb_enable">Увімкнути клавіатуру</string>
     <string name="onb_kb_choose_body">Тепер виберіть «Голосове введення Volla Speech» як клавіатуру.</string>
     <string name="onb_kb_choose">Вибрати клавіатуру</string>
     <string name="more_title">Більше можливостей Volla Speech</string>
     <string name="dismiss">Сховати</string>
     <string name="settings">Налаштування</string>
     <string name="settings_setup">Налаштування</string>
+    <string name="settings_tiles">Плитки швидких налаштувань</string>
     <string name="settings_keyboard">Клавіатура</string>
     <string name="emoji_key">Клавіша емодзі</string>
     <string name="emoji_key_body">За замовчуванням вибір емодзі відкривається довгим натисканням на Enter. Увімкніть, щоб також показувати окрему клавішу над клавішею клавіатури.</string>

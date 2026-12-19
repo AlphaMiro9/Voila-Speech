@@ -98,7 +98,7 @@
     <string name="onb_lang_other">ਹੋਰ ਭਾਸ਼ਾ</string>
     <string name="onb_kb_title">Volla Speech ਨੂੰ ਆਪਣਾ ਕੀ-ਬੋਰਡ ਬਣਾਓ</string>
     <string name="onb_kb_body">ਪਹਿਲਾਂ ਸੂਚੀ ਵਿੱਚ “Volla Speech ਵੌਇਸ ਇਨਪੁੱਟ” ਚਾਲੂ ਕਰੋ, ਫਿਰ ਵਾਪਸ ਆਓ।</string>
-    <string name="onb_kb_button">ਕੀ-ਬੋਰਡ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="onb_kb_enable">ਕੀ-ਬੋਰਡ ਚਾਲੂ ਕਰੋ</string>
     <string name="onb_kb_choose_body">ਹੁਣ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਕੀ-ਬੋਰਡ ਵਜੋਂ “Volla Speech ਵੌਇਸ ਇਨਪੁੱਟ” ਚੁਣੋ।</string>
     <string name="onb_kb_choose">ਕੀ-ਬੋਰਡ ਚੁਣੋ</string>
     <string name="more_title">Volla Speech ਤੋਂ ਹੋਰ ਲਾਭ ਲਓ</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_setup">ਸੈੱਟਅੱਪ</string>
+    <string name="settings_tiles">ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ ਦੀਆਂ ਟਾਇਲਾਂ</string>
     <string name="settings_keyboard">ਕੀ-ਬੋਰਡ</string>
     <string name="emoji_key">ਇਮੋਜੀ ਕੁੰਜੀ</string>
     <string name="emoji_key_body">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ \'ਤੇ, Enter ਦਬਾਈ ਰੱਖਣ ਨਾਲ ਇਮੋਜੀ ਚੋਣਕਾਰ ਖੁੱਲ੍ਹਦਾ ਹੈ। ਕੀ-ਬੋਰਡ ਕੁੰਜੀ ਦੇ ਉੱਪਰ ਵੱਖਰੀ ਕੁੰਜੀ ਵੀ ਦਿਖਾਉਣ ਲਈ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।</string>

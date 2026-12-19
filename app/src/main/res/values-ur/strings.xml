@@ -91,13 +91,14 @@
     <string name="onb_lang_other">دوسری زبان</string>
     <string name="onb_kb_title">Volla Speech کو اپنا کی بورڈ بنائیں</string>
     <string name="onb_kb_body">پہلے فہرست میں “Volla Speech صوتی ان پٹ” آن کریں، پھر واپس آئیں۔</string>
-    <string name="onb_kb_button">کی بورڈ کی ترتیبات کھولیں</string>
+    <string name="onb_kb_enable">کی بورڈ آن کریں</string>
     <string name="onb_kb_choose_body">اب “Volla Speech صوتی ان پٹ” کو کی بورڈ کے طور پر منتخب کریں۔</string>
     <string name="onb_kb_choose">کی بورڈ منتخب کریں</string>
     <string name="more_title">Volla Speech سے مزید فائدہ اٹھائیں</string>
     <string name="dismiss">چھپائیں</string>
     <string name="settings">ترتیبات</string>
     <string name="settings_setup">سیٹ اپ</string>
+    <string name="settings_tiles">فوری ترتیبات کے ٹائلز</string>
     <string name="settings_keyboard">کی بورڈ</string>
     <string name="emoji_key">ایموجی کلید</string>
     <string name="emoji_key_body">بطور ڈیفالٹ Enter کو دبائے رکھنے سے ایموجی کا انتخاب کھلتا ہے۔ کی بورڈ کی کلید کے اوپر ایک اضافی کلید بھی دکھانے کے لیے اسے آن کریں۔</string>

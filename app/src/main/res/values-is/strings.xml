@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Annað tungumál</string>
     <string name="onb_kb_title">Gerðu Volla Speech að lyklaborðinu þínu</string>
     <string name="onb_kb_body">Kveiktu fyrst á „Volla Speech raddinnsláttur“ á listanum og komdu svo til baka.</string>
-    <string name="onb_kb_button">Opna lyklaborðsstillingar</string>
+    <string name="onb_kb_enable">Kveikja á lyklaborði</string>
     <string name="onb_kb_choose_body">Veldu nú „Volla Speech raddinnsláttur“ sem lyklaborð.</string>
     <string name="onb_kb_choose">Velja lyklaborð</string>
     <string name="more_title">Fáðu meira út úr Volla Speech</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Stillingar</string>
     <string name="settings_setup">Uppsetning</string>
+    <string name="settings_tiles">Flýtistillingareitir</string>
     <string name="settings_keyboard">Lyklaborð</string>
     <string name="emoji_key">Emoji-lykill</string>
     <string name="emoji_key_body">Sjálfgefið opnast emoji-valið þegar Enter er haldið inni. Kveiktu á þessu til að sýna einnig sérstakan lykil fyrir ofan lyklaborðslykilinn.</string>

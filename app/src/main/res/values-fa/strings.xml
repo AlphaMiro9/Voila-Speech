@@ -91,13 +91,14 @@
     <string name="onb_lang_other">زبان دیگر</string>
     <string name="onb_kb_title">Volla Speech را صفحه‌کلید خود کنید</string>
     <string name="onb_kb_body">ابتدا «ورودی صوتی Volla Speech» را در فهرست روشن کنید و سپس برگردید.</string>
-    <string name="onb_kb_button">باز کردن تنظیمات صفحه‌کلید</string>
+    <string name="onb_kb_enable">روشن کردن صفحه‌کلید</string>
     <string name="onb_kb_choose_body">اکنون «ورودی صوتی Volla Speech» را به‌عنوان صفحه‌کلید انتخاب کنید.</string>
     <string name="onb_kb_choose">انتخاب صفحه‌کلید</string>
     <string name="more_title">بهرهٔ بیشتر از Volla Speech</string>
     <string name="dismiss">پنهان کردن</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_setup">راه‌اندازی</string>
+    <string name="settings_tiles">کاشی‌های تنظیمات سریع</string>
     <string name="settings_keyboard">صفحه‌کلید</string>
     <string name="emoji_key">کلید ایموجی</string>
     <string name="emoji_key_body">به‌طور پیش‌فرض، نگه‌داشتن Enter انتخابگر ایموجی را باز می‌کند. این گزینه را روشن کنید تا کلید جداگانه‌ای هم بالای کلید صفحه‌کلید نمایش داده شود.</string>

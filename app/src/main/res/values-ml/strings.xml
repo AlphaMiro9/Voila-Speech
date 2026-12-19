@@ -98,7 +98,7 @@
     <string name="onb_lang_other">മറ്റൊരു ഭാഷ</string>
     <string name="onb_kb_title">Volla Speech നിങ്ങളുടെ കീബോർഡാക്കുക</string>
     <string name="onb_kb_body">ആദ്യം ലിസ്റ്റിൽ “Volla Speech വോയ്‌സ് ഇൻപുട്ട്” ഓണാക്കി, ശേഷം മടങ്ങിവരിക.</string>
-    <string name="onb_kb_button">കീബോർഡ് ക്രമീകരണം തുറക്കുക</string>
+    <string name="onb_kb_enable">കീബോർഡ് ഓണാക്കുക</string>
     <string name="onb_kb_choose_body">ഇനി “Volla Speech വോയ്‌സ് ഇൻപുട്ട്” ഉപയോഗിക്കേണ്ട കീബോർഡായി തിരഞ്ഞെടുക്കുക.</string>
     <string name="onb_kb_choose">കീബോർഡ് തിരഞ്ഞെടുക്കുക</string>
     <string name="more_title">Volla Speech-ൽ നിന്ന് കൂടുതൽ നേടുക</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">ക്രമീകരണം</string>
     <string name="settings_setup">സജ്ജീകരണം</string>
+    <string name="settings_tiles">ദ്രുത ക്രമീകരണ ടൈലുകൾ</string>
     <string name="settings_keyboard">കീബോർഡ്</string>
     <string name="emoji_key">ഇമോജി കീ</string>
     <string name="emoji_key_body">സ്ഥിരമായി, Enter അമർത്തിപ്പിടിച്ചാൽ ഇമോജി പിക്കർ തുറക്കും. കീബോർഡ് കീയുടെ മുകളിൽ പ്രത്യേക കീ കൂടി കാണിക്കാൻ ഇത് ഓണാക്കുക.</string>

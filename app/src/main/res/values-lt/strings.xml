@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Kita kalba</string>
     <string name="onb_kb_title">Naudokite „Volla Speech“ kaip klaviatūrą</string>
     <string name="onb_kb_body">Pirmiausia sąraše įjunkite „Volla Speech įvestis balsu“, tada grįžkite.</string>
-    <string name="onb_kb_button">Atidaryti klaviatūros nustatymus</string>
+    <string name="onb_kb_enable">Įjungti klaviatūrą</string>
     <string name="onb_kb_choose_body">Dabar pasirinkite „Volla Speech įvestis balsu“ kaip klaviatūrą.</string>
     <string name="onb_kb_choose">Pasirinkti klaviatūrą</string>
     <string name="more_title">Išnaudokite „Volla Speech“ geriau</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Nustatymai</string>
     <string name="settings_setup">Sąranka</string>
+    <string name="settings_tiles">Sparčiųjų nustatymų išklotinės</string>
     <string name="settings_keyboard">Klaviatūra</string>
     <string name="emoji_key">Jaustukų klavišas</string>
     <string name="emoji_key_body">Pagal numatytuosius nustatymus jaustukų parinkiklis atidaromas palaikius Enter. Įjunkite, kad virš klaviatūros mygtuko būtų rodomas ir atskiras klavišas.</string>

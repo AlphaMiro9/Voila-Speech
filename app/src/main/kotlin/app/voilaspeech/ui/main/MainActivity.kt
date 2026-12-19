@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntOffset
 import app.voilaspeech.tile.DictationTileService
+import app.voilaspeech.transcribe.TranscribeActivity
 import app.voilaspeech.ui.theme.VoilaTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -103,6 +104,7 @@ class MainActivity : ComponentActivity() {
                             vm = vm,
                             onOpenLanguages = { page = Page.Languages },
                             onOpenDictionary = { page = Page.Dictionary },
+                            onOpenTranscribe = { startActivity(Intent(this@MainActivity, TranscribeActivity::class.java)) },
                             onOpenKeyboardSettings = { open(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                             onOpenVoiceSettings = ::openVoiceSettings,
                             onAddTile = if (Build.VERSION.SDK_INT >= 33) {

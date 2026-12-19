@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Ngôn ngữ khác</string>
     <string name="onb_kb_title">Đặt Voilà Speech làm bàn phím</string>
     <string name="onb_kb_body">Trước tiên hãy bật “Nhập bằng giọng nói Voilà Speech” trong danh sách, rồi quay lại.</string>
-    <string name="onb_kb_button">Mở cài đặt bàn phím</string>
+    <string name="onb_kb_enable">Bật bàn phím</string>
     <string name="onb_kb_choose_body">Bây giờ hãy chọn “Nhập bằng giọng nói Voilà Speech” làm bàn phím.</string>
     <string name="onb_kb_choose">Chọn bàn phím</string>
     <string name="more_title">Tận dụng thêm Voilà Speech</string>
     <string name="dismiss">Ẩn</string>
     <string name="settings">Cài đặt</string>
     <string name="settings_setup">Thiết lập</string>
+    <string name="settings_tiles">Các ô cài đặt nhanh</string>
     <string name="settings_keyboard">Bàn phím</string>
     <string name="emoji_key">Phím biểu tượng cảm xúc</string>
     <string name="emoji_key_body">Theo mặc định, nhấn giữ Enter sẽ mở bảng chọn biểu tượng cảm xúc. Bật tùy chọn này để hiện thêm một phím riêng phía trên phím bàn phím.</string>

@@ -99,7 +99,7 @@
     <string name="onb_lang_other">Other language</string>
     <string name="onb_kb_title">Make Voilà Speech your keyboard</string>
     <string name="onb_kb_body">First turn on “Voilà Speech voice input” in the list, then come back.</string>
-    <string name="onb_kb_button">Open keyboard settings</string>
+    <string name="onb_kb_enable">Turn on keyboard</string>
     <string name="onb_kb_choose_body">Now choose “Voilà Speech voice input” as the keyboard in use.</string>
     <string name="onb_kb_choose">Choose keyboard</string>
     <string name="more_title">Get more out of Voilà Speech</string>
@@ -107,6 +107,7 @@
 
     <string name="settings">Settings</string>
     <string name="settings_setup">Setup</string>
+    <string name="settings_tiles">Quick Settings tiles</string>
     <string name="settings_keyboard">Keyboard</string>
     <string name="emoji_key">Emoji key</string>
     <string name="emoji_key_body">By default, holding Enter opens the emoji picker. Turn this on to also show an extra key above the keyboard key.</string>

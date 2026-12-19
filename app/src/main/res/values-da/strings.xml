@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Andet sprog</string>
     <string name="onb_kb_title">Gør Voilà Speech til dit tastatur</string>
     <string name="onb_kb_body">Slå først “Voilà Speech taleinput” til på listen, og kom så tilbage.</string>
-    <string name="onb_kb_button">Åbn tastaturindstillinger</string>
+    <string name="onb_kb_enable">Slå tastatur til</string>
     <string name="onb_kb_choose_body">Vælg nu “Voilà Speech taleinput” som tastatur.</string>
     <string name="onb_kb_choose">Vælg tastatur</string>
     <string name="more_title">Få mere ud af Voilà Speech</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Indstillinger</string>
     <string name="settings_setup">Opsætning</string>
+    <string name="settings_tiles">Felter i Kvikmenu</string>
     <string name="settings_keyboard">Tastatur</string>
     <string name="emoji_key">Emojitast</string>
     <string name="emoji_key_body">Som standard åbnes emojivælgeren, når du holder Enter nede. Slå dette til for også at vise en ekstra tast over tastaturtasten.</string>

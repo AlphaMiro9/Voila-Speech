@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Drug jezik</string>
     <string name="onb_kb_title">Nastavite Voilà Speech kot tipkovnico</string>
     <string name="onb_kb_body">Najprej na seznamu vklopite »Glasovni vnos Voilà Speech«, nato se vrnite.</string>
-    <string name="onb_kb_button">Odpri nastavitve tipkovnice</string>
+    <string name="onb_kb_enable">Vklopi tipkovnico</string>
     <string name="onb_kb_choose_body">Zdaj izberite »Glasovni vnos Voilà Speech« kot tipkovnico.</string>
     <string name="onb_kb_choose">Izberi tipkovnico</string>
     <string name="more_title">Več iz Voilà Speech</string>
     <string name="dismiss">Skrij</string>
     <string name="settings">Nastavitve</string>
     <string name="settings_setup">Nastavitev</string>
+    <string name="settings_tiles">Ploščice hitrih nastavitev</string>
     <string name="settings_keyboard">Tipkovnica</string>
     <string name="emoji_key">Tipka za emodžije</string>
     <string name="emoji_key_body">Privzeto se izbirnik emodžijev odpre z dolgim pritiskom na Enter. Vklopite to, če želite nad tipko za tipkovnico prikazati še dodatno tipko.</string>

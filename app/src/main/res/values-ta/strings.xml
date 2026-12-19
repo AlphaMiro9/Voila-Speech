@@ -98,7 +98,7 @@
     <string name="onb_lang_other">வேறு மொழி</string>
     <string name="onb_kb_title">Voilà Speech ஐ உங்கள் கீபோர்டாக்குங்கள்</string>
     <string name="onb_kb_body">முதலில் பட்டியலில் “Voilà Speech குரல் உள்ளீடு” ஐ இயக்கி, பிறகு திரும்பி வாருங்கள்.</string>
-    <string name="onb_kb_button">கீபோர்டு அமைப்புகளைத் திற</string>
+    <string name="onb_kb_enable">கீபோர்டை இயக்கு</string>
     <string name="onb_kb_choose_body">இப்போது “Voilà Speech குரல் உள்ளீடு” ஐ கீபோர்டாகத் தேர்வுசெய்யவும்.</string>
     <string name="onb_kb_choose">கீபோர்டைத் தேர்வுசெய்</string>
     <string name="more_title">Voilà Speech இலிருந்து மேலும் பெறுங்கள்</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">அமைப்புகள்</string>
     <string name="settings_setup">அமைவு</string>
+    <string name="settings_tiles">விரைவு அமைப்புகள் கட்டங்கள்</string>
     <string name="settings_keyboard">கீபோர்டு</string>
     <string name="emoji_key">ஈமோஜி விசை</string>
     <string name="emoji_key_body">இயல்பாக, Enter ஐ அழுத்திப் பிடித்தால் ஈமோஜி தேர்வி திறக்கும். கீபோர்டு விசைக்கு மேலே தனி விசையையும் காட்ட இதை இயக்கவும்.</string>

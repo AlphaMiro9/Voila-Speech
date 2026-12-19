@@ -91,13 +91,14 @@
     <string name="onb_lang_other">ភាសាផ្សេង</string>
     <string name="onb_kb_title">ធ្វើឱ្យ Voilà Speech ជាក្ដារចុចរបស់អ្នក</string>
     <string name="onb_kb_body">ដំបូងបើក “ការបញ្ចូលសំឡេង Voilà Speech” ក្នុងបញ្ជី រួចត្រឡប់មកវិញ។</string>
-    <string name="onb_kb_button">បើកការកំណត់ក្ដារចុច</string>
+    <string name="onb_kb_enable">បើកក្ដារចុច</string>
     <string name="onb_kb_choose_body">ឥឡូវជ្រើសរើស “ការបញ្ចូលសំឡេង Voilà Speech” ជាក្ដារចុច។</string>
     <string name="onb_kb_choose">ជ្រើសរើសក្ដារចុច</string>
     <string name="more_title">ទទួលបានច្រើនទៀតពី Voilà Speech</string>
     <string name="dismiss">លាក់</string>
     <string name="settings">ការកំណត់</string>
     <string name="settings_setup">ការរៀបចំ</string>
+    <string name="settings_tiles">ប្រអប់ការកំណត់រហ័ស</string>
     <string name="settings_keyboard">ក្ដារចុច</string>
     <string name="emoji_key">គ្រាប់ចុចអ៊ីម៉ូជី</string>
     <string name="emoji_key_body">តាមលំនាំដើម ការចុច Enter ឱ្យជាប់នឹងបើកកម្មវិធីជ្រើសរើសអ៊ីម៉ូជី។ បើកមុខងារនេះ ដើម្បីបង្ហាញគ្រាប់ចុចបន្ថែមនៅខាងលើគ្រាប់ចុចក្ដារចុច។</string>

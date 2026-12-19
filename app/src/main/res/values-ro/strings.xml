@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Altă limbă</string>
     <string name="onb_kb_title">Setează Voilà Speech ca tastatură</string>
     <string name="onb_kb_body">Mai întâi activează „Introducere vocală Voilà Speech” în listă, apoi revino.</string>
-    <string name="onb_kb_button">Deschide setările tastaturii</string>
+    <string name="onb_kb_enable">Activează tastatura</string>
     <string name="onb_kb_choose_body">Acum alege „Introducere vocală Voilà Speech” ca tastatură.</string>
     <string name="onb_kb_choose">Alege tastatura</string>
     <string name="more_title">Obține mai mult de la Voilà Speech</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Setări</string>
     <string name="settings_setup">Configurare</string>
+    <string name="settings_tiles">Casete în Setări rapide</string>
     <string name="settings_keyboard">Tastatură</string>
     <string name="emoji_key">Tastă emoji</string>
     <string name="emoji_key_body">În mod implicit, ținând apăsat Enter se deschide selectorul de emoji. Activează opțiunea pentru a afișa și o tastă separată deasupra tastei pentru tastatură.</string>

@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Boshqa til</string>
     <string name="onb_kb_title">Voilà Speech-ni klaviaturangiz qiling</string>
     <string name="onb_kb_body">Avval ro‘yxatda “Voilà Speech ovozli kiritish”ni yoqing, keyin qayting.</string>
-    <string name="onb_kb_button">Klaviatura sozlamalarini ochish</string>
+    <string name="onb_kb_enable">Klaviaturani yoqish</string>
     <string name="onb_kb_choose_body">Endi “Voilà Speech ovozli kiritish”ni klaviatura sifatida tanlang.</string>
     <string name="onb_kb_choose">Klaviaturani tanlash</string>
     <string name="more_title">Voilà Speech-dan ko‘proq foydalaning</string>
     <string name="dismiss">Yashirish</string>
     <string name="settings">Sozlamalar</string>
     <string name="settings_setup">Sozlash</string>
+    <string name="settings_tiles">Tezkor sozlamalar tugmalari</string>
     <string name="settings_keyboard">Klaviatura</string>
     <string name="emoji_key">Emoji tugmasi</string>
     <string name="emoji_key_body">Odatda Enter tugmasini bosib turish emoji tanlash oynasini ochadi. Klaviatura tugmasi ustida alohida tugmani ham ko‘rsatish uchun buni yoqing.</string>

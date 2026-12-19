@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Այլ լեզու</string>
     <string name="onb_kb_title">Դարձրեք Voilà Speech-ը ձեր ստեղնաշարը</string>
     <string name="onb_kb_body">Նախ ցանկում միացրեք «Voilà Speech ձայնային ներածում»-ը, ապա վերադարձեք։</string>
-    <string name="onb_kb_button">Բացել ստեղնաշարի կարգավորումները</string>
+    <string name="onb_kb_enable">Միացնել ստեղնաշարը</string>
     <string name="onb_kb_choose_body">Այժմ ընտրեք «Voilà Speech ձայնային ներածում»-ը որպես ստեղնաշար։</string>
     <string name="onb_kb_choose">Ընտրել ստեղնաշար</string>
     <string name="more_title">Ավելին Voilà Speech-ից</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Կարգավորումներ</string>
     <string name="settings_setup">Նախնական կարգավորում</string>
+    <string name="settings_tiles">Արագ կարգավորումների սալիկներ</string>
     <string name="settings_keyboard">Ստեղնաշար</string>
     <string name="emoji_key">Էմոջիների ստեղն</string>
     <string name="emoji_key_body">Լռելյայն Enter-ը երկար սեղմելիս բացվում է էմոջիների ընտրությունը։ Միացրեք, որպեսզի ստեղնաշարի կոճակի վերևում ցուցադրվի նաև առանձին ստեղն։</string>

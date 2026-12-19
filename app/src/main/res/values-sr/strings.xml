@@ -91,13 +91,14 @@
     <string name="onb_lang_other">Други језик</string>
     <string name="onb_kb_title">Нека Voilà Speech буде ваша тастатура</string>
     <string name="onb_kb_body">Прво укључите „Гласовни унос Voilà Speech“ на листи, па се вратите.</string>
-    <string name="onb_kb_button">Отвори подешавања тастатуре</string>
+    <string name="onb_kb_enable">Укључи тастатуру</string>
     <string name="onb_kb_choose_body">Сада изаберите „Гласовни унос Voilà Speech“ као тастатуру.</string>
     <string name="onb_kb_choose">Изабери тастатуру</string>
     <string name="more_title">Искористите Voilà Speech више</string>
     <string name="dismiss">Сакриј</string>
     <string name="settings">Подешавања</string>
     <string name="settings_setup">Подешавање</string>
+    <string name="settings_tiles">Плочице брзих подешавања</string>
     <string name="settings_keyboard">Тастатура</string>
     <string name="emoji_key">Тастер за емоџије</string>
     <string name="emoji_key_body">Подразумевано се избор емоџија отвара дугим притиском на Enter. Укључите ово да се изнад тастера за тастатуру прикаже и додатни тастер.</string>

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">სხვა ენა</string>
     <string name="onb_kb_title">გახადეთ Voilà Speech თქვენი კლავიატურა</string>
     <string name="onb_kb_body">ჯერ სიაში ჩართეთ „Voilà Speech ხმოვანი შეყვანა“, შემდეგ დაბრუნდით.</string>
-    <string name="onb_kb_button">კლავიატურის პარამეტრების გახსნა</string>
+    <string name="onb_kb_enable">კლავიატურის ჩართვა</string>
     <string name="onb_kb_choose_body">ახლა აირჩიეთ „Voilà Speech ხმოვანი შეყვანა“ კლავიატურად.</string>
     <string name="onb_kb_choose">კლავიატურის არჩევა</string>
     <string name="more_title">მიიღეთ მეტი Voilà Speech-ისგან</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">პარამეტრები</string>
     <string name="settings_setup">დაყენება</string>
+    <string name="settings_tiles">სწრაფი პარამეტრების ღილაკები</string>
     <string name="settings_keyboard">კლავიატურა</string>
     <string name="emoji_key">ემოჯის ღილაკი</string>
     <string name="emoji_key_body">ნაგულისხმევად Enter-ზე ხანგრძლივი დაჭერა ხსნის ემოჯის არჩევანს. ჩართეთ, რომ კლავიატურის ღილაკის ზემოთ ცალკე ღილაკიც გამოჩნდეს.</string>

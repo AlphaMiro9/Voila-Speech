@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Muu kieli</string>
     <string name="onb_kb_title">Ota Voilà Speech näppäimistöksi</string>
     <string name="onb_kb_body">Laita ensin ”Voilà Speech ‑puhesyöttö” päälle luettelosta ja palaa sitten takaisin.</string>
-    <string name="onb_kb_button">Avaa näppäimistöasetukset</string>
+    <string name="onb_kb_enable">Ota näppäimistö käyttöön</string>
     <string name="onb_kb_choose_body">Valitse nyt ”Voilà Speech ‑puhesyöttö” käytettäväksi näppäimistöksi.</string>
     <string name="onb_kb_choose">Valitse näppäimistö</string>
     <string name="more_title">Ota Voilà Speech ‑sovelluksesta enemmän irti</string>
@@ -106,6 +106,7 @@
 
     <string name="settings">Asetukset</string>
     <string name="settings_setup">Käyttöönotto</string>
+    <string name="settings_tiles">Pika-asetusten ruudut</string>
     <string name="settings_keyboard">Näppäimistö</string>
     <string name="emoji_key">Emojinäppäin</string>
     <string name="emoji_key_body">Oletuksena emojivalitsin avautuu, kun painat Enteriä pitkään. Ota tämä käyttöön, jos haluat lisäksi oman näppäimen näppäimistöpainikkeen yläpuolelle.</string>

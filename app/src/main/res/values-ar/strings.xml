@@ -91,13 +91,14 @@
     <string name="onb_lang_other">لغة أخرى</string>
     <string name="onb_kb_title">اجعل Voilà Speech لوحة مفاتيحك</string>
     <string name="onb_kb_body">فعّل أولًا «الإدخال الصوتي Voilà Speech» في القائمة، ثم عُد.</string>
-    <string name="onb_kb_button">فتح إعدادات لوحة المفاتيح</string>
+    <string name="onb_kb_enable">تفعيل لوحة المفاتيح</string>
     <string name="onb_kb_choose_body">اختر الآن «الإدخال الصوتي Voilà Speech» كلوحة مفاتيح.</string>
     <string name="onb_kb_choose">اختيار لوحة المفاتيح</string>
     <string name="more_title">استفد أكثر من Voilà Speech</string>
     <string name="dismiss">إخفاء</string>
     <string name="settings">الإعدادات</string>
     <string name="settings_setup">الإعداد</string>
+    <string name="settings_tiles">مربعات الإعدادات السريعة</string>
     <string name="settings_keyboard">لوحة المفاتيح</string>
     <string name="emoji_key">مفتاح الرموز التعبيرية</string>
     <string name="emoji_key_body">افتراضيًا، يؤدي الضغط المطوّل على Enter إلى فتح قائمة الرموز التعبيرية. فعّل هذا الخيار لإظهار مفتاح إضافي فوق مفتاح لوحة المفاتيح.</string>

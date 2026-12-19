@@ -16,7 +16,7 @@ import app.vollaspeech.models.InstalledPack
 import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.models.PackState
 import app.vollaspeech.settings.Settings
-import app.vollaspeech.tile.DictationTileService
+import app.vollaspeech.tile.QuickTile
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +33,7 @@ data class SetupStatus(
     val keyboardDefault: Boolean = false,
     val defaultRecognizer: Boolean = false,
     val tileAdded: Boolean = false,
+    val captionsTileAdded: Boolean = false,
     /** Setup hints the user skipped or hid. */
     val dismissed: Set<String> = emptySet(),
 )
@@ -41,7 +42,7 @@ data class SetupStatus(
 enum class SetupStep { Mic, Language, Keyboard }
 
 /** Optional extras offered once the guided steps are done. */
-enum class Extra { Keyboard, Recognizer, Tile }
+enum class Extra { Keyboard, Recognizer, Tile, Captions }
 
 /** One row of the language list: a language and the pack that brings it. */
 data class LanguageRow(
@@ -77,6 +78,7 @@ data class HomeState(
         Extra.Keyboard -> keyboardReady
         Extra.Recognizer -> setup.defaultRecognizer
         Extra.Tile -> setup.tileAdded
+        Extra.Captions -> setup.captionsTileAdded
     }
 
     /** The guided step to show, or null once the essentials are done or skipped. */
@@ -87,7 +89,7 @@ data class HomeState(
         else -> null
     }
 
-    /** Extras still open: done or hidden ones drop out. */
+    /** Extras still open: done or hidden ones drop out. Live subtitles are offered on the recordings page instead. */
     val extras: List<Extra> get() = buildList {
         if (!keyboardReady) add(Extra.Keyboard)
         if (!setup.defaultRecognizer) add(Extra.Recognizer)
@@ -178,16 +180,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 AndroidSettings.Secure.getString(ctx.contentResolver, AndroidSettings.Secure.DEFAULT_INPUT_METHOD)
             }.getOrNull().orEmpty().startsWith(ctx.packageName + "/"),
             defaultRecognizer = recognizerSetting.startsWith(ctx.packageName + "/"),
-            tileAdded = DictationTileService.isAdded(ctx),
-            dismissed = prefs.getStringSet("dismissed", null).orEmpty().toSet(),
+            tileAdded = QuickTile.Dictation.isAdded(ctx),
+            captionsTileAdded = QuickTile.Captions.isAdded(ctx),
+            dismissed = DismissedHints.all(ctx),
         )
     }
 
     /** Hides a setup hint for good (an extra, or the keyboard step when skipped). */
     fun dismiss(key: String) {
-        val next = setup.value.dismissed + key
-        prefs.edit { putStringSet("dismissed", next) }
-        setup.value = setup.value.copy(dismissed = next)
+        setup.value = setup.value.copy(dismissed = DismissedHints.add(getApplication(), key))
     }
 
     /** The device language first, then by name. */

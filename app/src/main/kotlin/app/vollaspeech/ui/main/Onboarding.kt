@@ -278,10 +278,13 @@ fun ExtraRow(extra: Extra, done: Boolean, onAction: () -> Unit, onDismiss: (() -
         Extra.Keyboard -> listOf(R.drawable.ic_keyboard, R.string.setup_keyboard, R.string.setup_keyboard_body, R.string.set_up)
         Extra.Recognizer -> listOf(R.drawable.ic_auto, R.string.setup_recognizer, R.string.setup_recognizer_body, R.string.choose)
         Extra.Tile -> listOf(R.drawable.ic_mic, R.string.setup_tile, R.string.setup_tile_body, R.string.add)
+        Extra.Captions -> listOf(R.drawable.ic_captions, R.string.captions, R.string.captions_body, R.string.add)
     }
     ListItem(
         colors = ListItemDefaults.colors(containerColor = container),
         leadingContent = { Icon(painterResource(icon), null) },
+        // the dictation tile has it as its title
+        overlineContent = if (extra == Extra.Captions) { { Text(stringResource(R.string.setup_tile)) } } else null,
         trailingContent = when {
             done -> { { Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done), tint = MaterialTheme.colorScheme.primary) } }
             onDismiss != null -> { { IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) } } }

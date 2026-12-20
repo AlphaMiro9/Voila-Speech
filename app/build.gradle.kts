@@ -33,8 +33,8 @@ android {
         applicationId = "app.voilaspeech"
         minSdk = appMinSdk
         targetSdk = 37
-        versionCode = 13
-        versionName = "0.9.4"
+        versionCode = 14
+        versionName = "0.9.5"
 
         ndk {
             abiFilters += providers.gradleProperty("voila.abis").get().split(',').map(String::trim)

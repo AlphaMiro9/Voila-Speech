@@ -55,7 +55,8 @@ ein Pre-Release. Die endgültige Version bekommt wieder einen höheren `versionC
 ## F-Droid
 
 Das Rezept liegt in `fdroid/app.voilaspeech.yml`, eingereicht wird es als Merge Request bei
-https://gitlab.com/fdroid/fdroiddata (`metadata/app.voilaspeech.yml`). Der Workflow „F-Droid“
+https://gitlab.com/fdroid/fdroiddata (`metadata/app.voilaspeech.yml`), zuerst am 20.12.2026 als
+[!63297](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63297). Der Workflow „F-Droid“
 (`.github/workflows/fdroid.yml`) baut die App in F-Droids Umgebung und vergleicht sie mit dem veröffentlichten Release.
 Nur wenn beide gleich sind, erscheint die App dort mit unserer Signatur. Neue Versionen findet F-Droid selbst über die
 Tags `vX.Y.Z`.

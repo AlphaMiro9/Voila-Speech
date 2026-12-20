@@ -1,0 +1,60 @@
+name: F-Droid
+
+# Builds the app like F-Droid does (its build image and server, recipe docs/fdroid/app.voilaspeech.yml) and compares
+# the result with the published APK. By hand, or when the recipe changes in a branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['docs/fdroid/**', '.github/workflows/fdroid.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and compare
+        shell: bash
+        env:
+          ANDROID_HOME: /opt/android-sdk
+        run: |
+          set -exo pipefail
+          recipe=$PWD/docs/fdroid/app.voilaspeech.yml
+          source /etc/profile.d/bsenv.sh
+          apt-get update -q
+          apt-get install -qy sudo openjdk-21-jdk-headless
+          update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+          sdkmanager "platform-tools" "build-tools;31.0.0"
+          rm -rf "$fdroidserver"
+          git clone -q --depth=1 https://gitlab.com/fdroid/fdroidserver.git "$fdroidserver"
+          git -C "$home_vagrant/gradlew-fdroid" pull -q || true
+          data=$home_vagrant/data
+          git clone -q --depth=1 --filter=blob:none --sparse https://gitlab.com/fdroid/fdroiddata.git "$data"
+          git -C "$data" sparse-checkout set config srclibs
+          mkdir -p "$data"/{metadata,build,logs,tmp,unsigned} "$home_vagrant/.gradle" "$home_vagrant/.android"
+          cp "$recipe" "$data/metadata/"
+          chown -R vagrant "$home_vagrant"
+          build=app.voilaspeech:$(sed -n 's/^CurrentVersionCode: //p' "$recipe")
+          run() {
+            sudo --preserve-env --user vagrant env PATH="$fdroidserver:$(sudo --user vagrant -i printenv PATH)" \
+              PYTHONPATH="$fdroidserver:$fdroidserver/examples" PYTHONUNBUFFERED=true HOME="$home_vagrant" \
+              GRADLE_USER_HOME="$home_vagrant/.gradle" fdroid "$@"
+          }
+          cd "$data"
+          run lint app.voilaspeech
+          run fetchsrclibs "$build" --verbose
+          (unset CI; run build --verbose --test --refresh-scanner --on-server --no-tarball "$build") || failed=1
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp -r tmp/*.apk tmp/binaries unsigned/*.apk "$GITHUB_WORKSPACE/out/" 2>/dev/null || true
+          exit ${failed:-0}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: fdroid
+          path: out
+          if-no-files-found: ignore

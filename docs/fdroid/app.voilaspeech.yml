@@ -1,0 +1,38 @@
+Categories:
+  - Keyboard & IME
+  - Speech Recognizer
+License: GPL-3.0-or-later
+AuthorName: AlphaMiro9
+WebSite: https://alphamiro9.github.io/voila/
+SourceCode: https://github.com/AlphaMiro9/Voila-Speech
+IssueTracker: https://github.com/AlphaMiro9/Voila-Speech/issues
+Changelog: https://github.com/AlphaMiro9/Voila-Speech/blob/HEAD/CHANGELOG.md
+Donate: https://buymeacoffee.com/alphamiro
+
+AutoName: Voilà Speech
+
+RepoType: git
+Repo: https://github.com/AlphaMiro9/Voila-Speech.git
+Binaries: https://github.com/AlphaMiro9/Voila-Speech/releases/download/v%v/VoilaSpeech-%v.apk
+
+Builds:
+  - versionName: 0.9.6
+    versionCode: 15
+    commit: 748e76b930a002fae9768dd7208c80a1d557efd8
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y rustup gcc libc6-dev
+    gradle:
+      - yes
+    prebuild:
+      - sed -i -e '/signingConfig = /d' build.gradle.kts
+      - rustup show
+    ndk: 30.0.16248370
+
+AllowedAPKSigningKeys: 579abf7bf953191c29056a6ec4928750276a8e1b8d5e3cfedd8e109c3567d6e7
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 0.9.6
+CurrentVersionCode: 15

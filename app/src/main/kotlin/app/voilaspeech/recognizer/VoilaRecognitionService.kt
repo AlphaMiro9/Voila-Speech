@@ -114,7 +114,7 @@ class VoilaRecognitionService : RecognitionService() {
         if (text.isEmpty()) {
             cb.error(SpeechRecognizer.ERROR_NO_MATCH)
         } else {
-            voilaApp.settings.rememberLanguage(t.lang)
+            voilaApp.settings.rememberLanguage(t)
             cb.results(results(text))
         }
     }

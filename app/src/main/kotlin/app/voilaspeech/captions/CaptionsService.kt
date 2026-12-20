@@ -66,6 +66,7 @@ class CaptionsService : Service() {
             // whatever language is set for dictation: videos speak their own
             val settings = voilaApp.settings.current().copy(autoDetect = true)
             val config = voilaApp.models.engineConfig(settings) ?: return@launch stopSelf()
+            voilaApp.prewarm(config) // ready before the first word, not loading during it
             listen(p, config)
         }
         return START_NOT_STICKY

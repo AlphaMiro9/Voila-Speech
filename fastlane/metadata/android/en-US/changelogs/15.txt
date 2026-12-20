@@ -1,0 +1,1 @@
+• Nothing changes for you. The app can now be rebuilt exactly, so anyone can check that the finished file really comes from the open source code.

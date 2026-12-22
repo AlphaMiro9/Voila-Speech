@@ -47,6 +47,9 @@ jobs:
           }
           cd "$data"
           run lint app.voilaspeech
+          # F-Droid's own format, checked there as well
+          run rewritemeta app.voilaspeech
+          diff "$recipe" metadata/app.voilaspeech.yml
           run fetchsrclibs "$build" --verbose
           (unset CI; run build --verbose --test --refresh-scanner --on-server --no-tarball "$build") || failed=1
           mkdir -p "$GITHUB_WORKSPACE/out"

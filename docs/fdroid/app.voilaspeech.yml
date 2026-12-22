@@ -13,12 +13,13 @@ AutoName: Voilà Speech
 
 RepoType: git
 Repo: https://github.com/AlphaMiro9/Voila-Speech.git
-Binaries: https://github.com/AlphaMiro9/Voila-Speech/releases/download/v%v/VoilaSpeech-%v.apk
+Binaries: 
+  https://github.com/AlphaMiro9/Voila-Speech/releases/download/v%v/VoilaSpeech-%v.apk
 
 Builds:
-  - versionName: 0.9.6
-    versionCode: 15
-    commit: 748e76b930a002fae9768dd7208c80a1d557efd8
+  - versionName: 0.9.7
+    versionCode: 16
+    commit: 506347dc86802545373a248852196a1eba6b439e
     subdir: app
     sudo:
       - apt-get update
@@ -34,5 +35,5 @@ AllowedAPKSigningKeys: 579abf7bf953191c29056a6ec4928750276a8e1b8d5e3cfedd8e109c3
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 0.9.6
-CurrentVersionCode: 15
+CurrentVersion: 0.9.7
+CurrentVersionCode: 16

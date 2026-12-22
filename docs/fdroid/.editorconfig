@@ -1,0 +1,3 @@
+# F-Droid writes "Binaries: " with a space at the end of the line and checks for it
+[*.yml]
+trim_trailing_whitespace = false

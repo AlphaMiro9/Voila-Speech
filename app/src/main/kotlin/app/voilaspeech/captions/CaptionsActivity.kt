@@ -115,11 +115,6 @@ class CaptionsActivity : ComponentActivity() {
         finish()
     }
 
-    override fun onPostResume() {
-        super.onPostResume()
-        schedulePipWhenReady()
-    }
-
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) schedulePipWhenReady()
@@ -128,7 +123,7 @@ class CaptionsActivity : ComponentActivity() {
     /** Enter after the focused window has drawn. */
     private fun schedulePipWhenReady() {
         if (!shrink || entryPending || isFinishing || isDestroyed ||
-            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || !hasWindowFocus()) return
+            !hasWindowFocus()) return
         val decor = getWindow().decorView
         entryPending = true
         val listener = object : ViewTreeObserver.OnDrawListener {
@@ -141,7 +136,7 @@ class CaptionsActivity : ComponentActivity() {
                     removeDrawListener()
                     entryPending = false
                     if (!shrink || isFinishing || isDestroyed) return@post
-                    if (!hasWindowFocus() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    if (!hasWindowFocus()) {
                         schedulePipWhenReady()
                         return@post
                     }

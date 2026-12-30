@@ -8,6 +8,7 @@ import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.view.ViewTreeObserver
 import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -58,6 +59,8 @@ class CaptionsActivity : ComponentActivity() {
     private var small by mutableStateOf(false)
     /** The consent is given: become small as soon as this window is in front again. */
     private var shrink = false
+    private var entryPending = false
+    private var drawListener: ViewTreeObserver.OnDrawListener? = null
 
     private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) askToRecord() else finish()
@@ -69,6 +72,7 @@ class CaptionsActivity : ComponentActivity() {
         CaptionsService.start(this, consent)
         closeWhenOff()
         shrink = true
+        schedulePipWhenReady()
     }
 
     private val window get() = PictureInPictureParams.Builder().setAspectRatio(Rational(21, 9)).apply {
@@ -111,13 +115,46 @@ class CaptionsActivity : ComponentActivity() {
         finish()
     }
 
-    override fun onPostResume() {
-        super.onPostResume()
-        if (shrink) {
-            shrink = false
-            // without the small window the subtitles stay on a page of their own
-            runCatching { enterPictureInPictureMode(window) }
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) schedulePipWhenReady()
+    }
+
+    /** Enter after the focused window has drawn. */
+    private fun schedulePipWhenReady() {
+        if (!shrink || entryPending || isFinishing || isDestroyed ||
+            !hasWindowFocus()) return
+        val decor = getWindow().decorView
+        entryPending = true
+        val listener = object : ViewTreeObserver.OnDrawListener {
+            private var fired = false
+            override fun onDraw() {
+                if (fired) return
+                fired = true
+                // Removing an OnDrawListener during dispatch is not allowed.
+                decor.post {
+                    removeDrawListener()
+                    entryPending = false
+                    if (!shrink || isFinishing || isDestroyed) return@post
+                    if (!hasWindowFocus()) {
+                        schedulePipWhenReady()
+                        return@post
+                    }
+                    shrink = false
+                    runCatching { enterPictureInPictureMode(window) }
+                }
+            }
         }
+        drawListener = listener
+        decor.viewTreeObserver.addOnDrawListener(listener)
+        decor.invalidate()
+    }
+
+    private fun removeDrawListener() {
+        val listener = drawListener ?: return
+        val observer = getWindow().decorView.viewTreeObserver
+        if (observer.isAlive) observer.removeOnDrawListener(listener)
+        drawListener = null
     }
 
     // from the page back to the small window; Android 12+ does it by itself
@@ -129,12 +166,17 @@ class CaptionsActivity : ComponentActivity() {
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         small = isInPictureInPictureMode
-        if (isInPictureInPictureMode) setPictureInPictureParams(window)
+        if (isInPictureInPictureMode) {
+            shrink = false
+            entryPending = false
+            setPictureInPictureParams(window)
+        }
         // the window was closed, not enlarged
         else if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) finish()
     }
 
     override fun onDestroy() {
+        removeDrawListener()
         if (isFinishing) stopService(Intent(this, CaptionsService::class.java))
         super.onDestroy()
     }
